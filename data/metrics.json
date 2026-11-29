@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
-  "snapshotAt": "2026-11-28T21:00:00+09:00",
-  "generatedAt": "2026-11-29T00:21:11+09:00",
+  "snapshotAt": "2026-11-29T21:00:00+09:00",
+  "generatedAt": "2026-11-29T23:06:21+09:00",
   "asOf": "2026-11-26",
   "metrics": [
     {
@@ -37321,7 +37321,7 @@
       ],
       "asOf": "2026-11-27",
       "status": "current",
-      "fetchedAt": "2026-11-29T00:21:11+09:00"
+      "fetchedAt": "2026-11-29T23:06:21+09:00"
     },
     {
       "code": "move",
@@ -61114,7 +61114,7 @@
       ],
       "asOf": "2026-11-27",
       "status": "current",
-      "fetchedAt": "2026-11-29T00:21:11+09:00"
+      "fetchedAt": "2026-11-29T23:06:21+09:00"
     },
     {
       "code": "putcall",
@@ -61399,7 +61399,7 @@
       ],
       "asOf": "2026-11-27",
       "status": "current",
-      "fetchedAt": "2026-11-29T00:21:11+09:00"
+      "fetchedAt": "2026-11-29T23:06:21+09:00"
     },
     {
       "code": "hy_oas",
@@ -64556,7 +64556,7 @@
       ],
       "asOf": "2026-11-26",
       "status": "current",
-      "fetchedAt": "2026-11-29T00:21:11+09:00"
+      "fetchedAt": "2026-11-29T23:06:21+09:00"
     },
     {
       "code": "feargreed",
@@ -70425,7 +70425,7 @@
       ],
       "asOf": "2026-11-27",
       "status": "current",
-      "fetchedAt": "2026-11-29T00:21:11+09:00"
+      "fetchedAt": "2026-11-29T23:06:21+09:00"
     }
   ]
 }
