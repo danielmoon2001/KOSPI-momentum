@@ -4,7 +4,7 @@
   "source": "Yahoo Finance",
   "generatedAt": "2026-11-29T23:03:37+09:00",
   "asOf": "2026-11-27",
-  "snapshotAt": "2026-11-29T21:00:00+09:00",
+  "snapshotAt": "2026-11-30T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
@@ -50,5 +50,6 @@
       "https://en.wikipedia.org/w/index.php?oldid=1384572480"
     ],
     "retrievedAt": "2026-11-29T23:03:37+09:00"
-  }
+  },
+  "morningSession": "2026-11-27"
 }
