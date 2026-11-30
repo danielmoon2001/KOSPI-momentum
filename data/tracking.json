@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-11-27",
-      "snapshotAt": "2026-11-29T21:00:00+09:00"
+      "asOf": "2026-11-30",
+      "snapshotAt": "2026-11-30T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-11-27",
       "snapshotAt": "2026-11-30T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-11-27",
-      "snapshotAt": "2026-11-29T21:00:00+09:00"
+      "asOf": "2026-11-30",
+      "snapshotAt": "2026-11-30T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-11-27",
-      "snapshotAt": "2026-11-29T21:00:00+09:00"
+      "asOf": "2026-11-30",
+      "snapshotAt": "2026-11-30T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -195,7 +195,7 @@
       "name": "에이피알",
       "foundDate": "2026-11-25",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-11-25",
@@ -208,6 +208,10 @@
         {
           "date": "2026-11-27",
           "close": 299500.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 306500.0
         }
       ]
     },
@@ -302,7 +306,7 @@
       "name": "LIG디펜스앤에어로스페이스",
       "foundDate": "2026-11-26",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-11-26",
@@ -311,6 +315,10 @@
         {
           "date": "2026-11-27",
           "close": 418500.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 437500.0
         }
       ]
     },
@@ -321,11 +329,15 @@
       "name": "미래에셋증권",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-11-27",
           "close": 23150.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 24950.0
         }
       ]
     },
@@ -336,11 +348,15 @@
       "name": "키움증권",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-11-27",
           "close": 233000.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 254000.0
         }
       ]
     },
@@ -350,14 +366,20 @@
       "ticker": "326030",
       "name": "SK바이오팜",
       "foundDate": "2026-11-27",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-11-27",
           "close": 97500.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 96600.0
         }
-      ]
+      ],
+      "endedDate": "2026-11-30",
+      "completedAsOf": "2026-11-30"
     },
     {
       "id": "kospi:000210:2026-11-27",
@@ -365,14 +387,20 @@
       "ticker": "000210",
       "name": "DL",
       "foundDate": "2026-11-27",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-11-27",
           "close": 43950.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 40150.0
         }
-      ]
+      ],
+      "endedDate": "2026-11-30",
+      "completedAsOf": "2026-11-30"
     },
     {
       "id": "kospi:008930:2026-11-27",
@@ -381,11 +409,15 @@
       "name": "한미사이언스",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-11-27",
           "close": 58200.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 60600.0
         }
       ]
     },
@@ -396,11 +428,15 @@
       "name": "한올바이오파마",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-11-27",
           "close": 58000.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 60900.0
         }
       ]
     },
@@ -411,11 +447,15 @@
       "name": "LI AUTO - W",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-11-27",
           "close": 48.36
+        },
+        {
+          "date": "2026-11-30",
+          "close": 49.02
         }
       ]
     },
@@ -426,11 +466,15 @@
       "name": "SBP GROUP",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-11-27",
           "close": 5.685
+        },
+        {
+          "date": "2026-11-30",
+          "close": 5.875
         }
       ]
     },
@@ -448,8 +492,143 @@
           "close": 32.15
         }
       ]
+    },
+    {
+      "id": "kospi:071050:2026-11-30",
+      "market": "kospi",
+      "ticker": "071050",
+      "name": "한국금융지주",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 160000.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:272210:2026-11-30",
+      "market": "kospi",
+      "ticker": "272210",
+      "name": "한화시스템",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 58000.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:016360:2026-11-30",
+      "market": "kospi",
+      "ticker": "016360",
+      "name": "삼성증권",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 81100.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:267260:2026-11-30",
+      "market": "kospi",
+      "ticker": "267260",
+      "name": "HD현대일렉트릭",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 453000.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:005940:2026-11-30",
+      "market": "kospi",
+      "ticker": "005940",
+      "name": "NH투자증권",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 25000.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:000810:2026-11-30",
+      "market": "kospi",
+      "ticker": "000810",
+      "name": "삼성화재",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 555000.0
+        }
+      ]
+    },
+    {
+      "id": "japan:4062.T:2026-11-30",
+      "market": "japan",
+      "ticker": "4062.T",
+      "name": "IBIDEN CO., LTD.",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 5600.0
+        }
+      ]
+    },
+    {
+      "id": "hk:0981.HK:2026-11-30",
+      "market": "hk",
+      "ticker": "0981.HK",
+      "name": "SMIC",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 55.7
+        }
+      ]
+    },
+    {
+      "id": "hk:2628.HK:2026-11-30",
+      "market": "hk",
+      "ticker": "2628.HK",
+      "name": "CHINA LIFE",
+      "foundDate": "2026-11-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-11-30",
+          "close": 24.5
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-11-30T07:00:00+09:00",
-  "generatedAt": "2026-11-30T07:00:10+09:00"
+  "snapshotAt": "2026-11-30T21:00:00+09:00",
+  "generatedAt": "2026-11-30T21:59:46+09:00"
 }
