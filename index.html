@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261130-navigation">
-  <script src="fx-analysis.js?v=20261130-navigation" defer></script>
-  <script src="history-dashboard.js?v=20261130-navigation" defer></script>
-  <script src="fx.js?v=20261130-navigation" defer></script>
-  <script src="commodities.js?v=20261130-navigation" defer></script>
-  <script src="bond-rates.js?v=20261130-navigation" defer></script>
-  <script src="crypto-bonds.js?v=20261130-navigation" defer></script>
-  <script src="indices.js?v=20261130-navigation" defer></script>
-  <script src="metrics.js?v=20261130-navigation" defer></script>
-  <script src="home.js?v=20261130-navigation" defer></script>
-  <script src="script.js?v=20261130-navigation" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-markets">
+  <script src="fx-analysis.js?v=20261130-markets" defer></script>
+  <script src="history-dashboard.js?v=20261130-markets" defer></script>
+  <script src="fx.js?v=20261130-markets" defer></script>
+  <script src="commodities.js?v=20261130-markets" defer></script>
+  <script src="bond-rates.js?v=20261130-markets" defer></script>
+  <script src="crypto-bonds.js?v=20261130-markets" defer></script>
+  <script src="indices.js?v=20261130-markets" defer></script>
+  <script src="metrics.js?v=20261130-markets" defer></script>
+  <script src="home.js?v=20261130-markets" defer></script>
+  <script src="script.js?v=20261130-markets" defer></script>
 </head>
 <body>
   <!-- Shared navigation and last-fetch date -->
@@ -57,20 +57,20 @@
       <p class="dashboard-description">Latest observations. Daily changes. One view.</p>
       <p class="home-reading-note">1D vs previous observation · Metrics: absolute changes · Dates shown per series</p>
       <div class="dashboard-sections">
-        <article class="dashboard-card home-metrics-strip">
-          <a href="#metrics" class="home-section-link"><h2>Market pulse</h2><span>View</span></a>
-          <ul id="home-metrics-summary" class="home-quotes" aria-label="Market pulse summary"><li class="home-empty">Loading…</li></ul>
-          <p id="home-metrics-status" class="dashboard-status"></p>
-        </article>
-        <article class="dashboard-card">
+        <article class="dashboard-card home-primary">
           <a href="#overview" class="home-section-link"><h2>Equity signals</h2><span>View</span></a>
           <ul id="home-equities-summary" class="home-quotes" aria-label="Equity signals summary"><li class="home-empty">Loading…</li></ul><ul id="home-tracking-summary" class="home-quotes home-tracking" aria-label="Tracking summary"></ul>
           <p id="home-equities-status" class="dashboard-status"></p>
         </article>
-        <article class="dashboard-card">
+        <article class="dashboard-card home-primary">
           <a href="#indices" class="home-section-link"><h2>Equity indices</h2><span>View</span></a>
           <ul id="home-indices-summary" class="home-quotes" aria-label="Equity indices summary"><li class="home-empty">Loading…</li></ul>
           <p id="home-indices-status" class="dashboard-status"></p>
+        </article>
+        <article class="dashboard-card home-metrics-strip">
+          <a href="#metrics" class="home-section-link"><h2>Market pulse</h2><span>View</span></a>
+          <ul id="home-metrics-summary" class="home-quotes" aria-label="Market pulse summary"><li class="home-empty">Loading…</li></ul>
+          <p id="home-metrics-status" class="dashboard-status"></p>
         </article>
         <article class="dashboard-card">
           <a href="#fx" class="home-section-link"><h2>FX · KRW</h2><span>View</span></a>

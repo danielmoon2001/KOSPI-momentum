@@ -206,7 +206,7 @@ function renderTracking() {
     return `<article class="tracking-card${ended ? " tracking-ended" : ""}">
       <div class="tracking-card-header">
         <div><h3>${escapeHTML(episode.name)} <span class="tracking-ticker">${escapeHTML(episode.ticker)}</span></h3>
-        <p class="tracking-meta">Found ${formatDate(episode.foundDate)}</p></div>
+        <p class="tracking-meta"><span class="tracking-market-tag">${market.name}</span> Found ${formatDate(episode.foundDate)}</p></div>
         <div class="tracking-result"><p class="tracking-status">${status}</p>
         <p class="tracking-meta">${change >= 0 ? "+" : ""}${change.toFixed(2)}% since discovery</p></div>
       </div>
@@ -223,7 +223,7 @@ function renderTracking() {
     const group = episodes.filter(episode => episode.market === key);
     if (!group.length) return '';
     const date = data.markets[key]?.asOf;
-    return `<section class="tracking-market" aria-labelledby="tracking-market-${key}">
+    return `<section class="tracking-market" data-market="${key}" aria-labelledby="tracking-market-${key}">
       <header class="tracking-market-heading"><h2 id="tracking-market-${key}">${market.name} <span>${group.length}</span></h2>
       <span>${date ? formatDate(date) : ''}</span></header>${group.map(card).join('')}</section>`;
   }).join('');

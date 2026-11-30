@@ -33,8 +33,10 @@ their desktop tables and thresholds. Tracking records are grouped by market.
   universe remains explicitly identified as KOSPI 200 in its subtitle/footer.
 - The overview explains screening and subsequent tracking in two short paragraphs.
 - Tracking groups visible records in KOSPI, US, Japan, Hong Kong order, omitting
-  empty groups. Each group shows its count and market observation date. Compact
-  headers show the found date, status/session count, and change since discovery.
+  empty groups. Each group shows its count and market observation date. Subtly
+  shaded panels and muted market-specific accents distinguish the groups. Each
+  stock also carries a small market tag so its market stays identifiable mid-list.
+  Compact headers show the found date, status/session count, and change since discovery.
   The history table contains every close and marks the first drop; the drop date
   and latest price are not repeated in the header. A chart appears after two closes.
 
@@ -65,7 +67,9 @@ behavior. Keep provider data escaped before inserting names or symbols into HTML
 
 ## Dashboard, FX and commodities
 
-Home uses a numerical market-pulse strip followed by six compact summary panels.
+Home starts with equity signals/tracking, then equity indices, then the market-pulse
+metrics strip, followed by FX, commodities, crypto and bonds. On desktop, the first
+two panels share a row; metrics spans the next row. Phones stack the same DOM order.
 Each panel header links to its full section. Each quote's entire row/tile links to
 its specific chart or rate, including the number and change, not just the label.
 Selected latest levels, daily changes,
