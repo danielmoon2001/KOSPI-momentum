@@ -91,7 +91,7 @@ test('home retains source dates and delayed labels while unavailable sources nev
   p.pending['data/fx.json'].reject(new Error('offline'));
   await settle();
   assert.match(p.node('#home-metrics-summary').innerHTML,/2026-11-20 · Delayed/);
-  assert.match(p.node('#home-metrics-summary').innerHTML,/MOVE<small>Unavailable<\/small><\/span>\s*<strong>—<\/strong>/);
+  assert.match(p.node('#home-metrics-summary').innerHTML,/MOVE<\/a><small>Unavailable<\/small><\/span>\s*<strong>—<\/strong>/);
   assert.match(p.node('#home-metrics-summary').innerHTML,/<strong>0\.0<\/strong>/);
   assert.match(p.node('#home-fx-summary').innerHTML,/Unavailable/);
   p.go('#USmatches');respond(p,'data/results-us.json',payload('USA'));await settle();
@@ -169,7 +169,7 @@ test('mobile chart coordinates narrow with the viewport and retain both endpoint
   respond(p,'data/metrics.json',metricsPayload());await settle();
   const html=p.node('#metrics-content').innerHTML;
   assert.match(html,/viewBox="0 0 248 154"/);
-  assert.match(html,/<text x="240" y="148" text-anchor="end">11-20<\/text>/);
+  assert.match(html,/<text class="chart-date-tick" x="240" y="134" text-anchor="end"><tspan x="240">11-20<\/tspan><tspan x="240" dy="14">2026<\/tspan>/);
   assert.match(html,/<circle cx="240"/);
   assert.equal(p.evaluate('metricsDashboard.range'),'1M');
 });
@@ -214,13 +214,16 @@ test('index validation rejects mismatched series, unfinished sessions and missin
 function page(hash = '#overview') {
   const nodes = new Map();
   const node = key => {
-    if (!nodes.has(key)) nodes.set(key, {style: {}, textContent: '', innerHTML: '', handlers: {}, addEventListener(name,callback) {this.handlers[name]=callback;}, setAttribute(name, value) { this[name] = value; }, replaceChildren() { this.innerHTML = ''; }});
+    if (!nodes.has(key)) nodes.set(key, {style: {}, textContent: '', innerHTML: '', handlers: {}, scrolls:0, focuses:0,
+      scrollIntoView() {this.scrolls++;}, focus() {this.focuses++;},
+      addEventListener(name,callback) {this.handlers[name]=callback;}, setAttribute(name, value) { this[name] = value; }, replaceChildren() { this.innerHTML = ''; }});
     return nodes.get(key);
   };
   const pending = {};
   const events = {};
   const window = { location: {hash}, scrollTo() {}, addEventListener(name, callback) { events[name] = callback; } };
-  const context = vm.createContext({window, document: {querySelector: node, querySelectorAll: () => [node('window-days')]},
+  const context = vm.createContext({window, document: {querySelector: node, querySelectorAll: () => [node('window-days')],
+    getElementById: id => [...nodes.values()].some(n=>n.innerHTML.includes(`id="${id}"`)) ? node(`#${id}`) : null},
     console: {error() {}}, Date, Intl, Promise,
     fetch: url => new Promise((resolve, reject) => { pending[url.split('?')[0]] = {resolve, reject}; })});
   vm.runInContext(source, context);
@@ -313,18 +316,63 @@ test('phone stock summaries keep currencies, dates and ratios and clear on empty
   assert.equal(p.node('#matches-session').textContent,'');
 });
 
-test('phone selectors preserve deep links, aliases and two-level navigation',()=>{
+test('navigation keeps active sections and equity aliases without phone dropdowns',()=>{
   const p=page('#USmatches');
-  assert.equal(p.node('#mobile-section').value,'#overview');
-  assert.equal(p.node('#mobile-equity').value,'#USmatches');
-  p.node('#mobile-section').handlers.change({target:{value:'#metrics'}});
-  assert.equal(p.evaluate('window.location.hash'),'#metrics');
-  p.go('#metrics');assert.equal(p.node('#mobile-section').value,'#metrics');
-  p.go('#matches');assert.equal(p.node('#mobile-equity').value,'#KOSPImatches');
-  p.node('#mobile-equity').handlers.change({target:{value:'#tracking'}});
-  assert.equal(p.evaluate('window.location.hash'),'#tracking');
-  p.go('#tracking');assert.equal(p.node('#mobile-equity').value,'#tracking');
-  p.go('#home');assert.equal(p.node('#mobile-section').value,'#home');
+  assert.equal(p.node('#nav-equities')['aria-current'],'page');
+  assert.equal(p.node('#nav-us')['aria-current'],'page');
+  p.go('#metrics/vix');assert.equal(p.node('#nav-metrics')['aria-current'],'page');
+  p.go('#matches');assert.equal(p.node('#nav-kospi')['aria-current'],'page');
+  p.go('#tracking');assert.equal(p.node('#nav-tracking')['aria-current'],'page');
+  p.go('#home');assert.equal(p.node('#nav-home')['aria-current'],'page');
+  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  assert.doesNotMatch(html,/id="mobile-section"|id="mobile-equity"/);
+});
+
+test('bookmarked charts wait for their data and late responses do not steal focus',async()=>{
+  const p=page('#metrics/hy_oas');
+  assert.equal(p.node('#view-metrics').style.display,'block');
+  assert.equal(p.node('#metrics-card-hy_oas').scrolls,0);
+  respond(p,'data/results.json',payload('KR','KRW'));await settle();
+  assert.equal(p.node('#metrics-card-hy_oas').scrolls,0);
+  respond(p,'data/metrics.json',metricsPayload());await settle();
+  assert.equal(p.node('#metrics-card-hy_oas').scrolls,1);
+  assert.equal(p.node('#metrics-card-hy_oas').focuses,1);
+  respond(p,'data/fx.json',fxPayload());await settle();
+  assert.equal(p.node('#metrics-card-hy_oas').scrolls,1);
+  p.go('#fx/JPY');assert.equal(p.node('#fx-card-JPY').scrolls,1);
+  p.go('#metrics/hy_oas');assert.equal(p.node('#metrics-card-hy_oas').scrolls,2);
+  p.go('#metrics/no-such-metric');assert.equal(p.node('#view-metrics').style.display,'block');
+  p.go('#metrics/%22bad');assert.equal(p.evaluate('pendingDestination'),null);
+});
+
+test('Home links quotes and rate levels to distinct destinations, including unavailable sources',async()=>{
+  const p=page('#home'),metrics=metricsPayload();metrics.metrics[1]={...metrics.metrics[1],status:'unavailable',asOf:null,fetchedAt:null,history:[]};
+  for(const [file,data] of [['metrics',metrics],['fx',fxPayload()],['indices',indicesPayload()],
+    ['commodities',commoditiesPayload()],['crypto',assetPayload('crypto')],['bonds',assetPayload('bonds')]]) respond(p,`data/${file}.json`,data);
+  await settle();
+  for(const [section,target] of [['metrics','move'],['fx','USD'],['indices','sp500'],['commodities','gold'],['crypto','bitcoin'],['bonds','kr-3y']]) {
+    assert.ok(p.node(`#home-${section}-summary`).innerHTML.includes(`href="#${section}/${target}"`));
+    p.go(`#${section}/${target}`);assert.equal(p.node(`#${section}-card-${target}`).scrolls,1);
+  }
+  assert.match(p.node('#home-rates-summary').innerHTML,/href="#bonds\/rate-us-10y"/);
+  p.go('#bonds/rate-us-10y');assert.equal(p.node('#bonds-rate-us-10y').scrolls,1);
+  assert.doesNotMatch(p.node('#bonds-rates').innerHTML,/href="#bonds\/rate-/);
+});
+
+test('date axes add interior labels with years and avoid duplicate ticks on short histories',()=>{
+  const p=page('#metrics');
+  for(const width of [320,390,1200]) {
+    p.evaluate(`window.innerWidth=${width}`);
+    for(const dates of [['2025-12-29','2025-12-30','2025-12-31','2026-01-01','2026-01-02'],['2026-01-01','2026-01-02'],['2026-01-02']]) {
+      const history=dates.map((date,i)=>({date,close:100+i}));
+      const chart=p.evaluate(`metricsDashboard.chart(${JSON.stringify(history)},metricsDashboard.config.describe({code:'vix',name:'VIX'}))`);
+      const ticks=[...chart.matchAll(/<text class="chart-date-tick"[^>]*>(.*?)<\/text>/g)].map(m=>m[1]);
+      assert.equal(ticks.length,Math.min(width<=760?4:5,dates.length));
+      assert.ok(ticks.every(t=>/dy="14">202[56]<\/tspan>/.test(t)));
+      assert.equal(new Set(ticks).size,ticks.length);
+      assert.doesNotMatch(chart,/NaN|Infinity/);
+    }
+  }
 });
 
 test('historical snapshots keep their original calendar-window labels', async () => {

@@ -1,8 +1,8 @@
 // Compact, read-only summaries of the same payloads used by each subpage.
 // Never use a chart's selected range/settings to decide the latest summary value.
-function homeRow(label, value, change = '—', detail = '', href = '') {
-  const name = href ? `<a href="${href}">${escapeHTML(label)}</a>` : escapeHTML(label);
-  return `<li class="home-quote"><span class="home-quote-label">${name}<small>${escapeHTML(detail)}</small></span>
+function homeRow(label, value, change = '—', detail = '', href = '', id = '') {
+  const name = href ? `<a href="${escapeHTML(href)}">${escapeHTML(label)}</a>` : escapeHTML(label);
+  return `<li class="home-quote"${id ? ` id="${escapeHTML(id)}" tabindex="-1"` : ''}><span class="home-quote-label">${name}<small>${escapeHTML(detail)}</small></span>
     <strong>${escapeHTML(value)}</strong><span class="home-change">${escapeHTML(change)}</span></li>`;
 }
 
@@ -12,11 +12,12 @@ function homeHistoryRows(dashboard, selections) {
   const items = dashboard.config.items(data);
   return selections.map(([code,label,unit]) => {
     const item = items.find(p => p.code === code);
+    const href = `#${dashboard.config.id}/${code}`;
     if (dashboard.config.id === 'fx' && code === 'USD' && data.morningQuote) {
       const quote = data.morningQuote;
-      return homeRow(label,quote.value == null ? '—' : `₩${historyNumber(quote.value,2)}`,'',morningFXText(quote));
+      return homeRow(label,quote.value == null ? '—' : `₩${historyNumber(quote.value,2)}`,'',morningFXText(quote),href);
     }
-    if (!item || item.status === 'unavailable' || !item.history.length) return homeRow(label,'—','', 'Unavailable');
+    if (!item || item.status === 'unavailable' || !item.history.length) return homeRow(label,'—','', 'Unavailable',href);
     const view = dashboard.config.describe(item), last = item.history.at(-1), previous = item.history.at(-2);
     const value = `${view.prefix}${historyNumber(last.close * view.scale,view.decimals)}${view.suffix || ''}`;
     let change = '—';
@@ -27,7 +28,7 @@ function homeHistoryRows(dashboard, selections) {
       change = historyPercent((last.close / previous.close - 1) * 100);
     }
     const detail = `${unit} · ${last.date}${item.status === 'stale' ? ' · Delayed' : ''}`;
-    return homeRow(label,value,change,detail);
+    return homeRow(label,value,change,detail,href);
   }).join('');
 }
 
@@ -58,5 +59,5 @@ function renderHomeSummary() {
     $(`#home-${dashboard.config.id}-summary`).innerHTML = homeHistoryRows(dashboard,selections);
   }
   $('#home-rates-summary').innerHTML = ['bok','kr-3y','kr-10y','ffr','us-2y','us-10y']
-    .map(bondRateRow).join('');
+    .map(code => bondRateRow(code,true)).join('');
 }

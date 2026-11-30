@@ -470,7 +470,7 @@ tr:last-child td {
 .metric-guide summary { cursor: pointer; font-size: 14px; font-weight: 500; }
 .metric-guide p { font-size: 14px; line-height: 1.65; color: var(--ink-muted); margin-top: 10px; }
 .metric-guide summary:focus-visible, .tracking-prices summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.mobile-only, .mobile-nav { display: none; }
+.mobile-only { display: none; }
 .history-marker { display: block; font-size: 11px; font-weight: 400; margin-top: 4px; }
 
 /* Dashboard sections share the existing content width and restrained palette. */
@@ -588,6 +588,12 @@ tr:last-child td {
 .home-quote-label { grid-row: span 2; font-size: 14px; min-width: 0; }
 .home-quote-label a { color: inherit; text-decoration: none; }
 .home-quote-label a:hover { text-decoration: underline; }
+.home-quote { position: relative; }
+.home-quote-label a::after { content: ''; position: absolute; inset: 0; }
+.home-quote:has(a):hover { background: var(--canvas-parchment); }
+.home-quote:has(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
+.fx-pair, .home-quote[id] { scroll-margin-top: 115px; }
+.fx-pair:focus, .home-quote[id]:focus { outline: 1px solid var(--ink-muted); outline-offset: 4px; }
 .home-quote-label small { display: block; margin-top: 5px; font-size: 11px; color: var(--ink-muted); line-height: 1.5; }
 .home-quote strong { font-size: 17px; font-weight: 600; text-align: right; white-space: nowrap; }
 .home-change { grid-column: 2; text-align: right; font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
@@ -612,20 +618,26 @@ tr:last-child td {
   .home-metrics-strip .home-quotes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 20px; }
 }
 
-/* Phone workspace: numbers first, native navigation, details on demand.
+/* Phone workspace: numbers first, visible navigation, details on demand.
    Dates, units, failure states and indicator controls remain available. */
 @media (max-width: 760px) {
   .mobile-only { display: block; }
   .sub-nav { padding: 0 16px 10px; }
-  .sub-nav .nav-links, .equity-navigation .nav-links { display: none; }
+  .sub-nav .nav-links, .equity-navigation .nav-links {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 2px 6px; overflow: visible;
+  }
+  .nav-links a { display: flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 8px 2px; border: 0; border-radius: 6px; font-size: 12px; }
+  .nav-links a[aria-current="page"] { background: var(--ink); color: var(--canvas); }
+  .nav-links a:hover:not([aria-current="page"]) { background: var(--hairline); }
+  .equity-navigation .nav-links { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .nav-suffix { display: none; }
   .nav-brand { padding: 10px 0; }
   .brand-link { font-size: 17px; }
   #asof { font-size: 11px; max-width: 52%; }
-  .mobile-nav { display: block; width: 100%; min-height: 44px; padding: 8px 12px;
-    font: inherit; font-size: 16px; color: var(--ink); background: var(--canvas);
-    border: 1px solid var(--hairline); border-radius: 8px; }
-  .mobile-nav:focus-visible { outline: 2px solid #245db1; outline-offset: 2px; }
   .equity-navigation { padding: 10px 16px; }
+  .fx-pair, .home-quote[id] { scroll-margin-top: 170px; }
   .footer-tile, .eyebrow, .dashboard-description, .home-reading-note,
   .hero-lead, .hero-desc, .hero-visual, .fx-rule-note, .fx-settings fieldset p,
   .fx-controls > .fx-muted, .observation-count, #view-home .dashboard-status { display: none; }
@@ -684,4 +696,7 @@ tr:last-child td {
   .tracking-latest strong { font-size: 26px; }
   .tracking-latest span { font-size: 12px; color: var(--body-muted); }
   .tracking-prices > summary { display: list-item; font-size: 14px; line-height: 40px; cursor: pointer; color: var(--body-muted); }
+}
+@media (max-width: 360px) {
+  .sub-nav .nav-links a { font-size: 11px; }
 }

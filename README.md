@@ -63,11 +63,15 @@ Caps use compact units with at most one decimal place; approximate caps are mark
 and unavailable values remain missing. Raw History cells omit currency symbols;
 section labels and caps retain units. Normalized prices start at 100.
 
-Phones use a numbers-first layout: section selectors, compact match cards, and
+Phones use a numbers-first layout: visible themed tabs, compact match cards, and
 tracking histories available on tap. Introductory copy and footer disclaimers are
 hidden, while units, observation dates and data availability remain explicit.
 Metrics includes concise **How to read** explanations, expanded on desktop and
 collapsed on phones. See [frontend conventions](docs/DESIGN.md).
+
+Every Home quote links to its exact chart or rate; these destinations can be
+bookmarked (for example `#metrics/vix` or `#bonds/rate-us-10y`). History x-axes show
+up to four dates on phones and five on desktop, always including the year.
 
 FX rates omit conversion spreads; futures can roll contracts; equity indices are
 price indices; bond indices include reinvested interest. Some bond history predates

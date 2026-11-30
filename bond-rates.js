@@ -28,20 +28,22 @@ function validateBondRates(data) {
   if (lower.asOf && lower.asOf===upper.asOf && lower.history.at(-1).close>upper.history.at(-1).close) throw new Error('Inverted Fed range');
 }
 
-function bondRateRow(code) {
+function bondRateRow(code, link = false) {
+  const row = (name,value,change,detail) => homeRow(name,value,change,detail,
+    link ? `#bonds/rate-${code}` : '', link ? '' : `bonds-rate-${code}`);
   const rates=bondsDashboard.state.data?.rates || [];
   const item=rates.find(p=>p.code===code);
   const name=code==='ffr' ? 'Fed target range' : bondRateSpecs.find(p=>p[0]===code)?.[1] || code;
   if (code==='ffr') {
     const low=rates.find(p=>p.code==='ffr-lower'), high=rates.find(p=>p.code==='ffr-upper');
-    if (!low?.history.length || !high?.history.length || low.asOf!==high.asOf) return homeRow(name,'—','','Unavailable / dates differ');
+    if (!low?.history.length || !high?.history.length || low.asOf!==high.asOf) return row(name,'—','','Unavailable / dates differ');
     const value=`${historyNumber(low.history.at(-1).close,2)}–${historyNumber(high.history.at(-1).close,2)}%`;
-    return homeRow(name,value,'',`${low.asOf}${[low,high].some(p=>p.status==='stale')?' · Delayed':''}`);
+    return row(name,value,'',`${low.asOf}${[low,high].some(p=>p.status==='stale')?' · Delayed':''}`);
   }
-  if (!item?.history.length) return homeRow(name,'—','','Unavailable');
+  if (!item?.history.length) return row(name,'—','','Unavailable');
   const last=item.history.at(-1), prior=item.history.at(-2);
   const delta=prior ? (last.close-prior.close)*100 : null;
-  return homeRow(name,`${historyNumber(last.close,code==='bok'?2:3)}%`,
+  return row(name,`${historyNumber(last.close,code==='bok'?2:3)}%`,
     delta===null ? '—' : `${delta>=0?'+':''}${historyNumber(delta,1)} bp`,
     `${last.date}${item.status==='stale'?' · Delayed':''}`);
 }
@@ -55,6 +57,6 @@ function renderBondRates() {
       <div class="bond-rate-groups">${[
         ['Korea',['bok',...['2','3','5','10','20','30'].map(n=>`kr-${n}y`)]],
         ['United States',['ffr','effr',...['3m','1y','2y','5y','10y','20y','30y'].map(n=>`us-${n}`)]]
-      ].map(([name,codes])=>`<section class="bond-rate-panel"><h3>${name}</h3><ul class="home-quotes">${codes.map(bondRateRow).join('')}</ul></section>`).join('')}</div>
+      ].map(([name,codes])=>`<section class="bond-rate-panel"><h3>${name}</h3><ul class="home-quotes">${codes.map(code=>bondRateRow(code)).join('')}</ul></section>`).join('')}</div>
       <p class="fx-muted">BOK ECOS · Federal Reserve / FRED · <a href="docs/BOND-RATES.md">Sources &amp; timing</a></p>`;
 }

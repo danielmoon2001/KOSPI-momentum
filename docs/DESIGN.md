@@ -9,7 +9,8 @@ their desktop tables and thresholds. Tracking records are grouped by market.
 - Content is bounded to 1068 px, with a 52 px sticky grey navigation bar.
   Top-level links sit beside Moon Quixote, with an underline and `aria-current`
   on the active route. Equity sublinks occupy a second row only in that section.
-  On phones, native section and equity-page selectors replace the link rows.
+  Phones use visible, themed link grids: four columns for sections and three for
+  equity pages, with a filled active tab. Navigation never opens an OS popup.
 - The overview uses a two-column hero above 860 px and one column below it.
   Five lightweight links show the market/tracking label, arrow, and count.
 - The shared market view contains a dark summary, light raw history, parchment
@@ -43,6 +44,8 @@ Phones prioritize levels, changes, dates and controls. Introductory paragraphs,
 hero artwork, criteria strip and footer disclaimers are hidden; the desktop copy
 remains unchanged. Units, observation dates, errors and delayed/unavailable labels
 remain visible. Home retains its numerical summaries with tighter spacing.
+Tabs have 44 px touch targets; equity labels shorten on phones without changing
+their routes or desktop names. Chart range selectors remain native controls.
 
 Equity matches use compact stock cards with latest close, cap and both screening
 ratios instead of the desktop summary table. Raw and normalized history remain
@@ -63,7 +66,9 @@ behavior. Keep provider data escaped before inserting names or symbols into HTML
 ## Dashboard, FX and commodities
 
 Home uses a numerical market-pulse strip followed by six compact summary panels.
-Each panel header links to its full section. Selected latest levels, daily changes,
+Each panel header links to its full section. Each quote's entire row/tile links to
+its specific chart or rate, including the number and change, not just the label.
+Selected latest levels, daily changes,
 units and observation dates provide the overview; there are no homepage charts.
 The Bonds summary includes BOK, Korea 3Y/10Y, the Fed target range and US 2Y/10Y
 above selected total-return indices. Rates show percent levels and bp changes.
@@ -85,7 +90,10 @@ available coverage. No earlier observations are synthesized.
 The renderer and technical calculations are shared. Chart cards use two columns on desktop and
 one on mobile. Charts scale to each panel with no fixed minimum width or horizontal chart scrolling.
 Phone layouts use a landscape SVG (height about 62% of width), a 42-unit left axis
-margin and 8-unit right margin, compact axis values and month/day labels. Panel
+margin and 8-unit right margin, and compact axis values. History x-axes show up to
+four calendar-spaced labels on phones and five on desktop, including endpoints.
+Each label has month/day above the four-digit year; one/two-observation ranges
+use fewer labels. Axis dates can fall between trading observations. Panel
 horizontal padding is 12 px. Desktop chart geometry remains 480 × 255;
 full dates and exact values remain in daily tables. Tables retain horizontal scrolling. Native details expose exact daily rates, indicator values and signals;
 keyboard and touch access do not depend on hovering. Chart paths retain every
@@ -98,3 +106,17 @@ chart starts at 1M (30 calendar days), independently adjustable.
 Metrics shares the chart cards and range controls, with no trading-indicator form.
 It shows absolute changes, per-source observation dates and explicit delayed/unavailable states.
 Each metric includes a short definition and interpretation, documented in [Metrics](METRICS.md).
+
+## Direct destinations
+
+`#<section>/<code>` opens and focuses a chart (for example `#metrics/vix`,
+`#fx/JPY` or `#crypto/bitcoin`). Bond rate rows use `#bonds/rate-<code>`;
+`#bonds/rate-kr-3y` and `#bonds/kr-3y` deliberately target the yield and total-return
+index separately. USD links to the card containing its morning reference and
+separate daily chart. Counts still open their equity/tracking pages.
+
+Direct links work on a fresh load and with Back/Forward. The renderer waits for
+the destination dataset, then scrolls below the sticky header and focuses it once.
+Unrelated late responses do not reposition the page. Invalid/missing item codes
+leave the parent section usable. Existing section-only URLs and equity aliases
+are preserved. These routes neither fetch extra observations nor alter chart settings.

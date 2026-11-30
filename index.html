@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261128-mobile">
-  <script src="fx-analysis.js?v=20261128-mobile" defer></script>
-  <script src="history-dashboard.js?v=20261128-mobile" defer></script>
-  <script src="fx.js?v=20261128-mobile" defer></script>
-  <script src="commodities.js?v=20261128-mobile" defer></script>
-  <script src="bond-rates.js?v=20261128-mobile" defer></script>
-  <script src="crypto-bonds.js?v=20261128-mobile" defer></script>
-  <script src="indices.js?v=20261128-mobile" defer></script>
-  <script src="metrics.js?v=20261128-mobile" defer></script>
-  <script src="home.js?v=20261128-mobile" defer></script>
-  <script src="script.js?v=20261128-mobile" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-navigation">
+  <script src="fx-analysis.js?v=20261130-navigation" defer></script>
+  <script src="history-dashboard.js?v=20261130-navigation" defer></script>
+  <script src="fx.js?v=20261130-navigation" defer></script>
+  <script src="commodities.js?v=20261130-navigation" defer></script>
+  <script src="bond-rates.js?v=20261130-navigation" defer></script>
+  <script src="crypto-bonds.js?v=20261130-navigation" defer></script>
+  <script src="indices.js?v=20261130-navigation" defer></script>
+  <script src="metrics.js?v=20261130-navigation" defer></script>
+  <script src="home.js?v=20261130-navigation" defer></script>
+  <script src="script.js?v=20261130-navigation" defer></script>
 </head>
 <body>
   <!-- Shared navigation and last-fetch date -->
@@ -34,28 +34,17 @@
         </div>
       </div>
       <p id="asof">Loading…</p>
-      <select id="mobile-section" class="mobile-nav" aria-label="Dashboard section">
-        <option value="#home">Dashboard</option><option value="#overview">Equities</option>
-        <option value="#indices">Indices</option><option value="#fx">FX</option>
-        <option value="#commodities">Commodities</option><option value="#crypto">Crypto</option>
-        <option value="#bonds">Bonds</option><option value="#metrics">Metrics</option>
-      </select>
     </div>
   </nav>
   <nav id="equity-navigation" class="equity-navigation" aria-label="Equity pages" style="display:none">
     <div class="content-bound">
         <span class="section-label">Equities</span>
-        <select id="mobile-equity" class="mobile-nav" aria-label="Equity page">
-          <option value="#overview">Equity overview</option><option value="#KOSPImatches">KOSPI matches</option>
-          <option value="#USmatches">US matches</option><option value="#JapanMatches">Japan matches</option>
-          <option value="#HKmatches">Hong Kong matches</option><option value="#tracking">Tracking</option>
-        </select>
         <div class="nav-links">
           <a href="#overview" id="nav-overview">Overview</a>
-          <a href="#KOSPImatches" id="nav-kospi">KOSPI Matches</a>
-          <a href="#USmatches" id="nav-us">US Matches</a>
-          <a href="#JapanMatches" id="nav-japan">Japan Matches</a>
-          <a href="#HKmatches" id="nav-hk">Hong Kong Matches</a>
+          <a href="#KOSPImatches" id="nav-kospi">KOSPI<span class="nav-suffix"> Matches</span></a>
+          <a href="#USmatches" id="nav-us">US<span class="nav-suffix"> Matches</span></a>
+          <a href="#JapanMatches" id="nav-japan">Japan<span class="nav-suffix"> Matches</span></a>
+          <a href="#HKmatches" id="nav-hk">Hong Kong<span class="nav-suffix"> Matches</span></a>
           <a href="#tracking" id="nav-tracking">Tracking</a>
         </div>
     </div>

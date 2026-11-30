@@ -50,7 +50,7 @@ class HistoryDashboard {
     const width = mobile ? Math.max(240, Math.min(600, window.innerWidth - 72)) : 480;
     const height = mobile ? Math.round(width * 0.62) : 255;
     const left = mobile ? 42 : 70, right = width - (mobile ? 8 : 30);
-    const top = mobile ? 10 : 20, bottom = height - (mobile ? 24 : 35);
+    const top = mobile ? 10 : 20, bottom = height - 40;
     const x = date => left + (Date.parse(date) - first) / (last - first || 1) * (right - left);
     const y = value => top + (high - value * units) / (high - low) * (bottom - top);
     const ticks = [0,1,2,3,4].map(i => {
@@ -71,7 +71,12 @@ class HistoryDashboard {
       return result;
     }).join('');
     const endpoint = history.at(-1);
-    return `<div class="fx-chart-scroll"><svg class="fx-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily ${view.valueLabel ? 'observations' : 'closes'} (${escapeHTML(unitLabel)}). Exact values in the daily table.">${ticks}${lines}${hover}${markers}<circle cx="${x(endpoint.date)}" cy="${y(endpoint.close)}" r="2.5" fill="#245db1"/><text x="${left}" y="${height - 6}">${mobile ? history[0].date.slice(5) : history[0].date}</text><text x="${right}" y="${height - 6}" text-anchor="end">${mobile ? endpoint.date.slice(5) : endpoint.date}</text></svg></div>
+    // Calendar-spaced labels need not coincide with a trading observation.
+    const count = Math.min(mobile ? 4 : 5, history.length);
+    const dates = [...new Set(Array.from({length:count}, (_,i) =>
+      new Date(first + Math.round((last-first)/86400000 * i / (count-1 || 1))*86400000).toISOString().slice(0,10)))];
+    const dateTicks = dates.map((date,i) => `<text class="chart-date-tick" x="${x(date)}" y="${height-20}" text-anchor="${i===0 ? 'start' : i===dates.length-1 ? 'end' : 'middle'}"><tspan x="${x(date)}">${date.slice(5)}</tspan><tspan x="${x(date)}" dy="14">${date.slice(0,4)}</tspan></text>`).join('');
+    return `<div class="fx-chart-scroll"><svg class="fx-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily ${view.valueLabel ? 'observations' : 'closes'} (${escapeHTML(unitLabel)}). Exact values in the daily table.">${ticks}${lines}${hover}${markers}<circle cx="${x(endpoint.date)}" cy="${y(endpoint.close)}" r="2.5" fill="#245db1"/>${dateTicks}</svg></div>
       <div class="fx-chart-key">${series.map(line => `<span><i style="background:${line.color}"></i>${line.label}</span>`).join('')}${this.settings.filter ? '<span>▲ Long · ▼ Short · ◆ Exit</span>' : ''}${this.settings.bands ? '<span>○ Channel breakout</span>' : ''}</div>`;
   }
 
@@ -138,7 +143,7 @@ class HistoryDashboard {
     container.innerHTML = groups.map(group => `${group.label ? `<h2 class="history-group-title">${escapeHTML(group.label)}</h2>` : ''}<div class="fx-pairs">${group.items.map(item => {
       const view = this.config.describe(item);
       const note = this.config.note ? this.config.note(item) : '';
-      return `<article class="fx-panel fx-pair" id="${this.config.id}-card-${item.code}"><div class="fx-pair-heading"><div><h2>${escapeHTML(view.title)}</h2><p class="fx-muted">${escapeHTML(view.subtitle)}</p></div></div>
+      return `<article class="fx-panel fx-pair" id="${this.config.id}-card-${item.code}" tabindex="-1"><div class="fx-pair-heading"><div><h2>${escapeHTML(view.title)}</h2><p class="fx-muted">${escapeHTML(view.subtitle)}</p></div></div>
         ${note ? `<p class="fx-muted metric-note${item.status === 'stale' || item.status === 'unavailable' ? ' data-warning' : ''}">${escapeHTML(note)}</p>` : ''}
         ${item.history.length ? `${this.rangeControls(item)}<div class="history-body">${this.cardBody(item)}</div>` : '<p class="empty-state">Source unavailable. No value substituted.</p>'}
         ${this.config.guide ? `<details class="metric-guide" ${(window.innerWidth || 1024) > 760 ? 'open' : ''}><summary>How to read</summary><p>${escapeHTML(this.config.guide(item))}</p></details>` : ''}</article>`;

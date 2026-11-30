@@ -10,6 +10,28 @@ let trackingState = { loading: true };
 const $ = (selector) => document.querySelector(selector);
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
+const currentRoute = () => window.location.hash.split('/')[0];
+let pendingDestination = window.location.hash;
+
+// A bookmarked quote waits for its own dataset, without late loads stealing scroll.
+function revealDestination() {
+  if (pendingDestination !== window.location.hash) return;
+  const [route, code, extra] = pendingDestination.split('/');
+  const section = route.slice(1);
+  if (extra || !/^[A-Za-z0-9_-]+$/.test(code || '')
+      || !['indices','fx','commodities','crypto','bonds','metrics'].includes(section)) {
+    pendingDestination = null;
+    return;
+  }
+  const id = section === 'bonds' && code.startsWith('rate-')
+    ? `bonds-${code}` : `${section}-card-${code}`;
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({block:'start',behavior:'instant'});
+  target.focus({preventScroll:true});
+  pendingDestination = null;
+}
+
 // Display formatting does not alter the generated result data.
 function formatDate(value) {
   const [year, month, day] = value.split("-").map(Number);
@@ -54,9 +76,9 @@ function formatCap(stock, market) {
 
 // Market routes share one set of tables; clear them before each render.
 function activeMarket() {
-  const found = Object.keys(markets).find(key => markets[key].route === window.location.hash);
+  const found = Object.keys(markets).find(key => markets[key].route === currentRoute());
   if (found) return found;
-  if (["#KOSPImatches", "#matches"].includes(window.location.hash)) return "kospi";
+  if (["#KOSPImatches", "#matches"].includes(currentRoute())) return "kospi";
   return null;
 }
 
@@ -231,19 +253,19 @@ async function loadTracking() {
 
 // Late data responses must always render the currently selected route.
 function syncView(scroll = false) {
+  const route = currentRoute();
+  if (scroll) pendingDestination = window.location.hash;
   const key = activeMarket();
-  const tracking = window.location.hash === "#tracking";
-  const fx = window.location.hash === "#fx";
-  const commodities = window.location.hash === "#commodities";
-  const equities = !!key || tracking || ["#overview", "#equities"].includes(window.location.hash);
-  const crypto = window.location.hash === "#crypto";
-  const bonds = window.location.hash === "#bonds";
-  const indices = window.location.hash === "#indices";
-  const metrics = window.location.hash === "#metrics";
+  const tracking = route === "#tracking";
+  const fx = route === "#fx";
+  const commodities = route === "#commodities";
+  const equities = !!key || tracking || ["#overview", "#equities"].includes(route);
+  const crypto = route === "#crypto";
+  const bonds = route === "#bonds";
+  const indices = route === "#indices";
+  const metrics = route === "#metrics";
   const home = !metrics && !equities && !fx && !commodities && !crypto && !bonds && !indices;
   const current = tracking ? "tracking" : key || "overview";
-  $("#mobile-section").value = equities ? '#overview' : home ? '#home' : window.location.hash;
-  $("#mobile-equity").value = tracking ? '#tracking' : key ? markets[key].route : '#overview';
   for (const page of ["overview", ...Object.keys(markets), "tracking"]) {
     $(`#nav-${page}`).setAttribute("aria-current", page === current ? "page" : "false");
   }
@@ -298,7 +320,8 @@ function syncView(scroll = false) {
     ? `${metricData.metrics.filter(p => p.status === 'current').length}/5 refreshed · Observation dates vary`
     : metricsDashboard.state.loading ? 'Loading metrics…' : 'Metrics unavailable';
   if (home) renderHomeSummary();
-  if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+  revealDestination();
 }
 
 async function loadMarket(key) {
@@ -321,9 +344,14 @@ async function loadMarket(key) {
 }
 
 window.addEventListener("hashchange", () => syncView(true));
-for (const selector of ['#mobile-section', '#mobile-equity']) {
-  $(selector).addEventListener('change', event => { window.location.hash = event.target.value; });
-}
+window.addEventListener('click', event => {
+  const link = event.target.closest?.('a[href^="#"]');
+  // Re-clicking an existing deep link should reveal it again, too.
+  if (link && link.getAttribute('href') === window.location.hash) {
+    event.preventDefault();
+    syncView(true);
+  }
+});
 syncView();
 Promise.allSettled(Object.keys(markets).map(loadMarket));
 loadTracking();
@@ -338,7 +366,7 @@ metricsDashboard.init();
 // Recompute SVG coordinates when a phone rotates; per-chart selections survive.
 window.addEventListener('resize', () => {
   const dashboard = [fxDashboard,commoditiesDashboard,cryptoDashboard,bondsDashboard,indicesDashboard,metricsDashboard]
-    .find(d => `#${d.config.id}` === window.location.hash);
+    .find(d => `#${d.config.id}` === currentRoute());
   if (dashboard?.state.data) dashboard.render();
-  if (window.location.hash === '#tracking' && trackingState.data) renderTracking();
+  if (currentRoute() === '#tracking' && trackingState.data) renderTracking();
 });
