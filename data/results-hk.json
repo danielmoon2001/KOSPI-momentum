@@ -2,9 +2,9 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-11-30T21:59:39+09:00",
-  "snapshotAt": "2026-11-30T21:00:00+09:00",
-  "asOf": "2026-11-30",
+  "generatedAt": "2026-12-01T23:02:11+09:00",
+  "snapshotAt": "2026-12-01T21:00:00+09:00",
+  "asOf": "2026-12-01",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
@@ -16,70 +16,10 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
   ],
-  "stocks": [
-    {
-      "ticker": "0981.HK",
-      "name": "SMIC",
-      "indices": [
-        "Hang Seng"
-      ],
-      "marketCap": 476927852544,
-      "marketCapAsOf": "2026-11-30",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.81,
-      "priceRatio": 1.17,
-      "closes": [
-        48.74,
-        49.0,
-        45.3,
-        45.88,
-        53.4,
-        55.7
-      ]
-    },
-    {
-      "ticker": "2015.HK",
-      "name": "LI AUTO - W",
-      "indices": [
-        "Hang Seng"
-      ],
-      "marketCap": 95811993600,
-      "marketCapAsOf": "2026-11-30",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.55,
-      "priceRatio": 1.17,
-      "closes": [
-        41.62,
-        41.38,
-        42.4,
-        45.8,
-        48.36,
-        49.02
-      ]
-    },
-    {
-      "ticker": "2628.HK",
-      "name": "CHINA LIFE",
-      "indices": [
-        "Hang Seng"
-      ],
-      "marketCap": 692485226496,
-      "marketCapAsOf": "2026-11-30",
-      "marketCapMethod": "reported",
-      "volumeRatio": 2.01,
-      "priceRatio": 1.14,
-      "closes": [
-        21.58,
-        21.68,
-        21.28,
-        21.48,
-        23.26,
-        24.5
-      ]
-    }
-  ],
+  "stocks": [],
   "universe": {
     "name": "Hang Seng",
     "count": 95,
@@ -87,7 +27,7 @@
     "sources": [
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
-    "membershipAsOf": "2026-11-30",
+    "membershipAsOf": "2026-12-01",
     "referenceRepairs": null
   }
 }
