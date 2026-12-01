@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-01T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-11-30",
-      "snapshotAt": "2026-12-01T07:00:00+09:00"
+      "asOf": "2026-12-01",
+      "snapshotAt": "2026-12-02T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-01",
@@ -718,14 +718,20 @@
       "ticker": "MRNA",
       "name": "Moderna, Inc.",
       "foundDate": "2026-11-30",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-11-30",
           "close": 243.8
+        },
+        {
+          "date": "2026-12-01",
+          "close": 238.53
         }
-      ]
+      ],
+      "endedDate": "2026-12-01",
+      "completedAsOf": "2026-12-01"
     },
     {
       "id": "kospi:062040:2026-12-01",
@@ -833,6 +839,6 @@
       ]
     }
   ],
-  "snapshotAt": "2026-12-01T21:00:00+09:00",
-  "generatedAt": "2026-12-01T23:02:20+09:00"
+  "snapshotAt": "2026-12-02T07:00:00+09:00",
+  "generatedAt": "2026-12-02T07:01:20+09:00"
 }
