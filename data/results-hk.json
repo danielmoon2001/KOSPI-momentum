@@ -2,24 +2,44 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-01T23:02:11+09:00",
-  "snapshotAt": "2026-12-01T21:00:00+09:00",
-  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-02T23:07:06+09:00",
+  "snapshotAt": "2026-12-02T21:00:00+09:00",
+  "asOf": "2026-12-02",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-11-23",
-    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
     "2026-11-30",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
-  "stocks": [],
+  "stocks": [
+    {
+      "ticker": "0960.HK",
+      "name": "LONGFOR GROUP",
+      "indices": [
+        "Hang Seng"
+      ],
+      "marketCap": 26283481088,
+      "marketCapAsOf": "2026-12-02",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.72,
+      "priceRatio": 1.13,
+      "closes": [
+        3.22,
+        3.29,
+        3.57,
+        3.545,
+        3.805,
+        3.81
+      ]
+    }
+  ],
   "universe": {
     "name": "Hang Seng",
     "count": 95,
@@ -27,7 +47,7 @@
     "sources": [
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
-    "membershipAsOf": "2026-12-01",
+    "membershipAsOf": "2026-12-02",
     "referenceRepairs": null
   }
 }
