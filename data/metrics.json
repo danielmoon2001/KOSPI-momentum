@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
-  "snapshotAt": "2026-12-03T21:00:00+09:00",
-  "generatedAt": "2026-12-04T12:47:50+09:00",
+  "snapshotAt": "2026-12-04T07:00:00+09:00",
+  "generatedAt": "2026-12-04T12:49:30+09:00",
   "asOf": "2026-12-01",
   "metrics": [
     {
@@ -37329,11 +37329,15 @@
         {
           "date": "2026-12-02",
           "close": 18.38
+        },
+        {
+          "date": "2026-12-03",
+          "close": 18.46
         }
       ],
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "status": "current",
-      "fetchedAt": "2026-12-04T12:47:50+09:00"
+      "fetchedAt": "2026-12-04T12:49:30+09:00"
     },
     {
       "code": "move",
@@ -70471,5 +70475,6 @@
       "status": "current",
       "fetchedAt": "2026-12-04T12:47:50+09:00"
     }
-  ]
+  ],
+  "morningSnapshotAt": "2026-12-04T07:00:00+09:00"
 }

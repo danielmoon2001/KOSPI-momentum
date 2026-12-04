@@ -2,22 +2,41 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-04T12:45:41+09:00",
-  "asOf": "2026-12-02",
-  "snapshotAt": "2026-12-03T21:00:00+09:00",
+  "generatedAt": "2026-12-04T12:49:22+09:00",
+  "asOf": "2026-12-03",
+  "snapshotAt": "2026-12-04T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-11-25",
     "2026-11-27",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-03"
   ],
   "stocks": [
+    {
+      "ticker": "BIIB",
+      "name": "Biogen Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 45565583360,
+      "marketCapAsOf": "2026-12-03",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.27,
+      "priceRatio": 1.17,
+      "closes": [
+        264.2,
+        260.89,
+        255.59,
+        259.67,
+        308.25
+      ]
+    },
     {
       "ticker": "DDOG",
       "name": "Datadog, Inc.",
@@ -25,18 +44,17 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 67875998460,
-      "marketCapAsOf": "2026-12-02",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-02",
-      "volumeRatio": 1.65,
-      "priceRatio": 1.16,
+      "marketCap": 68789436416,
+      "marketCapAsOf": "2026-12-03",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.19,
+      "priceRatio": 1.13,
       "closes": [
-        158.25,
         165.75,
         170.86,
         184.87,
-        188.0
+        188.0,
+        190.53
       ]
     },
     {
@@ -46,38 +64,17 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 138491962910,
-      "marketCapAsOf": "2026-12-02",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-02",
-      "volumeRatio": 1.94,
+      "marketCap": 145301438464,
+      "marketCapAsOf": "2026-12-03",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.77,
       "priceRatio": 1.13,
       "closes": [
-        130.93,
         140.54,
         144.93,
         153.67,
-        153.92
-      ]
-    },
-    {
-      "ticker": "NCLH",
-      "name": "Norwegian Cruise Line Holdings Ltd.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 8795124597,
-      "marketCapAsOf": "2026-12-02",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-02",
-      "volumeRatio": 2.47,
-      "priceRatio": 1.13,
-      "closes": [
-        17.0,
-        16.97,
-        17.52,
-        19.05,
-        19.15
+        153.92,
+        161.45
       ]
     }
   ],
@@ -103,6 +100,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
       "https://en.wikipedia.org/w/index.php?oldid=1384572480"
     ],
-    "retrievedAt": "2026-12-04T12:45:41+09:00"
-  }
+    "retrievedAt": "2026-12-04T12:49:22+09:00"
+  },
+  "morningSession": "2026-12-03"
 }

@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-03T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-02",
-      "snapshotAt": "2026-12-03T21:00:00+09:00"
+      "asOf": "2026-12-03",
+      "snapshotAt": "2026-12-04T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-03",
@@ -1228,11 +1228,15 @@
       "name": "Datadog, Inc.",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 188.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 190.53
         }
       ]
     },
@@ -1243,11 +1247,15 @@
       "name": "Marvell Technology, Inc.",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 153.92
+        },
+        {
+          "date": "2026-12-03",
+          "close": 161.45
         }
       ]
     },
@@ -1257,16 +1265,37 @@
       "ticker": "NCLH",
       "name": "Norwegian Cruise Line Holdings Ltd.",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-02",
           "close": 19.15
+        },
+        {
+          "date": "2026-12-03",
+          "close": 19.14
+        }
+      ],
+      "endedDate": "2026-12-03",
+      "completedAsOf": "2026-12-03"
+    },
+    {
+      "id": "us:BIIB:2026-12-03",
+      "market": "us",
+      "ticker": "BIIB",
+      "name": "Biogen Inc.",
+      "foundDate": "2026-12-03",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "close": 308.25
         }
       ]
     }
   ],
-  "snapshotAt": "2026-12-03T21:00:00+09:00",
-  "generatedAt": "2026-12-04T12:46:40+09:00"
+  "snapshotAt": "2026-12-04T07:00:00+09:00",
+  "generatedAt": "2026-12-04T12:49:24+09:00"
 }
