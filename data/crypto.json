@@ -3,9 +3,9 @@
   "assetClass": "crypto",
   "priceBasis": "unadjusted-close",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-03T21:00:00+09:00",
-  "generatedAt": "2026-12-04T12:47:03+09:00",
-  "asOf": "2026-12-02",
+  "snapshotAt": "2026-12-04T21:00:00+09:00",
+  "generatedAt": "2026-12-04T21:01:56+09:00",
+  "asOf": "2026-12-03",
   "assets": [
     {
       "code": "bitcoin",
@@ -15,7 +15,7 @@
       "unit": "USD / BTC",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "history": [
         {
           "date": "2014-09-17",
@@ -17856,6 +17856,10 @@
         {
           "date": "2026-12-02",
           "close": 58867.992188
+        },
+        {
+          "date": "2026-12-03",
+          "close": 52760.890625
         }
       ]
     },
@@ -17867,7 +17871,7 @@
       "unit": "USD / ETH",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "history": [
         {
           "date": "2017-11-09",
@@ -31112,6 +31116,10 @@
         {
           "date": "2026-12-02",
           "close": 1645.016357
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1610.954956
         }
       ]
     }

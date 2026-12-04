@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-03",
-      "snapshotAt": "2026-12-03T21:00:00+09:00"
+      "asOf": "2026-12-04",
+      "snapshotAt": "2026-12-04T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-03",
       "snapshotAt": "2026-12-04T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-03",
-      "snapshotAt": "2026-12-03T21:00:00+09:00"
+      "asOf": "2026-12-04",
+      "snapshotAt": "2026-12-04T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-03",
-      "snapshotAt": "2026-12-03T21:00:00+09:00"
+      "asOf": "2026-12-04",
+      "snapshotAt": "2026-12-04T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -315,7 +315,7 @@
       "ticker": "079550",
       "name": "LIG디펜스앤에어로스페이스",
       "foundDate": "2026-11-26",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 5,
       "history": [
         {
@@ -341,8 +341,14 @@
         {
           "date": "2026-12-03",
           "close": 490000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 452000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:006800:2026-11-27",
@@ -525,7 +531,7 @@
       "ticker": "1177.HK",
       "name": "SBP GROUP",
       "foundDate": "2026-11-27",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 4,
       "history": [
         {
@@ -547,8 +553,14 @@
         {
           "date": "2026-12-03",
           "close": 6.16
+        },
+        {
+          "date": "2026-12-04",
+          "close": 6.125
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "us:HPQ:2026-11-27",
@@ -652,7 +664,7 @@
       "ticker": "267260",
       "name": "HD현대일렉트릭",
       "foundDate": "2026-11-30",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 3,
       "history": [
         {
@@ -670,8 +682,14 @@
         {
           "date": "2026-12-03",
           "close": 592000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 528000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:005940:2026-11-30",
@@ -733,7 +751,7 @@
       "ticker": "4062.T",
       "name": "IBIDEN CO., LTD.",
       "foundDate": "2026-11-30",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 3,
       "history": [
         {
@@ -751,8 +769,14 @@
         {
           "date": "2026-12-03",
           "close": 6537.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 6052.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "hk:0981.HK:2026-11-30",
@@ -823,7 +847,7 @@
       "ticker": "062040",
       "name": "산일전기",
       "foundDate": "2026-12-01",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -837,8 +861,14 @@
         {
           "date": "2026-12-03",
           "close": 149300.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 134000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:010120:2026-12-01",
@@ -846,7 +876,7 @@
       "ticker": "010120",
       "name": "LS ELECTRIC",
       "foundDate": "2026-12-01",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -860,8 +890,14 @@
         {
           "date": "2026-12-03",
           "close": 172000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 155700.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:032830:2026-12-01",
@@ -869,7 +905,7 @@
       "ticker": "032830",
       "name": "삼성생명",
       "foundDate": "2026-12-01",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -883,8 +919,14 @@
         {
           "date": "2026-12-03",
           "close": 280000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 271000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:454910:2026-12-01",
@@ -892,7 +934,7 @@
       "ticker": "454910",
       "name": "두산로보틱스",
       "foundDate": "2026-12-01",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -906,8 +948,14 @@
         {
           "date": "2026-12-03",
           "close": 61400.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 55900.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:018880:2026-12-01",
@@ -915,7 +963,7 @@
       "ticker": "018880",
       "name": "한온시스템",
       "foundDate": "2026-12-01",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -929,8 +977,14 @@
         {
           "date": "2026-12-03",
           "close": 3680.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 3480.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:010140:2026-12-01",
@@ -938,7 +992,7 @@
       "ticker": "010140",
       "name": "삼성중공업",
       "foundDate": "2026-12-01",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -952,8 +1006,14 @@
         {
           "date": "2026-12-03",
           "close": 16600.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 15380.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "japan:5801.T:2026-12-01",
@@ -982,7 +1042,7 @@
       "ticker": "006260",
       "name": "LS",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -992,8 +1052,14 @@
         {
           "date": "2026-12-03",
           "close": 233500.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 213500.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:298040:2026-12-02",
@@ -1001,7 +1067,7 @@
       "ticker": "298040",
       "name": "효성중공업",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1011,8 +1077,14 @@
         {
           "date": "2026-12-03",
           "close": 2404000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 2167000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:402340:2026-12-02",
@@ -1020,7 +1092,7 @@
       "ticker": "402340",
       "name": "SK스퀘어",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1030,8 +1102,14 @@
         {
           "date": "2026-12-03",
           "close": 851000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 793000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:034730:2026-12-02",
@@ -1039,7 +1117,7 @@
       "ticker": "034730",
       "name": "SK",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1049,8 +1127,14 @@
         {
           "date": "2026-12-03",
           "close": 570000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 554000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:000660:2026-12-02",
@@ -1058,7 +1142,7 @@
       "ticker": "000660",
       "name": "SK하이닉스",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1068,8 +1152,14 @@
         {
           "date": "2026-12-03",
           "close": 1337000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 1253000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:001440:2026-12-02",
@@ -1077,7 +1167,7 @@
       "ticker": "001440",
       "name": "대한전선",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1087,8 +1177,14 @@
         {
           "date": "2026-12-03",
           "close": 23750.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 20950.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:034020:2026-12-02",
@@ -1096,7 +1192,7 @@
       "ticker": "034020",
       "name": "두산에너빌리티",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1106,8 +1202,14 @@
         {
           "date": "2026-12-03",
           "close": 54700.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 49500.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:028260:2026-12-02",
@@ -1115,7 +1217,7 @@
       "ticker": "028260",
       "name": "삼성물산",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1125,8 +1227,14 @@
         {
           "date": "2026-12-03",
           "close": 303000.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 288500.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:047040:2026-12-02",
@@ -1134,7 +1242,7 @@
       "ticker": "047040",
       "name": "대우건설",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1144,8 +1252,14 @@
         {
           "date": "2026-12-03",
           "close": 12350.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 11480.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:078930:2026-12-02",
@@ -1153,7 +1267,7 @@
       "ticker": "078930",
       "name": "GS",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1163,8 +1277,14 @@
         {
           "date": "2026-12-03",
           "close": 82700.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 80000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "japan:5333.T:2026-12-02",
@@ -1172,7 +1292,7 @@
       "ticker": "5333.T",
       "name": "NGK CORP.",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1182,8 +1302,14 @@
         {
           "date": "2026-12-03",
           "close": 4876.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 4642.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "hk:0960.HK:2026-12-02",
@@ -1212,14 +1338,20 @@
       "ticker": "052690",
       "name": "한전기술",
       "foundDate": "2026-12-03",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-03",
           "close": 81700.0
+        },
+        {
+          "date": "2026-12-04",
+          "close": 76100.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "us:DDOG:2026-12-02",
@@ -1294,8 +1426,23 @@
           "close": 308.25
         }
       ]
+    },
+    {
+      "id": "kospi:018260:2026-12-04",
+      "market": "kospi",
+      "ticker": "018260",
+      "name": "삼성에스디에스",
+      "foundDate": "2026-12-04",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "close": 238000.0
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-04T07:00:00+09:00",
-  "generatedAt": "2026-12-04T12:49:24+09:00"
+  "snapshotAt": "2026-12-04T21:00:00+09:00",
+  "generatedAt": "2026-12-04T21:01:25+09:00"
 }
