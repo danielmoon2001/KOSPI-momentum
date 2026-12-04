@@ -191158,10 +191158,10 @@
     "quoteCurrency": "KRW",
     "source": "Yahoo Finance",
     "interval": "5m",
-    "snapshotAt": "2026-12-04T07:00:00+09:00",
+    "snapshotAt": "2026-12-05T07:00:00+09:00",
     "status": "current",
-    "value": 1317.699951,
-    "observedAt": "2026-12-04T07:00:00+09:00",
-    "fetchedAt": "2026-12-04T12:49:31+09:00"
+    "value": 1317.369995,
+    "observedAt": "2026-12-05T07:00:00+09:00",
+    "fetchedAt": "2026-12-05T07:02:16+09:00"
   }
 }

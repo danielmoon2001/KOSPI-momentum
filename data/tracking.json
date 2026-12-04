@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-04T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-03",
-      "snapshotAt": "2026-12-04T07:00:00+09:00"
+      "asOf": "2026-12-04",
+      "snapshotAt": "2026-12-05T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-04",
@@ -1359,7 +1359,7 @@
       "ticker": "DDOG",
       "name": "Datadog, Inc.",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1369,8 +1369,14 @@
         {
           "date": "2026-12-03",
           "close": 190.53
+        },
+        {
+          "date": "2026-12-04",
+          "close": 186.54
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "us:MRVL:2026-12-02",
@@ -1378,7 +1384,7 @@
       "ticker": "MRVL",
       "name": "Marvell Technology, Inc.",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1388,8 +1394,14 @@
         {
           "date": "2026-12-03",
           "close": 161.45
+        },
+        {
+          "date": "2026-12-04",
+          "close": 151.91
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "us:NCLH:2026-12-02",
@@ -1418,14 +1430,20 @@
       "ticker": "BIIB",
       "name": "Biogen Inc.",
       "foundDate": "2026-12-03",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-03",
           "close": 308.25
+        },
+        {
+          "date": "2026-12-04",
+          "close": 301.54
         }
-      ]
+      ],
+      "endedDate": "2026-12-04",
+      "completedAsOf": "2026-12-04"
     },
     {
       "id": "kospi:018260:2026-12-04",
@@ -1441,8 +1459,53 @@
           "close": 238000.0
         }
       ]
+    },
+    {
+      "id": "us:FTNT:2026-12-04",
+      "market": "us",
+      "ticker": "FTNT",
+      "name": "Fortinet, Inc.",
+      "foundDate": "2026-12-04",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "close": 178.25
+        }
+      ]
+    },
+    {
+      "id": "us:FFIV:2026-12-04",
+      "market": "us",
+      "ticker": "FFIV",
+      "name": "F5, Inc.",
+      "foundDate": "2026-12-04",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "close": 395.9
+        }
+      ]
+    },
+    {
+      "id": "us:AKAM:2026-12-04",
+      "market": "us",
+      "ticker": "AKAM",
+      "name": "Akamai Technologies, Inc.",
+      "foundDate": "2026-12-04",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "close": 108.82
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-04T21:00:00+09:00",
-  "generatedAt": "2026-12-04T21:01:25+09:00"
+  "snapshotAt": "2026-12-05T07:00:00+09:00",
+  "generatedAt": "2026-12-05T07:02:12+09:00"
 }
