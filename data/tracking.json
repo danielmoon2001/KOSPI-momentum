@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-02",
-      "snapshotAt": "2026-12-02T21:00:00+09:00"
+      "asOf": "2026-12-03",
+      "snapshotAt": "2026-12-03T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-01",
-      "snapshotAt": "2026-12-02T07:00:00+09:00"
+      "asOf": "2026-12-02",
+      "snapshotAt": "2026-12-03T21:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-02",
-      "snapshotAt": "2026-12-02T21:00:00+09:00"
+      "asOf": "2026-12-03",
+      "snapshotAt": "2026-12-03T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-02",
-      "snapshotAt": "2026-12-02T21:00:00+09:00"
+      "asOf": "2026-12-03",
+      "snapshotAt": "2026-12-03T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -316,7 +316,7 @@
       "name": "LIG디펜스앤에어로스페이스",
       "foundDate": "2026-11-26",
       "status": "active",
-      "survivedSessions": 4,
+      "survivedSessions": 5,
       "history": [
         {
           "date": "2026-11-26",
@@ -337,6 +337,10 @@
         {
           "date": "2026-12-02",
           "close": 464500.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 490000.0
         }
       ]
     },
@@ -522,7 +526,7 @@
       "name": "SBP GROUP",
       "foundDate": "2026-11-27",
       "status": "active",
-      "survivedSessions": 3,
+      "survivedSessions": 4,
       "history": [
         {
           "date": "2026-11-27",
@@ -539,6 +543,10 @@
         {
           "date": "2026-12-02",
           "close": 6.125
+        },
+        {
+          "date": "2026-12-03",
+          "close": 6.16
         }
       ]
     },
@@ -645,7 +653,7 @@
       "name": "HD현대일렉트릭",
       "foundDate": "2026-11-30",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-11-30",
@@ -658,6 +666,10 @@
         {
           "date": "2026-12-02",
           "close": 493000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 592000.0
         }
       ]
     },
@@ -692,7 +704,7 @@
       "ticker": "000810",
       "name": "삼성화재",
       "foundDate": "2026-11-30",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -706,8 +718,14 @@
         {
           "date": "2026-12-02",
           "close": 570000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 566000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-03",
+      "completedAsOf": "2026-12-03"
     },
     {
       "id": "japan:4062.T:2026-11-30",
@@ -716,7 +734,7 @@
       "name": "IBIDEN CO., LTD.",
       "foundDate": "2026-11-30",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-11-30",
@@ -729,6 +747,10 @@
         {
           "date": "2026-12-02",
           "close": 6087.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 6537.0
         }
       ]
     },
@@ -802,7 +824,7 @@
       "name": "산일전기",
       "foundDate": "2026-12-01",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-01",
@@ -811,6 +833,10 @@
         {
           "date": "2026-12-02",
           "close": 140900.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 149300.0
         }
       ]
     },
@@ -821,7 +847,7 @@
       "name": "LS ELECTRIC",
       "foundDate": "2026-12-01",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-01",
@@ -830,6 +856,10 @@
         {
           "date": "2026-12-02",
           "close": 151700.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 172000.0
         }
       ]
     },
@@ -840,7 +870,7 @@
       "name": "삼성생명",
       "foundDate": "2026-12-01",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-01",
@@ -848,6 +878,10 @@
         },
         {
           "date": "2026-12-02",
+          "close": 280000.0
+        },
+        {
+          "date": "2026-12-03",
           "close": 280000.0
         }
       ]
@@ -859,7 +893,7 @@
       "name": "두산로보틱스",
       "foundDate": "2026-12-01",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-01",
@@ -868,6 +902,10 @@
         {
           "date": "2026-12-02",
           "close": 58700.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 61400.0
         }
       ]
     },
@@ -878,7 +916,7 @@
       "name": "한온시스템",
       "foundDate": "2026-12-01",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-01",
@@ -887,6 +925,10 @@
         {
           "date": "2026-12-02",
           "close": 3670.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 3680.0
         }
       ]
     },
@@ -897,7 +939,7 @@
       "name": "삼성중공업",
       "foundDate": "2026-12-01",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-01",
@@ -906,6 +948,10 @@
         {
           "date": "2026-12-02",
           "close": 16200.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 16600.0
         }
       ]
     },
@@ -937,11 +983,15 @@
       "name": "LS",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 212500.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 233500.0
         }
       ]
     },
@@ -952,11 +1002,15 @@
       "name": "효성중공업",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 2116000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 2404000.0
         }
       ]
     },
@@ -967,11 +1021,15 @@
       "name": "SK스퀘어",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 836000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 851000.0
         }
       ]
     },
@@ -982,11 +1040,15 @@
       "name": "SK",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 554000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 570000.0
         }
       ]
     },
@@ -997,11 +1059,15 @@
       "name": "SK하이닉스",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 1291000.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1337000.0
         }
       ]
     },
@@ -1012,11 +1078,15 @@
       "name": "대한전선",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 20250.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 23750.0
         }
       ]
     },
@@ -1027,11 +1097,15 @@
       "name": "두산에너빌리티",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 48700.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 54700.0
         }
       ]
     },
@@ -1042,11 +1116,15 @@
       "name": "삼성물산",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 289500.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 303000.0
         }
       ]
     },
@@ -1057,11 +1135,15 @@
       "name": "대우건설",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 11540.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 12350.0
         }
       ]
     },
@@ -1072,11 +1154,15 @@
       "name": "GS",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 76500.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 82700.0
         }
       ]
     },
@@ -1087,11 +1173,15 @@
       "name": "NGK CORP.",
       "foundDate": "2026-12-02",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-02",
           "close": 4648.0
+        },
+        {
+          "date": "2026-12-03",
+          "close": 4876.0
         }
       ]
     },
@@ -1101,16 +1191,82 @@
       "ticker": "0960.HK",
       "name": "LONGFOR GROUP",
       "foundDate": "2026-12-02",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-02",
           "close": 3.81
+        },
+        {
+          "date": "2026-12-03",
+          "close": 3.805
+        }
+      ],
+      "endedDate": "2026-12-03",
+      "completedAsOf": "2026-12-03"
+    },
+    {
+      "id": "kospi:052690:2026-12-03",
+      "market": "kospi",
+      "ticker": "052690",
+      "name": "한전기술",
+      "foundDate": "2026-12-03",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "close": 81700.0
+        }
+      ]
+    },
+    {
+      "id": "us:DDOG:2026-12-02",
+      "market": "us",
+      "ticker": "DDOG",
+      "name": "Datadog, Inc.",
+      "foundDate": "2026-12-02",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-02",
+          "close": 188.0
+        }
+      ]
+    },
+    {
+      "id": "us:MRVL:2026-12-02",
+      "market": "us",
+      "ticker": "MRVL",
+      "name": "Marvell Technology, Inc.",
+      "foundDate": "2026-12-02",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-02",
+          "close": 153.92
+        }
+      ]
+    },
+    {
+      "id": "us:NCLH:2026-12-02",
+      "market": "us",
+      "ticker": "NCLH",
+      "name": "Norwegian Cruise Line Holdings Ltd.",
+      "foundDate": "2026-12-02",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-02",
+          "close": 19.15
         }
       ]
     }
   ],
-  "snapshotAt": "2026-12-02T21:00:00+09:00",
-  "generatedAt": "2026-12-02T23:07:15+09:00"
+  "snapshotAt": "2026-12-03T21:00:00+09:00",
+  "generatedAt": "2026-12-04T12:46:40+09:00"
 }
