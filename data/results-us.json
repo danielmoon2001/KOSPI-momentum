@@ -2,9 +2,9 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-05T07:02:11+09:00",
+  "generatedAt": "2026-12-06T21:01:25+09:00",
   "asOf": "2026-12-04",
-  "snapshotAt": "2026-12-05T07:00:00+09:00",
+  "snapshotAt": "2026-12-06T21:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
@@ -29,7 +29,7 @@
       "marketCap": 130962014208,
       "marketCapAsOf": "2026-12-04",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.97,
+      "volumeRatio": 1.99,
       "priceRatio": 1.25,
       "closes": [
         139.48,
@@ -103,7 +103,6 @@
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
       "https://en.wikipedia.org/w/index.php?oldid=1384572480"
     ],
-    "retrievedAt": "2026-12-05T07:02:11+09:00"
-  },
-  "morningSession": "2026-12-04"
+    "retrievedAt": "2026-12-06T21:01:25+09:00"
+  }
 }

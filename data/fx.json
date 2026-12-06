@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "quoteCurrency": "KRW",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-05T21:00:00+09:00",
-  "generatedAt": "2026-12-06T10:02:40+09:00",
+  "snapshotAt": "2026-12-06T21:00:00+09:00",
+  "generatedAt": "2026-12-06T21:02:12+09:00",
   "asOf": "2026-12-04",
   "pairs": [
     {
