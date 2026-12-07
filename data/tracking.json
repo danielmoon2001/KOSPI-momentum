@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-07T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-04",
-      "snapshotAt": "2026-12-07T07:00:00+09:00"
+      "asOf": "2026-12-07",
+      "snapshotAt": "2026-12-08T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-07",
@@ -1470,14 +1470,20 @@
       "ticker": "FTNT",
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-04",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-04",
           "close": 178.25
+        },
+        {
+          "date": "2026-12-07",
+          "close": 168.39
         }
-      ]
+      ],
+      "endedDate": "2026-12-07",
+      "completedAsOf": "2026-12-07"
     },
     {
       "id": "us:FFIV:2026-12-04",
@@ -1485,14 +1491,20 @@
       "ticker": "FFIV",
       "name": "F5, Inc.",
       "foundDate": "2026-12-04",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-04",
           "close": 395.9
+        },
+        {
+          "date": "2026-12-07",
+          "close": 395.88
         }
-      ]
+      ],
+      "endedDate": "2026-12-07",
+      "completedAsOf": "2026-12-07"
     },
     {
       "id": "us:AKAM:2026-12-04",
@@ -1500,14 +1512,20 @@
       "ticker": "AKAM",
       "name": "Akamai Technologies, Inc.",
       "foundDate": "2026-12-04",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-04",
           "close": 108.82
+        },
+        {
+          "date": "2026-12-07",
+          "close": 107.22
         }
-      ]
+      ],
+      "endedDate": "2026-12-07",
+      "completedAsOf": "2026-12-07"
     },
     {
       "id": "kospi:010130:2026-12-07",
@@ -1585,6 +1603,6 @@
       ]
     }
   ],
-  "snapshotAt": "2026-12-07T21:00:00+09:00",
-  "generatedAt": "2026-12-07T21:01:24+09:00"
+  "snapshotAt": "2026-12-08T07:00:00+09:00",
+  "generatedAt": "2026-12-08T07:01:18+09:00"
 }

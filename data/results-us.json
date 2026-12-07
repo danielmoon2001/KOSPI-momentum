@@ -2,108 +2,33 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-06T21:01:25+09:00",
-  "asOf": "2026-12-04",
-  "snapshotAt": "2026-12-07T07:00:00+09:00",
+  "generatedAt": "2026-12-08T07:01:17+09:00",
+  "asOf": "2026-12-07",
+  "snapshotAt": "2026-12-08T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-11-27",
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-07"
   ],
-  "stocks": [
-    {
-      "ticker": "FTNT",
-      "name": "Fortinet, Inc.",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 130962014208,
-      "marketCapAsOf": "2026-12-04",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.99,
-      "priceRatio": 1.25,
-      "closes": [
-        139.48,
-        144.42,
-        145.5,
-        147.84,
-        164.58,
-        178.25
-      ]
-    },
-    {
-      "ticker": "FFIV",
-      "name": "F5, Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 22540996608,
-      "marketCapAsOf": "2026-12-04",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.84,
-      "priceRatio": 1.21,
-      "closes": [
-        322.86,
-        328.64,
-        333.29,
-        331.72,
-        391.9,
-        395.9
-      ]
-    },
-    {
-      "ticker": "AKAM",
-      "name": "Akamai Technologies, Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 15695017984,
-      "marketCapAsOf": "2026-12-04",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.54,
-      "priceRatio": 1.16,
-      "closes": [
-        90.62,
-        94.1,
-        96.5,
-        94.97,
-        101.44,
-        108.82
-      ]
-    }
-  ],
+  "stocks": [],
   "universe": {
     "name": "Nasdaq-100 ∪ S&P 500",
     "count": 518,
-    "screenedCount": 516,
-    "excludedSecurities": [
-      {
-        "ticker": "AES",
-        "firstNonTradingDate": "2026-12-02",
-        "reason": "AES common shares were suspended before the December 2 market open following completion of its acquisition by the GIP/EQT-led consortium.",
-        "source": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
-      },
-      {
-        "ticker": "TECH",
-        "firstNonTradingDate": "2026-12-02",
-        "reason": "Bio-Techne common shares stopped trading after December 1 following the Merck KGaA acquisition; shares were halted on December 2 before suspension effective December 3.",
-        "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-890"
-      }
-    ],
+    "screenedCount": 518,
+    "excludedSecurities": [],
     "sources": [
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
-      "https://en.wikipedia.org/w/index.php?oldid=1384572480"
+      "https://en.wikipedia.org/w/index.php?oldid=1390039731"
     ],
-    "retrievedAt": "2026-12-06T21:01:25+09:00"
+    "retrievedAt": "2026-12-08T07:01:17+09:00"
   },
-  "morningSession": "2026-12-04"
+  "morningSession": "2026-12-07"
 }
