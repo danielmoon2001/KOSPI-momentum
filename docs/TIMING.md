@@ -2,7 +2,7 @@
 
 | Korea time | Updates |
 | --- | --- |
-| 07:00 | US equity matches and tracking, four US price indices, VIX, morning USD/KRW reference |
+| 07:00 | US equity matches/tracking, four US price indices, VIX; all FX, commodity and crypto histories and latest quotes |
 | 21:00 | Existing full dashboard, preserving a successful same-day morning US screen |
 
 The laptop must retain a signed-in session and have network access when updating.
@@ -60,7 +60,14 @@ can retry delayed morning references three times, five minutes apart, without
 repeating primary US screening or tracking transitions. Later sign-in/resume can
 retry; a successful later evening supersedes the older morning cycle.
 
-## Morning USD/KRW reference
+## FX, commodity and crypto quotes (both cycles)
+
+Since December 8, both cycles refresh every instrument in these three sections.
+The latest completed one-minute quote at/before the cutoff is displayed with its
+actual timestamp, separately from the completed daily chart. CNY uses matching
+USD-leg timestamps. See [quote fields, display and failure handling](ASSET-QUOTES.md).
+
+## Legacy morning USD/KRW reference (before December 8)
 
 `fx.json` retains its evening daily histories and adds optional `morningQuote`:
 
@@ -85,6 +92,6 @@ reference, not an executable bank quote or an official daily close.
 
 `snapshotAt` is the processing cutoff; `asOf` is the market date; `generatedAt` is
 file generation time. Mixed cutoffs are expected. Indices/metrics have independently
-dated instruments; FX history and morningQuote have separate timestamps. A newer
+dated instruments; daily histories and intraday quotes have separate timestamps. A newer
 homepage update date does not mean every series has new data. Provider revisions
 and publication outages remain possible.

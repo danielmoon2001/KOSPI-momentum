@@ -46,8 +46,10 @@ Visible records are grouped by market, with each group's count and session date.
 
 ## Data and display
 
-One local Windows task updates US screening/tracking/indices, VIX and a USD/KRW
-reference at 07:00 KST; the full dashboard updates at 21:00. Successful morning US
+One local Windows task updates US screening/tracking/indices and VIX at 07:00 KST;
+the full dashboard updates at 21:00. All FX pairs, commodities and crypto refresh
+daily history and timestamped latest quotes in **both** cycles. See the
+[quote contract](docs/ASSET-QUOTES.md). Successful morning US
 results are preserved that evening. [Timing and readiness](docs/TIMING.md).
 Provider observation dates and cutoff timestamps are separate. See [data contract](docs/DATA.md).
 The laptop must retain a signed-in session and reconnect to the network. Pre-wake

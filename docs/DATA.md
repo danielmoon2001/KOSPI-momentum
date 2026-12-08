@@ -125,7 +125,7 @@ payloads remain independent and are not altered to hide tracked stocks.
 
 ## FX history (`data/fx.json`)
 
-Optional `morningQuote` is a separate timestamped 07:00 USD/KRW reference. Its
+Legacy optional `morningQuote` is a separate timestamped 07:00 USD/KRW reference. Its
 schema, stale handling and Home display are defined in [Timing](TIMING.md).
 Top-level snapshotAt/generatedAt and pairs still describe evening daily history.
 
@@ -145,8 +145,8 @@ USD, matched by date. Source symbols are `KRW=X` and `CNY=X` for that cross.
 Cross-rate daily observations need not be synchronized executable quotes.
 Yahoo's direct CNY/KRW history was unavailable when this feature was initialized.
 
-The daily-history fetcher uses the evening 21:00 KST cutoff and excludes the entire
-cutoff-date FX bar. Dates are Yahoo daily observation labels, not intraday
+The daily-history fetcher runs at both 07:00 and 21:00 KST and excludes the entire
+cutoff's UTC-date FX bar. Dates are Yahoo daily observation labels, not intraday
 prices or guaranteed Korean closing times. Weekends/missing observations are
 not filled. Provider revisions may change historical values. A valid batch
 requires all eight pairs, at least 1,200 observations per pair and shared dates,
@@ -181,8 +181,8 @@ metadata is inferred from the generic Yahoo symbol.
 
 See [COMMODITIES.md](COMMODITIES.md) for exact ticker/unit mappings, validation,
 cutoff, display precision and nonpositive-price handling. The browser loads this
-file independently of FX, equity matches and tracking. The daily runner stages
-and publishes all eleven JSON outputs through the evening cycle of the same task.
+file independently of FX, equity matches and tracking. The evening cycle publishes
+all eleven files; morning also refreshes commodities, FX and crypto.
 
 ## Crypto and bond histories (`data/crypto.json`, `data/bonds.json`)
 
@@ -196,7 +196,7 @@ Bond entries also include `source`, `country`, `currency` and `maturity`.
 Bond `close` means total-return index points, not a traded product price.
 
 Every configured instrument, metadata field, and coverage boundary is validated.
-Crypto requires all UTC calendar dates and excludes the cutoff day's unfinished
+Crypto requires all UTC calendar dates and excludes the cutoff's UTC day's unfinished
 bar. Korean indices allow the cutoff date; US indices exclude it. Actual provider
 dates remain visible; up to seven days of end-date lag is allowed. Bond interior
 gaps over 21 calendar days fail validation. Top-level `asOf` is the minimum of
@@ -237,6 +237,8 @@ Match counts come from stocks.length. Tracking counts use active episodes and
 the same visible final-day episode predicate as the tracking tab, excluding archived
 completed episodes. Missing/failed data is unavailable, never a synthetic zero.
 
-When morningQuote is present, the USD/KRW Home row uses its value and actual
-observation timestamp, without comparing it to a daily close. Other FX rows and
-all daily chart/indicator histories are unchanged.
+Since December 8, `quotesVersion: 1` adds a `quote` per FX, commodity and crypto
+instrument. Home uses those values and actual timestamps, without a daily-change
+comparison. Charts/indicators remain daily; exact-date views remain historical.
+See [ASSET-QUOTES.md](ASSET-QUOTES.md) for the complete additive contract.
+Older morningQuote payloads remain readable for compatibility.

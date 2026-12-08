@@ -25,11 +25,15 @@ the table. A troy ounce differs from an ordinary ounce; MMBtu is one million Btu
 ## History and cutoff
 
 The fetcher requests Yahoo `Close` with daily interval, `auto_adjust=False`, and
-exclusive `end` equal to the most recent 21:00 KST snapshot's calendar date.
+exclusive `end` equal to the 07:00 or 21:00 KST snapshot's calendar date.
 It independently excludes all observations on/after that date, so the current
 US futures session is not included. Provider dates remain session labels; a
 close is not asserted to be an official exchange settlement or a Korean close.
 Weekends, holidays and missing observations are not filled.
+
+Both cycles also refresh a separate timestamped one-minute quote for every
+instrument. Headlines use those quotes; charts use daily history. See the
+[quote contract](ASSET-QUOTES.md).
 
 History starts in 2000 for eight contracts and July 30, 2007 for Brent.
 Each chart offers 10Y, 20Y and MAX as available, plus custom dates/days.

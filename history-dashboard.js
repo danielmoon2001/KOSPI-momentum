@@ -9,6 +9,27 @@ const historyNumber = (value, decimals = 2) => {
 };
 const historyDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 
+function validateAssetQuotes(data, items) {
+  if (data.quotesVersion === undefined) return;
+  if (data.quotesVersion !== 1) throw new Error('Invalid asset quotes version');
+  for (const item of items) {
+    const q = item.quote, cutoff = Date.parse(data.snapshotAt), observed = Date.parse(q?.observedAt);
+    if (!q || q.snapshotAt !== data.snapshotAt || q.ticker !== item.ticker || q.interval !== '1m'
+        || q.source !== 'Yahoo Finance' || !Number.isFinite(Date.parse(q.attemptedAt))
+        || !['current','stale','unavailable'].includes(q.status)) throw new Error('Invalid asset quote metadata');
+    if (q.status === 'unavailable') {
+      if (q.value !== null || q.observedAt !== null || q.fetchedAt !== null) throw new Error('Unavailable asset quote');
+    } else if (!Number.isFinite(q.value) || (data.assetClass !== 'commodity-futures' && q.value <= 0)
+        || !Number.isFinite(observed) || observed > cutoff || !Number.isFinite(Date.parse(q.fetchedAt))
+        || (q.status === 'current' && (cutoff-observed > 3600000 || q.error))) throw new Error('Invalid asset quote value/date');
+  }
+}
+
+function assetQuoteText(q) {
+  if (q.status === 'unavailable') return 'Latest quote · Unavailable';
+  return `Quote · ${q.observedAt.slice(0,10)} ${q.observedAt.slice(11,16)} KST${q.error ? ' · Retained' : q.status === 'stale' ? ' · Older quote' : ''}`;
+}
+
 class HistoryDashboard {
   constructor(config) {
     this.config = config;
@@ -119,7 +140,9 @@ class HistoryDashboard {
     const delta = value => value == null ? '—' : `${value >= 0 ? '+' : ''}${historyNumber(value * view.scale,view.decimals)}${view.deltaSuffix || ''}`;
     const dailyChange = this.config.absoluteChanges ? delta(fullIndex > 0 ? last.close - analyzed[fullIndex - 1].close : null) : historyPercent(last.change);
     const rangeChange = this.config.absoluteChanges ? delta(last.close - history[0].close) : historyPercent(selectedChange);
-    return `<div class="history-latest"><strong>${amount(last.close)}</strong><span>${last.date}${selection.range === 'dates' ? ' · selected end' : ''}</span></div>
+    const quote = selection.range !== 'dates' ? item.quote : null;
+    return `<div class="history-latest"><strong>${amount(quote ? quote.value : last.close)}</strong><span>${escapeHTML(quote ? assetQuoteText(quote) : last.date + (selection.range === 'dates' ? ' · selected end' : ''))}</span></div>
+      ${quote ? `<p class="fx-muted">Daily chart through ${last.date} · Close ${amount(last.close)}</p>` : ''}
       <div class="fx-stats"><span>1D <strong>${dailyChange}</strong></span>${selection.range === '1D' ? '' : `<span>Range <strong>${rangeChange}</strong></span>`}<span class="observation-count">${history.length} observations</span></div>
       ${this.chart(history,view)}
       <div class="fx-signals">${this.settings.filter ? `<div><span>Filter rule</span><strong>${last.state}</strong><small>${last.since ? `Since ${last.since}` : 'Awaiting entry'}</small></div>` : ''}${this.settings.bands ? `<div><span>Channel · ${this.settings.channel}</span><strong>${last.breakout === 'Inside' ? 'Inside channel' : last.breakout === 'Warming up' ? 'Warming up' : `${last.breakout} breakout`}</strong><small>${amount(last.support)} – ${amount(last.resistance)}</small></div>` : ''}${this.settings.averages ? `<div><span>SMA ${this.settings.fast} / ${this.settings.slow}</span><strong>${amount(last.fast)} / ${amount(last.slow)}</strong></div>` : ''}</div>
@@ -156,6 +179,7 @@ class HistoryDashboard {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       this.config.validate(data);
+      validateAssetQuotes(data, this.config.items(data));
       this.state = {data,loading:false};
     } catch (error) {
       console.error(`${this.config.label}:`,error);

@@ -16,6 +16,7 @@ const bondSpecs = [
 
 function validateAssetHistory(data, specs, assetClass, key, priceBasis = assetClass === 'crypto' ? 'unadjusted-close' : 'total-return-index') {
   const items = data[key];
+  const utcDay = assetClass === 'crypto' ? new Date(data.snapshotAt).toISOString().slice(0,10) : null;
   if (data.schemaVersion !== 1 || data.assetClass !== assetClass || data.priceBasis !== priceBasis
       || !data.generatedAt || !data.snapshotAt || !Array.isArray(items) || items.length !== specs.length
       || items.some((item,index) => {
@@ -24,7 +25,8 @@ function validateAssetHistory(data, specs, assetClass, key, priceBasis = assetCl
           || item.decimals !== decimals || item.country !== country || item.maturity !== maturity
           || typeof item.name !== 'string' || !Array.isArray(item.history) || item.history.length < 21
           || item.asOf !== item.history.at(-1).date || item.history.some((p,i) => !historyDate(p.date)
-            || (['KR','JP','HK'].includes(country) && data.snapshotAt.slice(11,13) !== '07' ? p.date > data.snapshotAt.slice(0,10) : p.date >= data.snapshotAt.slice(0,10))
+            || (assetClass === 'crypto' ? p.date >= utcDay
+              : ['KR','JP','HK'].includes(country) && data.snapshotAt.slice(11,13) !== '07' ? p.date > data.snapshotAt.slice(0,10) : p.date >= data.snapshotAt.slice(0,10))
             || !Number.isFinite(p.close) || p.close <= 0 || (i && p.date <= item.history[i-1].date));
       }) || data.asOf !== items.map(p => p.asOf).sort()[0]) throw new Error(`Invalid ${assetClass} data`);
 }

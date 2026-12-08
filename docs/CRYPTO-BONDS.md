@@ -2,8 +2,10 @@
 
 Crypto shows Bitcoin and Ethereum daily USD closes from Yahoo Finance. Available
 history begins September 17, 2014 for BTC and November 9, 2017 for ETH. Every
-completed UTC calendar day is retained, including weekends. The snapshot day's
-unfinished daily bar is excluded.
+completed UTC calendar day is retained, including weekends. The cutoff's UTC
+day is excluded: at 07:00 KST, yesterday in Korea is still open in UTC. Both
+07:00 and 21:00 cycles also refresh separate timestamped quotes for BTC and ETH;
+see the [quote contract](ASSET-QUOTES.md).
 
 Government Bonds begins with [policy rates and benchmark yields](BOND-RATES.md)
 for Korea and the US, with observation dates and basis-point changes. Beneath
@@ -32,7 +34,7 @@ February 5, 2020; the other four launched October 9, 2017.
 
 ## Dates and coverage
 
-Crypto and bond sections retain the latest 21:00 Asia/Seoul snapshot. Korean index observations
+Crypto refreshes at both cutoffs; bonds retain the latest 21:00 Asia/Seoul snapshot. Korean index observations
 on that date are eligible; US indices use dates before it. Provider publication
 may lag the eligible session. Each card shows its actual last observation date.
 No synthetic annual points, interpolation, or ETF fallback is used.

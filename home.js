@@ -13,6 +13,11 @@ function homeHistoryRows(dashboard, selections) {
   return selections.map(([code,label,unit]) => {
     const item = items.find(p => p.code === code);
     const href = `#${dashboard.config.id}/${code}`;
+    if (item?.quote) {
+      const view = dashboard.config.describe(item), quote = item.quote;
+      return homeRow(label,quote.value == null ? '—' : `${view.prefix}${historyNumber(quote.value * view.scale,view.decimals)}${view.suffix || ''}`,
+        '',`${unit} · ${assetQuoteText(quote)}`,href);
+    }
     if (dashboard.config.id === 'fx' && code === 'USD' && data.morningQuote) {
       const quote = data.morningQuote;
       return homeRow(label,quote.value == null ? '—' : `₩${historyNumber(quote.value,2)}`,'',morningFXText(quote),href);

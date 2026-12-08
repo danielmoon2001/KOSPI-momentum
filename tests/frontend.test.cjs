@@ -24,6 +24,41 @@ function morningQuote(status='current') {
     fetchedAt:'2026-11-26T10:00:00+09:00',value:1343.98,status};
 }
 
+function withQuotes(data,key) {
+  data.quotesVersion=1;
+  for (const item of data[key]) item.quote={ticker:item.ticker,interval:'1m',source:'Yahoo Finance',
+    snapshotAt:data.snapshotAt,attemptedAt:data.generatedAt,fetchedAt:data.generatedAt,
+    observedAt:data.snapshotAt,status:'current',value:123.45};
+  return data;
+}
+
+test('both-cycle quotes drive asset cards and Home while daily histories and exact-date views stay separate',async()=>{
+  const p=page('#home'),fx=withQuotes(fxPayload(),'pairs'),commodity=withQuotes(commoditiesPayload(),'commodities'),crypto=withQuotes(assetPayload('crypto'),'assets');
+  const history=JSON.stringify(fx.pairs[2].history);
+  fx.pairs[2].quote.value=8.5;
+  for(const [name,data] of [['fx',fx],['commodities',commodity],['crypto',crypto]]) respond(p,`data/${name}.json`,data);
+  await settle();
+  assert.match(p.node('#home-fx-summary').innerHTML,/₩850\.00/);
+  for(const name of ['commodities','crypto']) assert.match(p.node(`#home-${name}-summary`).innerHTML,/123\.45/);
+  assert.match(p.node('#home-fx-summary').innerHTML,/Quote · .* KST/);
+  p.go('#fx');assert.match(p.node('#fx-content').innerHTML,/Daily chart through/);
+  assert.equal(p.evaluate('JSON.stringify(fxDashboard.state.data.pairs[2].history)'),history);
+  p.evaluate('fxDashboard.selections.set("JPY",{range:"dates",start:fxDashboard.state.data.pairs[2].history[0].date,end:fxDashboard.state.data.pairs[2].asOf});fxDashboard.render()');
+  assert.match(p.node('#fx-content').innerHTML,/selected end/);
+  assert.equal(p.evaluate('fxDashboard.cardBody(fxDashboard.state.data.pairs[2]).includes("Quote ·")'),false);
+});
+
+test('new quotes label retained/unavailable values and reject future timestamps',async()=>{
+  const p=page('#home'),fx=withQuotes(fxPayload(),'pairs');
+  Object.assign(fx.pairs[0].quote,{status:'stale',error:'fetch failed'});
+  Object.assign(fx.pairs[1].quote,{status:'unavailable',value:null,observedAt:null,fetchedAt:null});
+  respond(p,'data/fx.json',fx);await settle();
+  assert.match(p.node('#home-fx-summary').innerHTML,/Retained/);
+  assert.match(p.node('#home-fx-summary').innerHTML,/Unavailable/);
+  fx.pairs[0].quote.observedAt='2099-01-01T00:00:00+09:00';
+  assert.throws(()=>p.evaluate(`validateAssetQuotes(${JSON.stringify(fx)},${JSON.stringify(fx.pairs)})`),/Invalid asset quote/);
+});
+
 test('morning Home uses a timestamped USD reference without changing daily FX history',async()=>{
   const p=page('#home'),fx=fxPayload();fx.morningQuote=morningQuote();
   const daily=JSON.stringify(fx.pairs[0].history);
@@ -694,16 +729,36 @@ function assetPayload(kind) {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../data', `${kind}.json`), 'utf8'));
   // These are legacy index fixtures. Rate tests attach dated synthetic rates.
   delete data.rates;
+  delete data.quotesVersion;
   const key = kind === 'crypto' ? 'assets' : 'bonds';
   data.snapshotAt = '2026-11-18T21:00:00+09:00';
   data.asOf = '2026-11-17';
   data[key].forEach(item => {
+    delete item.quote;
     item.history = fxPayload().pairs[0].history.map(p => ({...p}));
     if (item.country === 'KR') item.history.push({date:'2026-11-18', close:1030});
     item.asOf = item.history.at(-1).date;
   });
   return data;
 }
+
+test('morning FX rejects the still-open UTC daily bar', () => {
+  const p = page('#fx'), data = fxPayload();
+  data.snapshotAt = '2026-11-18T07:00:00+09:00';
+  assert.throws(() => p.evaluate(`validateFX(${JSON.stringify(data)})`), /Invalid FX/);
+  for (const pair of data.pairs) { pair.history.pop(); pair.asOf = pair.history.at(-1).date; }
+  data.asOf = data.pairs[0].asOf;
+  assert.doesNotThrow(() => p.evaluate(`validateFX(${JSON.stringify(data)})`));
+});
+
+test('morning crypto rejects the still-open UTC daily bar', async () => {
+  const p = page('#crypto'), data = assetPayload('crypto');
+  data.snapshotAt = '2026-11-18T07:00:00+09:00';
+  assert.throws(() => p.evaluate(`validateAssetHistory(${JSON.stringify(data)},cryptoSpecs,'crypto','assets')`), /Invalid crypto/);
+  for (const item of data.assets) { item.history.pop(); item.asOf = item.history.at(-1).date; }
+  data.asOf = data.assets[0].asOf;
+  assert.doesNotThrow(() => p.evaluate(`validateAssetHistory(${JSON.stringify(data)},cryptoSpecs,'crypto','assets')`));
+});
 
 test('crypto and bond routes show only their instruments, correct units and country groups', async () => {
   const p = page('#crypto');
