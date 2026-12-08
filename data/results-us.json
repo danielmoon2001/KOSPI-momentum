@@ -2,9 +2,9 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-08T07:01:17+09:00",
-  "asOf": "2026-12-07",
-  "snapshotAt": "2026-12-08T07:00:00+09:00",
+  "generatedAt": "2026-12-09T07:01:13+09:00",
+  "asOf": "2026-12-08",
+  "snapshotAt": "2026-12-09T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
@@ -16,7 +16,8 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
   ],
   "stocks": [],
   "universe": {
@@ -28,7 +29,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
       "https://en.wikipedia.org/w/index.php?oldid=1390039731"
     ],
-    "retrievedAt": "2026-12-08T07:01:17+09:00"
+    "retrievedAt": "2026-12-09T07:01:13+09:00"
   },
-  "morningSession": "2026-12-07"
+  "morningSession": "2026-12-08"
 }
