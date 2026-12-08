@@ -3,9 +3,9 @@
   "assetClass": "commodity-futures",
   "quoteCurrency": "USD",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-07T21:00:00+09:00",
-  "generatedAt": "2026-12-07T21:01:36+09:00",
-  "asOf": "2026-12-04",
+  "snapshotAt": "2026-12-08T07:00:00+09:00",
+  "generatedAt": "2026-12-08T12:26:40+09:00",
+  "asOf": "2026-12-07",
   "commodities": [
     {
       "code": "gold",
@@ -15,7 +15,7 @@
       "unit": "USD / troy oz",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-08-30",
@@ -26384,8 +26384,23 @@
         {
           "date": "2026-12-04",
           "close": 3783.300049
+        },
+        {
+          "date": "2026-12-07",
+          "close": 3809.0
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "GC=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "current",
+        "value": 3805.699951,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "silver",
@@ -26395,7 +26410,7 @@
       "unit": "USD / troy oz",
       "pricePrefix": "$",
       "decimals": 3,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-08-30",
@@ -52768,8 +52783,23 @@
         {
           "date": "2026-12-04",
           "close": 45.682999
+        },
+        {
+          "date": "2026-12-07",
+          "close": 46.060001
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "SI=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "current",
+        "value": 45.450001,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "copper",
@@ -52779,7 +52809,7 @@
       "unit": "USD / lb",
       "pricePrefix": "$",
       "decimals": 4,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-08-30",
@@ -79164,8 +79194,23 @@
         {
           "date": "2026-12-04",
           "close": 5.578
+        },
+        {
+          "date": "2026-12-07",
+          "close": 5.6355
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "HG=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "current",
+        "value": 5.5765,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "wti",
@@ -79175,7 +79220,7 @@
       "unit": "USD / barrel",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-08-23",
@@ -105576,8 +105621,23 @@
         {
           "date": "2026-12-04",
           "close": 83.150002
+        },
+        {
+          "date": "2026-12-07",
+          "close": 81.230003
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "CL=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "current",
+        "value": 81.230003,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "brent",
@@ -105587,7 +105647,7 @@
       "unit": "USD / barrel",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2007-07-30",
@@ -124860,8 +124920,23 @@
         {
           "date": "2026-12-04",
           "close": 91.629997
+        },
+        {
+          "date": "2026-12-07",
+          "close": 89.57
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "BZ=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "current",
+        "value": 89.440002,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "gas",
@@ -124871,7 +124946,7 @@
       "unit": "USD / MMBtu",
       "pricePrefix": "$",
       "decimals": 3,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-08-30",
@@ -151260,8 +151335,23 @@
         {
           "date": "2026-12-04",
           "close": 3.584
+        },
+        {
+          "date": "2026-12-07",
+          "close": 3.508
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "NG=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "current",
+        "value": 3.503,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "wheat",
@@ -151271,7 +151361,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-07-17",
@@ -177732,8 +177822,23 @@
         {
           "date": "2026-12-04",
           "close": 557.5
+        },
+        {
+          "date": "2026-12-07",
+          "close": 583.5
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "ZW=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "stale",
+        "value": 579.5,
+        "observedAt": "2026-12-08T04:20:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "corn",
@@ -177743,7 +177848,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-07-17",
@@ -204156,8 +204261,23 @@
         {
           "date": "2026-12-04",
           "close": 444.5
+        },
+        {
+          "date": "2026-12-07",
+          "close": 458.25
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "ZC=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "stale",
+        "value": 458.0,
+        "observedAt": "2026-12-08T04:20:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     },
     {
       "code": "soybeans",
@@ -204167,7 +204287,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "history": [
         {
           "date": "2000-09-15",
@@ -230548,8 +230668,24 @@
         {
           "date": "2026-12-04",
           "close": 1258.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1257.25
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "ZS=F",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:43+09:00",
+        "status": "stale",
+        "value": 1254.75,
+        "observedAt": "2026-12-08T04:20:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:43+09:00"
+      }
     }
-  ]
+  ],
+  "quotesVersion": 1
 }

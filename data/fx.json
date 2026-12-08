@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "quoteCurrency": "KRW",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-07T21:00:00+09:00",
-  "generatedAt": "2026-12-07T21:01:29+09:00",
+  "snapshotAt": "2026-12-08T07:00:00+09:00",
+  "generatedAt": "2026-12-08T12:26:25+09:00",
   "asOf": "2026-12-04",
   "pairs": [
     {
@@ -23893,7 +23893,18 @@
           "date": "2026-12-04",
           "close": 1316.390015
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "KRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 1312.099976,
+        "observedAt": "2026-12-08T07:00:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "EUR",
@@ -47846,7 +47857,18 @@
           "date": "2026-12-04",
           "close": 1425.790039
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "EURKRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 1426.300049,
+        "observedAt": "2026-12-08T06:59:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "JPY",
@@ -71735,7 +71757,18 @@
           "date": "2026-12-04",
           "close": 8.180406
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "JPYKRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 8.163,
+        "observedAt": "2026-12-08T06:59:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "GBP",
@@ -95636,7 +95669,18 @@
           "date": "2026-12-04",
           "close": 1706.902466
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "GBPKRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 1704.140015,
+        "observedAt": "2026-12-08T06:59:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "CNY",
@@ -119474,7 +119518,18 @@
           "date": "2026-12-04",
           "close": 197.656158
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "CNY=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 196.879498,
+        "observedAt": "2026-12-08T06:46:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "CHF",
@@ -143375,7 +143430,18 @@
           "date": "2026-12-04",
           "close": 1543.640747
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "CHFKRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 1539.530029,
+        "observedAt": "2026-12-08T06:59:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "AUD",
@@ -167280,7 +167346,18 @@
           "date": "2026-12-04",
           "close": 871.575439
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "AUDKRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 864.219971,
+        "observedAt": "2026-12-08T06:59:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     },
     {
       "code": "CAD",
@@ -191181,19 +191258,19 @@
           "date": "2026-12-04",
           "close": 922.361206
         }
-      ]
+      ],
+      "quote": {
+        "ticker": "CADKRW=X",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-08T07:00:00+09:00",
+        "attemptedAt": "2026-12-08T12:26:26+09:00",
+        "status": "current",
+        "value": 921.130005,
+        "observedAt": "2026-12-08T06:59:00+09:00",
+        "fetchedAt": "2026-12-08T12:26:26+09:00"
+      }
     }
   ],
-  "morningQuote": {
-    "ticker": "KRW=X",
-    "baseCurrency": "USD",
-    "quoteCurrency": "KRW",
-    "source": "Yahoo Finance",
-    "interval": "5m",
-    "snapshotAt": "2026-12-08T07:00:00+09:00",
-    "status": "current",
-    "value": 1312.099976,
-    "observedAt": "2026-12-08T07:00:00+09:00",
-    "fetchedAt": "2026-12-08T07:01:21+09:00"
-  }
+  "quotesVersion": 1
 }
