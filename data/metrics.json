@@ -3,14 +3,14 @@
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
   "snapshotAt": "2026-12-09T07:00:00+09:00",
-  "generatedAt": "2026-12-09T19:23:57+09:00",
-  "asOf": "2026-12-04",
+  "generatedAt": "2026-12-09T20:20:08+09:00",
+  "asOf": "2026-12-07",
   "metrics": [
     {
       "code": "vix",
       "name": "VIX",
       "unit": "Index points",
-      "source": "Cboe",
+      "source": "Cboe / Yahoo Finance",
       "sourceUrl": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
       "lagDays": 1,
       "history": [
@@ -37349,7 +37349,20 @@
       ],
       "asOf": "2026-12-08",
       "status": "current",
-      "fetchedAt": "2026-12-09T19:23:57+09:00"
+      "fetchedAt": "2026-12-09T20:20:08+09:00",
+      "ticker": "^VIX",
+      "quote": {
+        "ticker": "^VIX",
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-09T07:00:00+09:00",
+        "attemptedAt": "2026-12-09T20:20:12+09:00",
+        "value": 21.83,
+        "observedAt": "2026-12-09T06:15:00+09:00",
+        "fetchedAt": "2026-12-09T20:20:12+09:00",
+        "status": "current",
+        "date": "2026-12-08"
+      }
     },
     {
       "code": "move",
@@ -61162,11 +61175,15 @@
         {
           "date": "2026-12-07",
           "close": 94.25
+        },
+        {
+          "date": "2026-12-08",
+          "close": 93.510002
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-08",
       "status": "current",
-      "fetchedAt": "2026-12-08T23:06:07+09:00"
+      "fetchedAt": "2026-12-09T20:20:08+09:00"
     },
     {
       "code": "putcall",
@@ -61471,11 +61488,15 @@
         {
           "date": "2026-12-07",
           "close": 0.92
+        },
+        {
+          "date": "2026-12-08",
+          "close": 0.92
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-08",
       "status": "current",
-      "fetchedAt": "2026-12-08T23:06:07+09:00"
+      "fetchedAt": "2026-12-09T20:20:08+09:00"
     },
     {
       "code": "hy_oas",
@@ -61485,10 +61506,6 @@
       "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "lagDays": 2,
       "history": [
-        {
-          "date": "2023-12-08",
-          "close": 3.75
-        },
         {
           "date": "2023-12-11",
           "close": 3.79
@@ -64620,11 +64637,15 @@
         {
           "date": "2026-12-04",
           "close": 3.55
+        },
+        {
+          "date": "2026-12-07",
+          "close": 3.63
         }
       ],
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "status": "current",
-      "fetchedAt": "2026-12-08T23:06:07+09:00"
+      "fetchedAt": "2026-12-09T20:20:08+09:00"
     },
     {
       "code": "feargreed",
@@ -70512,13 +70533,18 @@
         },
         {
           "date": "2026-12-07",
-          "close": 31.514286
+          "close": 31.285714
+        },
+        {
+          "date": "2026-12-08",
+          "close": 30.628571
         }
       ],
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-08",
       "status": "current",
-      "fetchedAt": "2026-12-08T23:06:07+09:00"
+      "fetchedAt": "2026-12-09T20:20:08+09:00"
     }
   ],
+  "refreshVersion": 2,
   "morningSnapshotAt": "2026-12-09T07:00:00+09:00"
 }
