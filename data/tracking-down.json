@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-09T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-08",
-      "snapshotAt": "2026-12-09T21:00:00+09:00"
+      "asOf": "2026-12-09",
+      "snapshotAt": "2026-12-10T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-09",
@@ -19,8 +19,24 @@
       "snapshotAt": "2026-12-09T21:00:00+09:00"
     }
   },
-  "episodes": [],
+  "episodes": [
+    {
+      "id": "us:TSLA:2026-12-09",
+      "market": "us",
+      "ticker": "TSLA",
+      "name": "Tesla, Inc.",
+      "foundDate": "2026-12-09",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "close": 349.02
+        }
+      ]
+    }
+  ],
   "direction": "down",
-  "snapshotAt": "2026-12-09T21:00:00+09:00",
-  "generatedAt": "2026-12-09T21:07:03+09:00"
+  "snapshotAt": "2026-12-10T07:00:00+09:00",
+  "generatedAt": "2026-12-10T07:01:09+09:00"
 }

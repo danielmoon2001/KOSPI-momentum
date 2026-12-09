@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-09T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-08",
-      "snapshotAt": "2026-12-09T07:00:00+09:00"
+      "asOf": "2026-12-09",
+      "snapshotAt": "2026-12-10T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-09",
@@ -1968,8 +1968,38 @@
           "close": 88100.0
         }
       ]
+    },
+    {
+      "id": "us:CHTR:2026-12-09",
+      "market": "us",
+      "ticker": "CHTR",
+      "name": "Charter Communications, Inc.",
+      "foundDate": "2026-12-09",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "close": 182.07
+        }
+      ]
+    },
+    {
+      "id": "us:AXON:2026-12-09",
+      "market": "us",
+      "ticker": "AXON",
+      "name": "Axon Enterprise, Inc.",
+      "foundDate": "2026-12-09",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "close": 409.9
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-09T21:00:00+09:00",
-  "generatedAt": "2026-12-09T21:07:03+09:00"
+  "snapshotAt": "2026-12-10T07:00:00+09:00",
+  "generatedAt": "2026-12-10T07:01:09+09:00"
 }

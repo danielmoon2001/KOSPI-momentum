@@ -3,9 +3,9 @@
   "assetClass": "equity-indices",
   "priceBasis": "price-index",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-09T21:00:00+09:00",
-  "generatedAt": "2026-12-09T21:07:44+09:00",
-  "asOf": "2026-12-08",
+  "snapshotAt": "2026-12-10T07:00:00+09:00",
+  "generatedAt": "2026-12-10T07:01:12+09:00",
+  "asOf": "2026-12-09",
   "indices": [
     {
       "code": "kospi",
@@ -52350,7 +52350,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "history": [
         {
           "date": "2000-01-03",
@@ -79447,6 +79447,10 @@
         {
           "date": "2026-12-08",
           "close": 7257.080078
+        },
+        {
+          "date": "2026-12-09",
+          "close": 7258.069824
         }
       ]
     },
@@ -79459,7 +79463,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "history": [
         {
           "date": "2000-01-03",
@@ -106556,6 +106560,10 @@
         {
           "date": "2026-12-08",
           "close": 26691.380859
+        },
+        {
+          "date": "2026-12-09",
+          "close": 26852.439453
         }
       ]
     },
@@ -106568,7 +106576,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "history": [
         {
           "date": "2000-01-03",
@@ -133665,6 +133673,10 @@
         {
           "date": "2026-12-08",
           "close": 24026.109375
+        },
+        {
+          "date": "2026-12-09",
+          "close": 24063.382812
         }
       ]
     },
@@ -133677,7 +133689,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "history": [
         {
           "date": "2000-01-03",
@@ -160774,6 +160786,10 @@
         {
           "date": "2026-12-08",
           "close": 50738.800781
+        },
+        {
+          "date": "2026-12-09",
+          "close": 50735.171875
         }
       ]
     },
