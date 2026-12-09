@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261209-downside">
-  <script src="fx-analysis.js?v=20261209-downside" defer></script>
-  <script src="history-dashboard.js?v=20261209-downside" defer></script>
-  <script src="fx.js?v=20261209-downside" defer></script>
-  <script src="commodities.js?v=20261209-downside" defer></script>
-  <script src="bond-rates.js?v=20261209-downside" defer></script>
-  <script src="crypto-bonds.js?v=20261209-downside" defer></script>
-  <script src="indices.js?v=20261209-downside" defer></script>
-  <script src="metrics.js?v=20261209-downside" defer></script>
-  <script src="home.js?v=20261209-downside" defer></script>
-  <script src="script.js?v=20261209-downside" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261209-home">
+  <script src="fx-analysis.js?v=20261209-home" defer></script>
+  <script src="history-dashboard.js?v=20261209-home" defer></script>
+  <script src="fx.js?v=20261209-home" defer></script>
+  <script src="commodities.js?v=20261209-home" defer></script>
+  <script src="bond-rates.js?v=20261209-home" defer></script>
+  <script src="crypto-bonds.js?v=20261209-home" defer></script>
+  <script src="indices.js?v=20261209-home" defer></script>
+  <script src="metrics.js?v=20261209-home" defer></script>
+  <script src="home.js?v=20261209-home" defer></script>
+  <script src="script.js?v=20261209-home" defer></script>
 </head>
 <body>
   <!-- Shared navigation and last-fetch date -->
@@ -93,11 +93,21 @@
           <p id="home-equities-status" class="dashboard-status"></p>
         </article>
         <article class="dashboard-card home-primary">
+          <a href="#downside" class="home-section-link"><h2>Equities/D</h2><span>View</span></a>
+          <ul id="home-downside-summary" class="home-quotes" aria-label="Downside equity signals summary"><li class="home-empty">Loading…</li></ul><ul id="home-downside-tracking-summary" class="home-quotes home-tracking" aria-label="Downside tracking summary"></ul>
+          <p id="home-downside-status" class="dashboard-status"></p>
+        </article>
+        <article class="dashboard-card home-primary">
           <a href="#indices" class="home-section-link"><h2>Equity indices</h2><span>View</span></a>
           <ul id="home-indices-summary" class="home-quotes" aria-label="Equity indices summary"><li class="home-empty">Loading…</li></ul>
           <p id="home-indices-status" class="dashboard-status"></p>
         </article>
-        <article class="dashboard-card home-metrics-strip">
+        <article class="dashboard-card home-primary">
+          <a href="#bonds" class="home-section-link"><h2>Government bonds</h2><span>View</span></a>
+          <h3 class="home-rate-heading">Rates · % / change in bp</h3><ul id="home-rates-summary" class="home-quotes" aria-label="Headline rates"></ul>
+          <p id="home-bonds-status" class="dashboard-status"></p>
+        </article>
+        <article class="dashboard-card">
           <a href="#metrics" class="home-section-link"><h2>Market pulse</h2><span>View</span></a>
           <ul id="home-metrics-summary" class="home-quotes" aria-label="Market pulse summary"><li class="home-empty">Loading…</li></ul>
           <p id="home-metrics-status" class="dashboard-status"></p>
@@ -116,12 +126,6 @@
           <a href="#crypto" class="home-section-link"><h2>Crypto</h2><span>View</span></a>
           <ul id="home-crypto-summary" class="home-quotes" aria-label="Crypto summary"><li class="home-empty">Loading…</li></ul>
           <p id="home-crypto-status" class="dashboard-status"></p>
-        </article>
-        <article class="dashboard-card">
-          <a href="#bonds" class="home-section-link"><h2>Government bonds</h2><span>View</span></a>
-          <h3 class="home-rate-heading">Rates · % / change in bp</h3><ul id="home-rates-summary" class="home-quotes" aria-label="Headline rates"></ul>
-
-          <p id="home-bonds-status" class="dashboard-status"></p>
         </article>
       </div>
     </div></section>

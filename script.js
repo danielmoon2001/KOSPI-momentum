@@ -315,7 +315,7 @@ function syncView(scroll = false) {
   else if (tracking) renderTracking(down);
   else if (key) renderMarket(key,down);
   else {
-    const entries = [...Object.values(down ? downState : state), ...(home ? [fxDashboard.state, commoditiesDashboard.state, cryptoDashboard.state, bondsDashboard.state, indicesDashboard.state, metricsDashboard.state] : [])];
+    const entries = [...Object.values(down ? downState : state), ...(home ? [...Object.values(downState), fxDashboard.state, commoditiesDashboard.state, cryptoDashboard.state, bondsDashboard.state, indicesDashboard.state, metricsDashboard.state] : [])];
     const latest = entries.map((entry) => entry.data?.generatedAt).filter(Boolean).sort().at(-1);
     $("#asof").textContent = latest ? `Updated ${formatUpdated(latest, true)}`
       : entries.some((entry) => entry.loading) ? "Loading…" : "Update unavailable";

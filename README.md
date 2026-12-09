@@ -77,6 +77,9 @@ section labels and caps retain units. Normalized prices start at 100.
 Phones use a numbers-first layout: visible themed tabs, compact match cards, and
 tracking histories available on tap. Introductory copy and footer disclaimers are
 hidden, while units, observation dates and data availability remain explicit.
+The eight mobile tabs omit Dashboard; Moon Quixote returns Home. Home includes
+separate upward/downside counts and trackers. Desktop pairs those cards, then
+indices/rates, followed by compact VIX, FX, commodity and crypto summaries.
 Metrics includes concise **How to read** explanations, expanded on desktop and
 collapsed on phones. See [frontend conventions](docs/DESIGN.md).
 
@@ -85,8 +88,7 @@ bookmarked (for example `#metrics/vix` or `#bonds/rate-us-10y`). History x-axes 
 up to four dates on phones and five on desktop, always including the year.
 
 FX rates omit conversion spreads; futures can roll contracts; equity indices are
-price indices; bond indices include reinvested interest. Some bond history predates
-index launch and is backtested. These are reference charts, not executable quotes
+price indices; Bonds shows policy rates and Treasury yields. These are references, not executable quotes
 or a measured trading strategy. Source details: [commodities](docs/COMMODITIES.md),
 [crypto/bonds](docs/CRYPTO-BONDS.md), [indices](docs/INDICES.md).
 
@@ -99,8 +101,8 @@ or a measured trading strategy. Source details: [commodities](docs/COMMODITIES.m
 | history-dashboard.js, fx-analysis.js | Shared charts, controls and calculations |
 | fx.js, commodities.js, crypto-bonds.js, bond-rates.js, indices.js, metrics.js | Section adapters and validation |
 | hero_image.png, .nojekyll | Static illustration and Pages configuration |
-| data/results*.json | Four equity result files |
-| data/tracking.json | Persistent episodes and histories |
+| data/results*.json | Eight equity result files: four markets in each direction |
+| data/tracking.json, tracking-down.json | Independent persistent episodes and histories |
 | data/fx.json, commodities.json, crypto.json, bonds.json, indices.json | Five history datasets |
 | data/metrics.json | Five independently dated risk/sentiment series |
 | tests/frontend.test.cjs, tools/check.cjs | Self-contained offline verification |

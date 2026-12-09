@@ -117,6 +117,33 @@ test('home summarizes every section with latest numbers, correct units and visib
   assert.equal(p.node('#home-fx-summary').innerHTML,original);
 });
 
+test('Home keeps downside counts, links and first-rebound tracking independent of upward data',async()=>{
+  const p=page('#home');
+  respond(p,'data/results.json',payload('UP'));
+  const down={...payload('DOWN'),direction:'down',priceMultiplier:.9,stocks:[]};
+  respond(p,'data/results-down.json',down);
+  p.pending['data/results-us-down.json'].reject(new Error('offline'));
+  const tracker={...trackingPayload(),direction:'down'};
+  respond(p,'data/tracking-down.json',tracker);
+  await settle();
+  const summary=p.node('#home-downside-summary').innerHTML;
+  assert.match(summary,/href="#downside\/kospi"/);
+  assert.match(summary,/<strong>0<\/strong>/);
+  assert.match(summary,/Unavailable/);
+  assert.match(summary,/Loading…/);
+  assert.match(p.node('#home-equities-summary').innerHTML,/<strong>1<\/strong>/);
+  const tracking=p.node('#home-downside-tracking-summary').innerHTML;
+  assert.match(tracking,/First rebound/);
+  assert.equal((tracking.match(/<strong>1<\/strong>/g)||[]).length,2);
+  assert.match(tracking,/href="#downside\/tracking"/);
+  assert.doesNotMatch(tracking,/First down day|OLD/);
+  assert.match(p.node('#home-tracking-summary').innerHTML,/Loading…/);
+  p.go('#downside/us');
+  respond(p,'data/results-japan-down.json',down);await settle();
+  assert.equal(p.node('#view-home').style.display,'none');
+  p.go('#home');assert.doesNotMatch(p.node('#home-downside-summary').innerHTML,/NaN|undefined/);
+});
+
 test('home retains source dates and delayed labels while unavailable sources never become zero',async()=>{
   const p=page('#home'),data=metricsPayload();
   data.metrics[0].status='stale';

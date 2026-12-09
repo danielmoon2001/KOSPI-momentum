@@ -37,21 +37,29 @@ function homeHistoryRows(dashboard, selections) {
   }).join('');
 }
 
-function renderHomeSummary() {
-  const equitySnapshots = Object.values(state).map(entry => entry.data?.snapshotAt).filter(Boolean);
-  $('#home-equities-status').textContent = equitySnapshots.length === 4 && equitySnapshots.every(stamp => stamp === equitySnapshots[0])
+function renderHomeEquities(entries, tracker, down = false) {
+  const section = down ? 'downside' : 'equities';
+  const trackingSection = down ? 'downside-tracking' : 'tracking';
+  const trackingRoute = down ? '#downside/tracking' : '#tracking';
+  const equitySnapshots = Object.values(entries).map(entry => entry.data?.snapshotAt).filter(Boolean);
+  $(`#home-${section}-status`).textContent = equitySnapshots.length === 4 && equitySnapshots.every(stamp => stamp === equitySnapshots[0])
     ? `Snapshot ${formatSnapshot(equitySnapshots[0])}`
     : 'US: 7 AM KST · Asia: 9 PM KST · Dates shown per market';
-  $('#home-equities-summary').innerHTML = Object.entries(markets).map(([key,market]) => {
-    const entry = state[key];
+  $(`#home-${section}-summary`).innerHTML = Object.entries(markets).map(([key,market]) => {
+    const entry = entries[key];
     return homeRow(market.name,entry.data ? String(entry.data.stocks.length) : '—','',
-      entry.data ? `Matches · ${entry.data.asOf}` : entry.loading ? 'Loading…' : 'Unavailable',market.route);
+      entry.data ? `Matches · ${entry.data.asOf}` : entry.loading ? 'Loading…' : 'Unavailable',down ? `#downside/${key}` : market.route);
   }).join('');
-  const tracked = trackingState.data ? visibleEpisodes(trackingState.data) : null;
-  $('#home-tracking-summary').innerHTML = tracked
-    ? homeRow('Tracking',String(tracked.filter(p => p.status === 'active').length),'Active','All four markets','#tracking')
-      + homeRow('First down day',String(tracked.filter(p => p.status === 'ended').length),'Ended','Current market sessions','#tracking')
-    : homeRow('Tracking','—','',trackingState.loading ? 'Loading…' : 'Unavailable','#tracking');
+  const tracked = tracker.data ? visibleEpisodes(tracker.data) : null;
+  $(`#home-${trackingSection}-summary`).innerHTML = tracked
+    ? homeRow('Tracking',String(tracked.filter(p => p.status === 'active').length),'Active','All four markets',trackingRoute)
+      + homeRow(down ? 'First rebound' : 'First down day',String(tracked.filter(p => p.status === 'ended').length),'Ended','Current market sessions',trackingRoute)
+    : homeRow('Tracking','—','',tracker.loading ? 'Loading…' : 'Unavailable',trackingRoute);
+}
+
+function renderHomeSummary() {
+  renderHomeEquities(state, trackingState);
+  renderHomeEquities(downState, downTrackingState, true);
   const sections = [
     [indicesDashboard,[['kospi','KOSPI','Points'],['sp500','S&P 500','Points'],['nikkei','Nikkei 225','Points'],['hangseng','Hang Seng','Points']]],
     [fxDashboard,[['USD','USD / KRW','₩ per USD'],['EUR','EUR / KRW','₩ per EUR']]],

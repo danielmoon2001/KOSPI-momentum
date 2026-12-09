@@ -1,7 +1,7 @@
 # Current frontend conventions
 
 The source of truth is `index.html`, `style.css`, `script.js`, `home.js`, `history-dashboard.js`, `fx.js`, `commodities.js`, `crypto-bonds.js`, `bond-rates.js`, `indices.js`, and `metrics.js`. The
-dashboard has top-level Home, Equities, Indices, FX, Commodities, Crypto, Bonds and Metrics sections; equity subroutes retain
+dashboard has top-level Home, Equities, Equities/D, Indices, FX, Commodities, Crypto, Bonds and Metrics sections; equity subroutes retain
 their desktop tables and thresholds. Tracking records are grouped by market.
 
 - Monochrome palette: white, parchment `#f5f5f7`, dark surface `#272729`, and ink
@@ -11,6 +11,8 @@ their desktop tables and thresholds. Tracking records are grouped by market.
   on the active route. Equity sublinks occupy a second row only in that section.
   Phones use visible, themed link grids: four columns for sections and three for
   equity pages, with a filled active tab. Navigation never opens an OS popup.
+  The Dashboard tab is desktop-only; phones have eight section tabs in two rows
+  and return Home using the Moon Quixote brand link.
 - The overview uses a two-column hero above 860 px and one column below it.
   Five lightweight links show the market/tracking label, arrow, and count.
 - The shared market view contains a dark summary, light raw history, parchment
@@ -67,21 +69,24 @@ behavior. Keep provider data escaped before inserting names or symbols into HTML
 
 ## Dashboard, FX and commodities
 
-Home starts with equity signals/tracking, then equity indices, then the market-pulse
-metrics strip, followed by FX, commodities, crypto and bonds. On desktop, the first
-two panels share a row; metrics spans the next row. Phones stack the same DOM order.
+Home pairs upward equity signals/tracking with Equities/D in its first desktop row,
+then equity indices with government rates. Four compact cards follow: market pulse
+(VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Matching
+card edges and footer alignment use a four-column grid with the first four cards
+spanning two columns. Tablet widths use two columns, and phones stack the same DOM
+order. Downside market counts and active/first-rebound counts use their independent
+payloads and link directly to downside markets/tracking; unavailable data is not zero.
 Each panel header links to its full section. Each quote's entire row/tile links to
 its specific chart or rate, including the number and change, not just the label.
 Selected latest levels, daily changes,
 units and observation dates provide the overview; there are no homepage charts.
-The Bonds summary includes BOK, Korea 3Y/10Y, the Fed target range and US 2Y/10Y
-above selected total-return indices. Rates show percent levels and bp changes.
-The Bonds page places two responsive country panels above the index charts;
+The Bonds summary includes BOK, Korea 3Y/10Y, the Fed target range and US 2Y/10Y.
+Rates show percent levels and bp changes. The Bonds page uses two responsive country panels;
 the target range and effective fed funds rate are explicitly distinct. Source
 dates and delayed/unavailable states stay visible. No rate charts are added.
 Match and tracking counts remain distinct. Metric deltas use absolute units, and
-delayed/unavailable labels remain visible. Panels use three desktop columns, two
-at intermediate widths and one on phones; the pulse strip wraps its five metrics.
+delayed/unavailable labels remain visible. Market pulse uses the same compact
+card treatment as the other small summaries, without a full-width strip.
 The five history dashboards retain the same content
 width, white surfaces, restrained typography, and compact footer. Accent colors distinguish the closing rate, two moving averages and channel
 boundaries; filter entries/exits also use different marker shapes.
@@ -89,7 +94,7 @@ boundaries; filter entries/exits also use different marker shapes.
 Each chart has a range control with presets through 20Y/MAX, a numeric day
 count and exact dates. Technical controls are in a native disclosure, start
 off, and apply valid changes immediately.
-Settings apply within each section; Indices, FX, Commodities, Crypto and Bonds settings are independent. Bond cards are grouped into Korea and United States, with maturity labels and total-return index points. Date controls use each instrument’s
+Settings apply independently within Indices, FX, Commodities, Crypto and Metrics. Bond rate cards are grouped into Korea and United States, with maturity labels and percent yields. Date controls use each chart instrument’s
 available coverage. No earlier observations are synthesized.
 The renderer and technical calculations are shared. Chart cards use two columns on desktop and
 one on mobile. Charts scale to each panel with no fixed minimum width or horizontal chart scrolling.
