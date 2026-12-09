@@ -38,10 +38,10 @@ test('both-cycle quotes drive asset cards and Home while daily histories and exa
   fx.pairs[2].quote.value=8.5;
   for(const [name,data] of [['fx',fx],['commodities',commodity],['crypto',crypto]]) respond(p,`data/${name}.json`,data);
   await settle();
-  assert.match(p.node('#home-fx-summary').innerHTML,/₩850\.00/);
+  assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/JPY/);
   for(const name of ['commodities','crypto']) assert.match(p.node(`#home-${name}-summary`).innerHTML,/123\.45/);
   assert.match(p.node('#home-fx-summary').innerHTML,/Quote · .* KST/);
-  p.go('#fx');assert.match(p.node('#fx-content').innerHTML,/Daily chart through/);
+  p.go('#fx');assert.match(p.node('#fx-content').innerHTML,/Latest point: snapshot/);
   assert.equal(p.evaluate('JSON.stringify(fxDashboard.state.data.pairs[2].history)'),history);
   p.evaluate('fxDashboard.selections.set("JPY",{range:"dates",start:fxDashboard.state.data.pairs[2].history[0].date,end:fxDashboard.state.data.pairs[2].asOf});fxDashboard.render()');
   assert.match(p.node('#fx-content').innerHTML,/selected end/);
@@ -101,14 +101,14 @@ test('home summarizes every section with latest numbers, correct units and visib
   assert.equal((p.node('#home-tracking-summary').innerHTML.match(/<strong>1<\/strong>/g)||[]).length,2);
   assert.match(p.node('#home-indices-summary').innerHTML,/125\.00/);
   assert.match(p.node('#home-indices-summary').innerHTML,/\+25\.00%/);
-  assert.match(p.node('#home-fx-summary').innerHTML,/₩4,000\.00/);
-  assert.match(p.node('#home-fx-summary').innerHTML,/₩ per 100 JPY/);
+  assert.match(p.node('#home-fx-summary').innerHTML,/₩1,029\.00/);
+  assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/JPY/);
   assert.match(p.node('#home-crypto-summary').innerHTML,/\$110\.00/);
   assert.match(p.node('#home-crypto-summary').innerHTML,/\+10\.00%/);
-  assert.match(p.node('#home-bonds-summary').innerHTML,/TR index/);
-  assert.match(p.node('#home-metrics-summary').innerHTML,/352 bps/);
-  assert.match(p.node('#home-metrics-summary').innerHTML,/\+1 bps/);
-  for(const section of ['equities','indices','fx','commodities','crypto','bonds','metrics']) {
+
+  assert.doesNotMatch(p.node('#home-metrics-summary').innerHTML,/MOVE|OAS|Fear|Put/);
+
+  for(const section of ['equities','indices','fx','commodities','crypto','metrics']) {
     assert.match(p.node(`#home-${section}-summary`).innerHTML,/<strong>/);
     assert.doesNotMatch(p.node(`#home-${section}-summary`).innerHTML,/<svg|NaN|undefined/);
   }
@@ -126,8 +126,8 @@ test('home retains source dates and delayed labels while unavailable sources nev
   p.pending['data/fx.json'].reject(new Error('offline'));
   await settle();
   assert.match(p.node('#home-metrics-summary').innerHTML,/2026-11-20 · Delayed/);
-  assert.match(p.node('#home-metrics-summary').innerHTML,/MOVE<\/a><small>Unavailable<\/small><\/span>\s*<strong>—<\/strong>/);
-  assert.match(p.node('#home-metrics-summary').innerHTML,/<strong>0\.0<\/strong>/);
+
+
   assert.match(p.node('#home-fx-summary').innerHTML,/Unavailable/);
   p.go('#USmatches');respond(p,'data/results-us.json',payload('USA'));await settle();
   assert.equal(p.node('#view-home').style.display,'none');
@@ -225,7 +225,7 @@ test('index page groups nine actual indices, starts at 1M, and stays separate fr
   for (const name of ['Korea','United States','Japan','Hong Kong','KOSPI','Nasdaq-100','Nikkei 225','Hang Seng']) assert.ok(html.includes(name));
   assert.match(html,/<option value="1M" selected>/);
   assert.doesNotMatch(html,/SMA 20|<span>Filter rule<\/span>|ETF|Volume Ratio/);
-  for (const name of ['fx','commodities','crypto','bonds','indices']) assert.equal(p.evaluate(`${name}Dashboard.range`),'1M');
+  for (const name of ['fx','commodities','crypto','indices']) assert.equal(p.evaluate(`${name}Dashboard.range`),'1M');
   p.evaluate('indicesDashboard.selections.set("kospi",{range:"MAX",days:30});indicesDashboard.render()');
   assert.equal(p.evaluate('indicesDashboard.rendered.get("kospi").history.length'),60);
   assert.ok(p.evaluate('indicesDashboard.rendered.get("kosdaq").history.length')<32);
@@ -381,11 +381,11 @@ test('bookmarked charts wait for their data and late responses do not steal focu
 });
 
 test('Home links quotes and rate levels to distinct destinations, including unavailable sources',async()=>{
-  const p=page('#home'),metrics=metricsPayload();metrics.metrics[1]={...metrics.metrics[1],status:'unavailable',asOf:null,fetchedAt:null,history:[]};
+  const p=page('#home'),metrics=metricsPayload(),bonds=assetPayload('bonds');bonds.rates=ratePayload(p);metrics.metrics[1]={...metrics.metrics[1],status:'unavailable',asOf:null,fetchedAt:null,history:[]};
   for(const [file,data] of [['metrics',metrics],['fx',fxPayload()],['indices',indicesPayload()],
-    ['commodities',commoditiesPayload()],['crypto',assetPayload('crypto')],['bonds',assetPayload('bonds')]]) respond(p,`data/${file}.json`,data);
+    ['commodities',commoditiesPayload()],['crypto',assetPayload('crypto')],['bonds',bonds]]) respond(p,`data/${file}.json`,data);
   await settle();
-  for(const [section,target] of [['metrics','move'],['fx','USD'],['indices','sp500'],['commodities','gold'],['crypto','bitcoin'],['bonds','kr-3y']]) {
+  for(const [section,target] of [['metrics','vix'],['fx','USD'],['indices','sp500'],['commodities','gold'],['crypto','bitcoin']]) {
     assert.ok(p.node(`#home-${section}-summary`).innerHTML.includes(`href="#${section}/${target}"`));
     p.go(`#${section}/${target}`);assert.equal(p.node(`#${section}-card-${target}`).scrolls,1);
   }
@@ -730,7 +730,8 @@ function assetPayload(kind) {
   // These are legacy index fixtures. Rate tests attach dated synthetic rates.
   delete data.rates;
   delete data.quotesVersion;
-  const key = kind === 'crypto' ? 'assets' : 'bonds';
+  if (kind === 'bonds') return {schemaVersion:2,assetClass:'government-rates',snapshotAt:'2026-11-18T21:00:00+09:00',generatedAt:'2026-11-18T21:01:00+09:00',source:'Test',asOf:null,rates:[]};
+  const key = 'assets';
   data.snapshotAt = '2026-11-18T21:00:00+09:00';
   data.asOf = '2026-11-17';
   data[key].forEach(item => {
@@ -771,36 +772,16 @@ test('crypto and bond routes show only their instruments, correct units and coun
   assert.match(p.node('#crypto-content').innerHTML,/Ethereum/);
   assert.match(p.node('#crypto-content').innerHTML,/USD \/ BTC/);
   p.go('#bonds');
-  const html = p.node('#bonds-content').innerHTML;
-  assert.equal((html.match(/<article /g)||[]).length,9);
-  assert.match(html,/Korea/); assert.match(html,/United States/);
-  assert.match(html,/1,030.00/); assert.match(html,/1,029.00/);
-  assert.doesNotMatch(html,/₩|\$|ETF/);
-  assert.match(html,/2026-11-18/); assert.match(html,/2026-11-17/);
+  assert.match(p.node('#bonds-rates').innerHTML,/Rates unavailable/);
   assert.equal(p.node('#view-crypto').style.display,'none');
   p.go('#home');
   assert.match(p.node('#home-crypto-status').textContent,/2 cryptocurrencies/);
-  assert.match(p.node('#home-bonds-status').textContent,/9 indices/);
+  assert.match(p.node('#home-bonds-status').textContent,/unavailable/);
 });
 
-test('new dashboard controls remain independent and shorter index history does not restrict other indices', async () => {
-  const p=page('#bonds'), data=assetPayload('bonds');
-  data.bonds[2].history = data.bonds[2].history.slice(5);
-  respond(p,'data/bonds.json',data);
-  respond(p,'data/crypto.json',assetPayload('crypto'));
-  await settle();
-  assert.match(p.node('#bonds-content').innerHTML,/min="2026-10-19"/);
-  p.evaluate('bondsDashboard.range="dates"; bondsDashboard.start="2026-10-19"; bondsDashboard.end="2026-10-20"; bondsDashboard.settings.fast=5; bondsDashboard.render()');
-  assert.match(p.node('#bonds-content').innerHTML,/No observations in this range/);
-  assert.match(p.node('#bonds-content').innerHTML,/2 observations/);
-  assert.equal(p.evaluate('cryptoDashboard.settings.fast'),20);
-  assert.equal(p.evaluate('cryptoDashboard.range'),'1M');
-  assert.equal(p.evaluate('fxDashboard.settings.fast'),20);
-  assert.equal(p.evaluate('commoditiesDashboard.settings.fast'),20);
-});
 
 test('bad crypto or bond batches fail independently; current UTC and US bars are rejected', async () => {
-  for (const kind of ['crypto','bonds']) for (const error of ['future','missing','unit','negative']) {
+  for (const kind of ['crypto']) for (const error of ['future','missing','unit','negative']) {
     const p=page(`#${kind}`), data=assetPayload(kind), items=data[kind==='crypto'?'assets':'bonds'];
     if (error==='future') items.at(-1).history.at(-1).date='2026-11-18';
     if (error==='missing') items.pop();
@@ -875,28 +856,28 @@ test('bond rates and Home show percent levels, bp changes and a correctly paired
   assert.match(html,/BOK base rate/);assert.match(html,/US 30Y/);assert.match(html,/Korea 20Y/);
   assert.match(html,/3\.025%/);assert.match(html,/\+2\.5 bp/);
   assert.match(html,/3\.03–3\.25%/);assert.match(html,/2026-11-16/);
-  assert.match(p.node('#bonds-content').innerHTML,/Total return/);
+  assert.doesNotMatch(p.node('#bonds-rates').innerHTML,/Total return/);
   p.go('#home');
   assert.match(p.node('#home-rates-summary').innerHTML,/Fed target range/);
   assert.match(p.node('#home-rates-summary').innerHTML,/Korea 10Y/);
   assert.match(p.node('#home-rates-summary').innerHTML,/US 2Y/);
   assert.doesNotMatch(p.node('#home-rates-summary').innerHTML,/US 30Y|<svg/);
-  p.evaluate('bondsDashboard.selections.set("kr-3y",{range:"7D"});renderHomeSummary()');
+  p.evaluate('renderHomeSummary()');
   assert.match(p.node('#home-rates-summary').innerHTML,/3\.025%/);
 });
 
-test('rate source outages and unpaired target dates are explicit while bond indices remain available',async()=>{
+test('rate source outages and unpaired target dates remain explicit',async()=>{
   const p=page('#bonds'),data=assetPayload('bonds');data.rates=ratePayload(p);
   data.rates[0].status='stale';data.rates[1]={...data.rates[1],history:[],asOf:null,fetchedAt:null,status:'unavailable'};
   const upper=data.rates[8];upper.history.pop();upper.asOf=upper.history.at(-1).date;
   respond(p,'data/bonds.json',data);await settle();
   assert.match(p.node('#bonds-rates').innerHTML,/Delayed/);
   assert.match(p.node('#bonds-rates').innerHTML,/Unavailable \/ dates differ/);
-  assert.match(p.node('#bonds-content').innerHTML,/Total return/);
+  assert.doesNotMatch(p.node('#bonds-rates').innerHTML,/Total return/);
   p.go('#home');assert.match(p.node('#home-rates-summary').innerHTML,/Delayed/);
 });
 
-test('rate validation rejects future observations, wrong units and inverted targets; legacy bonds still render',async()=>{
+test('rate validation rejects invalid observations and retired index-only payloads',async()=>{
   for(const kind of ['future','unit','inverted','missing','nan']) {
     const p=page('#bonds'),data=assetPayload('bonds');data.rates=ratePayload(p);
     if(kind==='future') data.rates[10].history.at(-1).date='2026-11-18';
@@ -905,17 +886,41 @@ test('rate validation rejects future observations, wrong units and inverted targ
     if(kind==='missing') data.rates.pop();
     if(kind==='nan') data.rates[0].history.at(-1).close=NaN;
     respond(p,'data/bonds.json',data);await settle();
-    assert.match(p.node('#bonds-content').innerHTML,/data is unavailable/);
+    assert.match(p.node('#bonds-rates').innerHTML,/Rates unavailable/);
   }
   const p=page('#bonds');respond(p,'data/bonds.json',assetPayload('bonds'));await settle();
-  assert.match(p.node('#bonds-content').innerHTML,/Total return/);
-  assert.match(p.node('#bonds-rates').innerHTML,/Unavailable/);
+  assert.doesNotMatch(p.node('#bonds-rates').innerHTML,/Total return/);
+  assert.match(p.node('#bonds-rates').innerHTML,/unavailable/i);
 });
 
 test('the real published bond payload passes browser validation and renders its rate dates',async()=>{
   const p=page('#bonds'),data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/bonds.json'),'utf8'));
   respond(p,'data/bonds.json',data);await settle();
+  if (data.schemaVersion!==2) { assert.equal(p.evaluate('bondsDashboard.state.error'),true); return; }
   assert.equal(p.evaluate('bondsDashboard.state.error'),undefined);
-  assert.equal((p.node('#bonds-content').innerHTML.match(/<article /g)||[]).length,9);
   for (const item of data.rates || []) if(item.asOf) assert.ok(p.node('#bonds-rates').innerHTML.includes(item.asOf));
+});
+
+
+test('chart endpoints include newer quotes, replace same-day buckets and leave historical data intact',()=>{
+  const p=page('#fx');
+  const base={history:[{date:'2026-12-07',close:100},{date:'2026-12-08',close:110}],quote:{value:115,date:'2026-12-08',observedAt:'2026-12-09T07:00:00+09:00'}};
+  const rows=p.evaluate(`chartHistory(${JSON.stringify(base)})`);
+  assert.equal(rows.length,2);assert.equal(rows.at(-1).close,115);assert.equal(rows.at(-1).snapshot,true);
+  assert.equal(base.history.at(-1).close,110);
+  base.quote.date='2026-12-09';
+  assert.equal(p.evaluate(`chartHistory(${JSON.stringify(base)}).length`),3);
+  base.quote.date='2026-12-06';
+  assert.equal(p.evaluate(`chartHistory(${JSON.stringify(base)}).at(-1).close`),110);
+});
+
+test('Home keeps only requested highlights while full subpages retain coverage',async()=>{
+  const p=page('#home');
+  for(const [name,data] of [['fx',fxPayload()],['commodities',commoditiesPayload()],['metrics',metricsPayload()]]) respond(p,`data/${name}.json`,data);
+  await settle();
+  assert.equal((p.node('#home-fx-summary').innerHTML.match(/class="home-quote"/g)||[]).length,2);
+  assert.equal((p.node('#home-commodities-summary').innerHTML.match(/class="home-quote"/g)||[]).length,2);
+  assert.equal((p.node('#home-metrics-summary').innerHTML.match(/class="home-quote"/g)||[]).length,1);
+  p.go('#fx');assert.equal((p.node('#fx-content').innerHTML.match(/<article /g)||[]).length,8);
+  p.go('#metrics');assert.equal((p.node('#metrics-content').innerHTML.match(/<article /g)||[]).length,5);
 });

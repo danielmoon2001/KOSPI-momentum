@@ -1,7 +1,7 @@
-// Percent levels and basis-point changes are separate from total-return indices.
+// Policy rates and benchmark yields, in annual percent and basis-point changes.
 const bondRateSpecs = [
   ['bok','BOK base rate','KR',0],
-  ...[2,3,5,10,20,30].map(n=>[`kr-${n}y`,`Korea ${n}Y`,'KR',1]),
+  ...[2,3,5,10,20,30].map(n=>[`kr-${n}y`,`Korea ${n}Y`,'KR',0]),
   ['ffr-lower','Fed target lower','US',1],['ffr-upper','Fed target upper','US',1],
   ['effr','Effective fed funds','US',2],
   ...['3m','1y','2y','5y','10y','20y','30y'].map(n=>[`us-${n}`,`US ${n.toUpperCase()}`,'US',1])
@@ -12,7 +12,8 @@ function validateBondRates(data) {
   if (!Array.isArray(data.rates) || data.rates.length !== bondRateSpecs.length) throw new Error('Missing bond rates');
   data.rates.forEach((item,i)=>{
     const [code,name,country,lag] = bondRateSpecs[i];
-    const end = new Date(Date.parse(data.snapshotAt.slice(0,10))-lag*86400000).toISOString().slice(0,10);
+    const effectiveLag=Math.max(lag,country==='KR' && data.snapshotAt.slice(11,13)==='07' ? 1 : 0);
+    const end = new Date(Date.parse(data.snapshotAt.slice(0,10))-effectiveLag*86400000).toISOString().slice(0,10);
     const h=item.history;
     if (item.code!==code || item.name!==name || item.country!==country || item.lagDays!==lag || item.unit!=='Percent'
         || !Array.isArray(h) || h.length>40 || h.some((p,j)=>!historyDate(p.date) || p.date>end

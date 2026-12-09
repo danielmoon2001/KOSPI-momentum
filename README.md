@@ -1,5 +1,7 @@
 # Moon Quixote · Asset Dashboard
 
+Current December 9 behavior: [freshness, VIX, rate-only bonds and chart endpoints](docs/FRESHNESS.md).
+
 [Live dashboard](https://danielmoon2001.github.io/KOSPI-momentum/), designed by Moon Quixote.
 Static HTML, CSS and JavaScript, with no framework, build step or browser credentials.
 This repository contains the public website and generated data. The private Python
@@ -21,7 +23,7 @@ backend and Windows task live outside this repository; a clone cannot fetch upda
 | #commodities | Nine futures series in their quoted USD/US-cent units |
 | #crypto | Bitcoin and Ethereum in USD |
 | #metrics | VIX, MOVE, Cboe total put/call, high-yield OAS and CNN Fear & Greed |
-| #bonds | BOK/Fed policy rates, major Korean/US Treasury yields, and nine total-return indices |
+| #bonds | BOK/Fed policy rates, major Korean/US Treasury yields, only |
 
 History charts start at 1M (30 calendar days). Each chart has presets, custom day
 counts and exact dates. Indicators start off; valid settings apply immediately.
@@ -46,7 +48,7 @@ Visible records are grouped by market, with each group's count and session date.
 
 ## Data and display
 
-One local Windows task updates US screening/tracking/indices and VIX at 07:00 KST;
+One local Windows task updates US screening/tracking/indices, all metrics and rates at 07:00 KST;
 the full dashboard updates at 21:00. All FX pairs, commodities and crypto refresh
 daily history and timestamped latest quotes in **both** cycles. See the
 [quote contract](docs/ASSET-QUOTES.md). Successful morning US

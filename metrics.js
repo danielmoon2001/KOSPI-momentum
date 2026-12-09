@@ -43,7 +43,11 @@ function validateMetrics(data) {
 const metricsDashboard = new HistoryDashboard({
   id:'metrics', label:'Metrics', file:'data/metrics.json', loadingText:'Loading market metrics…',
   tableNoun:'observations', technical:false, absoluteChanges:true,
-  items:data => data.metrics, validate:validateMetrics,
+  items:data => data.metrics, validate:data => {
+    validateMetrics(data);
+    const quoted=data.metrics.filter(item=>item.quote);
+    if (quoted.length) validateAssetQuotes({...data,quotesVersion:1},quoted);
+  },
   guide:item => metricGuides[item.code].text,
   describe:item => ({title:(window.innerWidth || 1024) <= 760 ? metricGuides[item.code].title : item.name,
     subtitle:item.code === 'putcall' ? 'Total daily options volume · Puts / calls'

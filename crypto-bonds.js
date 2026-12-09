@@ -2,18 +2,6 @@
 const cryptoSpecs = [
   ['bitcoin','BTC-USD','USD / BTC','$',2], ['ethereum','ETH-USD','USD / ETH','$',2]
 ];
-const bondSpecs = [
-  ['kr-3y','KAPKTB3Y','Index points','',2,'KR','3 years'],
-  ['kr-5y','KAPKTB5Y','Index points','',2,'KR','5 years'],
-  ['kr-10y','KAPKTB10Y','Index points','',2,'KR','10 years'],
-  ['kr-30y','KAPKTB30Y','Index points','',2,'KR','30 years'],
-  ['us-0-1y','DE000SLA9S87','Index points','',2,'US','0–1 year'],
-  ['us-1-3y','DE000SLA4B65','Index points','',2,'US','1–3 years'],
-  ['us-3-10y','DE000SLA4B73','Index points','',2,'US','3–10 years'],
-  ['us-10-20y','DE000SLA4B81','Index points','',2,'US','10–20 years'],
-  ['us-20y','DE000SLA4B99','Index points','',2,'US','20+ years']
-];
-
 function validateAssetHistory(data, specs, assetClass, key, priceBasis = assetClass === 'crypto' ? 'unadjusted-close' : 'total-return-index') {
   const items = data[key];
   const utcDay = assetClass === 'crypto' ? new Date(data.snapshotAt).toISOString().slice(0,10) : null;
@@ -39,12 +27,24 @@ const cryptoDashboard = new HistoryDashboard({
     scale:1, prefix:item.pricePrefix, decimals:item.decimals, unitLabel:item.unit})
 });
 
-const bondsDashboard = new HistoryDashboard({
-  id:'bonds', label:'Government bonds', file:'data/bonds.json', loadingText:'Loading bond indices…', tableNoun:'index levels',
-  items: data => data.bonds,
-  validate: data => { validateAssetHistory(data,bondSpecs,'government-bond-indices','bonds'); validateBondRates(data); },
-  groups: items => [{label:'Korea',items:items.filter(p => p.country === 'KR')},
-                   {label:'United States',items:items.filter(p => p.country === 'US')}],
-  describe: item => ({title:item.maturity, subtitle:`${item.source} · Total return · ${item.currency}`,
-    scale:1, prefix:item.pricePrefix, decimals:item.decimals, unitLabel:item.unit})
-});
+const bondsDashboard = {
+  config:{id:'bonds'}, state:{loading:true},
+  init() { this.load(); },
+  async load() {
+    try {
+      const response = await fetch(`data/bonds.json?t=${Date.now()}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (data.schemaVersion !== 2 || data.assetClass !== 'government-rates' || !data.snapshotAt || !data.generatedAt || !data.rates || data.bonds) throw new Error('Invalid government rates');
+      validateBondRates(data);
+      this.state = {data,loading:false};
+    } catch(error) { console.error('Bonds:',error); this.state={error:true,loading:false}; }
+    syncView();
+  },
+  render() {
+    renderBondRates();
+    const data=this.state.data;
+    $('#asof').textContent=data ? `Updated ${formatUpdated(data.generatedAt,true)}` : 'Rates unavailable';
+    $('#bonds-updated').textContent=data ? `${formatSnapshot(data.snapshotAt)} · ${data.source}` : '';
+  }
+};

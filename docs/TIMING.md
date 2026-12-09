@@ -1,8 +1,10 @@
 # Morning US and evening dashboard updates
 
+Current December 9 behavior: [freshness, VIX, rate-only bonds and chart endpoints](FRESHNESS.md).
+
 | Korea time | Updates |
 | --- | --- |
-| 07:00 | US equity matches/tracking, four US price indices, VIX; all FX, commodity and crypto histories and latest quotes |
+| 07:00 | US equity matches/tracking, four US price indices, all metrics and government rates; all FX, commodity and crypto histories and latest quotes |
 | 21:00 | Existing full dashboard, preserving a successful same-day morning US screen |
 
 The laptop must retain a signed-in session and have network access when updating.
@@ -53,18 +55,18 @@ down day remains visible until the next processed session for that market.
 
 ## VIX
 
-VIX comes from Cboe's daily historical CSV. Morning checks for the expected US
-session. Delayed/missing data is labeled and does not withhold complete US results.
-Other metrics retain their original values and fetch times until evening. The task
-can retry delayed morning references three times, five minutes apart, without
-repeating primary US screening or tracking transitions. Later sign-in/resume can
-retry; a successful later evening supersedes the older morning cycle.
+VIX now uses the latest cutoff-bounded spot quote in both cycles. One-minute
+Yahoo data falls back to five-minute bars, then an explicitly labeled daily close.
+Cboe daily history is supplemented with Yahoo when publication lags. All other
+metrics and government rates also refresh in both cycles. See [freshness](FRESHNESS.md).
+An older valid closed-market quote does not request retries; actual failed quote
+retrieval remains retryable without repeating equity screening/tracking.
 
 ## FX, commodity and crypto quotes (both cycles)
 
 Since December 8, both cycles refresh every instrument in these three sections.
 The latest completed one-minute quote at/before the cutoff is displayed with its
-actual timestamp, separately from the completed daily chart. CNY uses matching
+actual timestamp, also overlaid as a labeled endpoint in the daily chart. CNY uses matching
 USD-leg timestamps. See [quote fields, display and failure handling](ASSET-QUOTES.md).
 
 ## Legacy morning USD/KRW reference (before December 8)

@@ -418,7 +418,7 @@ tr:last-child td {
 
 /* Footer Tile */
 .footer-tile {
-  padding: 20px 24px;
+  padding: 8px 24px;
   font-size: 12px;
   line-height: 1.7;
   color: var(--ink-muted);
@@ -428,7 +428,7 @@ tr:last-child td {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 2px 20px;
 }
 
 .footer-tile p:empty {

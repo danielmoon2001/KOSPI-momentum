@@ -54,11 +54,10 @@ function renderHomeSummary() {
     : homeRow('Tracking','—','',trackingState.loading ? 'Loading…' : 'Unavailable','#tracking');
   const sections = [
     [indicesDashboard,[['kospi','KOSPI','Points'],['sp500','S&P 500','Points'],['nikkei','Nikkei 225','Points'],['hangseng','Hang Seng','Points']]],
-    [fxDashboard,[['USD','USD / KRW','₩ per USD'],['EUR','EUR / KRW','₩ per EUR'],['JPY','JPY / KRW','₩ per 100 JPY']]],
-    [commoditiesDashboard,[['gold','Gold','USD / troy oz'],['wti','WTI','USD / barrel'],['copper','Copper','USD / lb']]],
+    [fxDashboard,[['USD','USD / KRW','₩ per USD'],['EUR','EUR / KRW','₩ per EUR']]],
+    [commoditiesDashboard,[['gold','Gold','USD / troy oz'],['wti','WTI','USD / barrel']]],
     [cryptoDashboard,[['bitcoin','Bitcoin','USD'],['ethereum','Ethereum','USD']]],
-    [bondsDashboard,[['kr-3y','Korea 3Y','TR index'],['kr-10y','Korea 10Y','TR index'],['us-1-3y','US 1–3Y','TR index'],['us-3-10y','US 3–10Y','TR index']]],
-    [metricsDashboard,[['vix','VIX','Points'],['move','MOVE','Points'],['putcall','Put/call','Total volume ratio'],['hy_oas','HY OAS','Basis points'],['feargreed','Fear & Greed','Score / 100']]]
+    [metricsDashboard,[['vix','VIX','Points']]]
   ];
   for (const [dashboard,selections] of sections) {
     $(`#home-${dashboard.config.id}-summary`).innerHTML = homeHistoryRows(dashboard,selections);

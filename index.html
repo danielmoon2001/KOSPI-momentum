@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261130-markets">
-  <script src="fx-analysis.js?v=20261130-markets" defer></script>
-  <script src="history-dashboard.js?v=20261208-quotes" defer></script>
-  <script src="fx.js?v=20261208-quotes" defer></script>
-  <script src="commodities.js?v=20261130-markets" defer></script>
-  <script src="bond-rates.js?v=20261130-markets" defer></script>
-  <script src="crypto-bonds.js?v=20261208-quotes" defer></script>
-  <script src="indices.js?v=20261130-markets" defer></script>
-  <script src="metrics.js?v=20261130-markets" defer></script>
-  <script src="home.js?v=20261208-quotes" defer></script>
-  <script src="script.js?v=20261130-markets" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261209-freshness">
+  <script src="fx-analysis.js?v=20261209-freshness" defer></script>
+  <script src="history-dashboard.js?v=20261209-freshness" defer></script>
+  <script src="fx.js?v=20261209-freshness" defer></script>
+  <script src="commodities.js?v=20261209-freshness" defer></script>
+  <script src="bond-rates.js?v=20261209-freshness" defer></script>
+  <script src="crypto-bonds.js?v=20261209-freshness" defer></script>
+  <script src="indices.js?v=20261209-freshness" defer></script>
+  <script src="metrics.js?v=20261209-freshness" defer></script>
+  <script src="home.js?v=20261209-freshness" defer></script>
+  <script src="script.js?v=20261209-freshness" defer></script>
 </head>
 <body>
   <!-- Shared navigation and last-fetch date -->
@@ -52,10 +52,8 @@
 
   <main id="view-home" class="page-view">
     <section class="tile tile-light dashboard-intro"><div class="content-bound">
-      <p class="eyebrow">PERSONAL ASSET DASHBOARD</p>
+
       <h1 class="tile-title">Markets at a glance.</h1>
-      <p class="dashboard-description">Latest observations. Daily changes. One view.</p>
-      <p class="home-reading-note">1D vs previous observation · Metrics: absolute changes · Dates shown per series</p>
       <div class="dashboard-sections">
         <article class="dashboard-card home-primary">
           <a href="#overview" class="home-section-link"><h2>Equity signals</h2><span>View</span></a>
@@ -90,18 +88,17 @@
         <article class="dashboard-card">
           <a href="#bonds" class="home-section-link"><h2>Government bonds</h2><span>View</span></a>
           <h3 class="home-rate-heading">Rates · % / change in bp</h3><ul id="home-rates-summary" class="home-quotes" aria-label="Headline rates"></ul>
-          <h3 class="home-rate-heading">Total-return indices</h3><ul id="home-bonds-summary" class="home-quotes" aria-label="Government bonds summary"><li class="home-empty">Loading…</li></ul>
+
           <p id="home-bonds-status" class="dashboard-status"></p>
         </article>
       </div>
     </div></section>
-    <footer class="tile tile-parchment footer-tile"><div class="content-bound"><p>Designed by Moon Quixote.</p><p>US: 7 AM · Evening: 9 PM KST.</p><p>Selected highlights · Full coverage in each section.</p></div></footer>
+    <footer class="tile tile-parchment footer-tile"><div class="content-bound"><p>Designed by Moon Quixote.</p><p>US: 7 AM · Evening: 9 PM KST.</p></div></footer>
   </main>
 
   <main id="view-metrics" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <p class="eyebrow">MARKET METRICS</p><h1 class="tile-title">Market pulse.</h1>
-      <p class="dashboard-description">Volatility, credit &amp; sentiment.</p>
+      <h1 class="tile-title">Market pulse.</h1>
       <form id="metrics-controls" class="fx-controls"><p id="metrics-coverage" class="fx-muted"></p></form>
       <div id="metrics-content" aria-live="polite"><p class="empty-state">Loading market metrics…</p></div>
     </div></section>
@@ -110,8 +107,7 @@
 
   <main id="view-fx" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <p class="eyebrow">FOREIGN EXCHANGE</p><h1 class="tile-title">KRW pairs.</h1>
-      <p class="dashboard-description">Eight currencies against the won.</p>
+      <h1 class="tile-title">KRW pairs.</h1>
       <form id="fx-controls" class="fx-controls">
         <details class="fx-settings">
           <summary>Indicators &amp; rules</summary>
@@ -146,8 +142,7 @@
 
   <main id="view-commodities" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <p class="eyebrow">COMMODITY FUTURES</p><h1 class="tile-title">Major commodities.</h1>
-      <p class="dashboard-description">Nine futures markets. Metals, energy and grains.</p>
+      <h1 class="tile-title">Major commodities.</h1>
       <form id="commodities-controls" class="fx-controls">
         <details class="fx-settings">
           <summary>Indicators &amp; rules</summary>
@@ -182,8 +177,7 @@
 
   <main id="view-crypto" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <p class="eyebrow">CRYPTO</p><h1 class="tile-title">Bitcoin &amp; Ethereum.</h1>
-      <p class="dashboard-description">Bitcoin and Ethereum. Daily closes in USD.</p>
+      <h1 class="tile-title">Bitcoin &amp; Ethereum.</h1>
       <form id="crypto-controls" class="fx-controls">
         <details class="fx-settings">
           <summary>Indicators &amp; rules</summary>
@@ -218,46 +212,15 @@
 
   <main id="view-bonds" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <p class="eyebrow">SOVEREIGN EXPOSURE</p><h1 class="tile-title">Government bonds.</h1>
-      <p class="dashboard-description">Korea and the US. Policy rates, yields and total return.</p>
+      <h1 class="tile-title">Government bonds.</h1>
       <section id="bonds-rates" aria-label="Policy rates and government yields" aria-live="polite"></section>
-      <h2 class="history-group-title">Total-return indices</h2>
-      <form id="bonds-controls" class="fx-controls">
-        <details class="fx-settings">
-          <summary>Indicators &amp; rules</summary>
-          <div class="fx-settings-grid">
-            <fieldset><legend><label><input id="bonds-averages" type="checkbox"> Moving averages</label></legend>
-              <label for="bonds-fast">Fast SMA</label><input id="bonds-fast" type="number" min="2" max="250" step="1" value="20" required>
-              <label for="bonds-slow">Slow SMA</label><input id="bonds-slow" type="number" min="2" max="250" step="1" value="50" required>
-            </fieldset>
-            <fieldset><legend><label><input id="bonds-bands" type="checkbox"> Support / resistance</label></legend>
-              <label for="bonds-channel">Channel lookback</label><input id="bonds-channel" type="number" min="2" max="250" step="1" value="20" required>
-              <p>Prior closes define the channel. A close outside it marks a breakout.</p>
-            </fieldset>
-            <fieldset class="fx-filter-settings"><legend><label><input id="bonds-filter" type="checkbox"> Percentage filter rule</label></legend>
-              <label for="bonds-x">Entry / reversal x (%)</label><input id="bonds-x" type="number" min="0.01" max="50" step="0.01" value="1" required>
-              <label for="bonds-mode">Reference extrema</label><select id="bonds-mode"><option value="running">Running extrema</option><option value="rolling">Rolling d closes</option></select>
-              <label for="bonds-lookback">Rolling lookback d</label><input id="bonds-lookback" type="number" min="2" max="250" step="1" value="20" required>
-              <label for="bonds-hold-mode">Holding rule</label><select id="bonds-hold-mode"><option value="minimum">Minimum hold</option><option value="fixed">Exit after h</option></select>
-              <label for="bonds-hold">Hold h (observations)</label><input id="bonds-hold" type="number" min="0" max="250" step="1" value="0" required>
-              <label for="bonds-neutral">Exit to neutral</label><input id="bonds-neutral" type="checkbox">
-              <label for="bonds-y">Neutral exit y (%)</label><input id="bonds-y" type="number" min="0.01" max="49.99" step="0.01" value="0.5" required>
-            </fieldset>
-          </div>
-          <p class="fx-rule-note">Periods count daily observations. <a href="docs/FX-RULES.md">Rule definitions</a></p>
-        </details>
-        <p id="bonds-error" role="alert"></p>
-        <p id="bonds-coverage" class="fx-muted"></p>
-      </form>
-      <div id="bonds-content" aria-live="polite"><p class="empty-state">Loading bond indices…</p></div>
     </div></section>
-    <footer class="tile tile-parchment footer-tile"><div class="content-bound"><p id="bonds-updated"></p><p>Total-return indices · Includes reinvested interest · Pre-launch history may be back-tested. <a href="docs/CRYPTO-BONDS.md">Sources &amp; methodology</a></p></div></footer>
+    <footer class="tile tile-parchment footer-tile"><div class="content-bound"><p id="bonds-updated"></p><p><a href="docs/BOND-RATES.md">Sources &amp; timing</a></p></div></footer>
   </main>
 
   <main id="view-indices" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <p class="eyebrow">EQUITY INDICES</p><h1 class="tile-title">The wider market.</h1>
-      <p class="dashboard-description">Korea. United States. Japan. Hong Kong.</p>
+      <h1 class="tile-title">The wider market.</h1>
       <form id="indices-controls" class="fx-controls">
         <details class="fx-settings">
           <summary>Indicators &amp; rules</summary>
@@ -294,11 +257,11 @@
   <div id="view-overview" class="page-view">
     <header class="tile tile-light hero-tile">
       <div class="content-bound hero-layout">
-        
+
         <div class="hero-text">
           <h1 class="hero-title">Momentum.</h1>
           <p class="hero-lead">Korea, US, Japan &amp; Hong Kong Equity breakout screeners.<br>Designed by Moon Quixote.</p>
-          
+
           <div class="hero-desc">
             <p><strong>How it works</strong><br>The screen identifies stocks with three consecutively rising trading closes, evaluating average volume and the latest close against the preceding five-calendar-day base. Both volume and price thresholds must be exceeded.</p>
             <p>Matches are then tracked independently of screening criteria while closing prices hold or rise. Tracking ends at the first lower close, with the full price history retained on view through that market session.</p>
@@ -336,7 +299,7 @@
     <!-- Market summary -->
     <section class="tile tile-dark" id="summary-section">
       <div class="content-bound">
-        
+
         <div class="matches-header">
           <h2 class="tile-title" id="matches-title">KOSPI Matches.</h2>
           <p class="tile-subtitle" id="matches-subtitle">KOSPI 200 stocks crossing the volume and price thresholds.</p>

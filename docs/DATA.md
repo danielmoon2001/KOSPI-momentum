@@ -1,5 +1,7 @@
 # Result data contract
 
+Current December 9 behavior: [freshness, VIX, rate-only bonds and chart endpoints](FRESHNESS.md).
+
 Bond data additionally contains a supplementary `rates` array. See the
 [rate contract and source timing](BOND-RATES.md#payload); return-index fields and
 their meaning are unchanged.
@@ -184,23 +186,17 @@ cutoff, display precision and nonpositive-price handling. The browser loads this
 file independently of FX, equity matches and tracking. The evening cycle publishes
 all eleven files; morning also refreshes commodities, FX and crypto.
 
-## Crypto and bond histories (`data/crypto.json`, `data/bonds.json`)
+## Crypto and government rates
 
-Both use `schemaVersion: 1`, `source`, `snapshotAt`, `generatedAt` and `asOf`.
-Crypto uses `assetClass: "crypto"`, `priceBasis: "unadjusted-close"`, and `assets`.
-Bonds uses `assetClass: "government-bond-indices"`,
-`priceBasis: "total-return-index"`, and `bonds`.
-Each instrument includes `code`, `name`, `ticker`, `unit`, `pricePrefix`,
-`decimals`, `historyStart`, `asOf`, and ordered `{date, close}` history.
-Bond entries also include `source`, `country`, `currency` and `maturity`.
-Bond `close` means total-return index points, not a traded product price.
+crypto.json keeps schemaVersion 1, assetClass crypto, priceBasis unadjusted-close,
+and assets. It stores completed UTC daily history plus timestamped quotes.
 
-Every configured instrument, metadata field, and coverage boundary is validated.
-Crypto requires all UTC calendar dates and excludes the cutoff's UTC day's unfinished
-bar. Korean indices allow the cutoff date; US indices exclude it. Actual provider
-dates remain visible; up to seven days of end-date lag is allowed. Bond interior
-gaps over 21 calendar days fail validation. Top-level `asOf` is the minimum of
-instrument latest dates. See [sources and coverage](CRYPTO-BONDS.md).
+bonds.json now uses schemaVersion 2, assetClass government-rates, timestamps,
+source, minimum available asOf and a rates array of 17 series. There are no
+bond index histories. See [rate contract](BOND-RATES.md).
+
+All history charts overlay a newer quote as a labeled snapshot endpoint without
+rewriting stored daily closes. See [freshness](FRESHNESS.md).
 
 ## Japan and Hong Kong
 
@@ -223,7 +219,7 @@ evening cycle refreshes all nine. All source observation dates remain visible.
 See [Metrics contract and timing](METRICS.md). Five ordered source records use
 current/stale/unavailable states. OAS is stored in percent, displayed as basis
 points. The shared history field `close` contains a metric observation, not a
-tradable price. The evening cycle refreshes all five metrics; morning refreshes only VIX.
+tradable price. The evening cycle refreshes all five metrics; morning also refreshes all five.
 Other records retain their values and original fetchedAt. See [timing](TIMING.md).
 
 ## Home summaries

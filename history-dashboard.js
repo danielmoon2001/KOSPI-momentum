@@ -14,8 +14,8 @@ function validateAssetQuotes(data, items) {
   if (data.quotesVersion !== 1) throw new Error('Invalid asset quotes version');
   for (const item of items) {
     const q = item.quote, cutoff = Date.parse(data.snapshotAt), observed = Date.parse(q?.observedAt);
-    if (!q || q.snapshotAt !== data.snapshotAt || q.ticker !== item.ticker || q.interval !== '1m'
-        || q.source !== 'Yahoo Finance' || !Number.isFinite(Date.parse(q.attemptedAt))
+    if (!q || q.snapshotAt !== data.snapshotAt || q.ticker !== item.ticker || !(q.ticker === '^VIX' ? ['1m','5m','1d'] : ['1m']).includes(q.interval)
+        || !(q.ticker === '^VIX' ? ['Yahoo Finance','Cboe / Yahoo Finance'] : ['Yahoo Finance']).includes(q.source) || !Number.isFinite(Date.parse(q.attemptedAt))
         || !['current','stale','unavailable'].includes(q.status)) throw new Error('Invalid asset quote metadata');
     if (q.status === 'unavailable') {
       if (q.value !== null || q.observedAt !== null || q.fetchedAt !== null) throw new Error('Unavailable asset quote');
@@ -27,7 +27,19 @@ function validateAssetQuotes(data, items) {
 
 function assetQuoteText(q) {
   if (q.status === 'unavailable') return 'Latest quote · Unavailable';
-  return `Quote · ${q.observedAt.slice(0,10)} ${q.observedAt.slice(11,16)} KST${q.error ? ' · Retained' : q.status === 'stale' ? ' · Older quote' : ''}`;
+  return `${q.fallback || 'Quote'} · ${q.observedAt.slice(0,10)} ${q.observedAt.slice(11,16)} KST${q.error ? ' · Retained' : q.status === 'stale' && !q.fallback ? ' · Older quote' : ''}`;
+}
+
+// The final daily bucket may be a newer snapshot, not an official daily close.
+// Keep provider history immutable; replace a same-day bucket instead of doubling it.
+function chartHistory(item) {
+  const history = item.history.map(p => ({...p})), q = item.quote;
+  if (!q || q.value == null || !q.observedAt) return history;
+  const day = q.date || new Date(q.observedAt).toISOString().slice(0,10), last = history.at(-1);
+  if (last && (day < last.date || (day === last.date && q.value === last.close))) return history;
+  if (last?.date === day) history.pop();
+  history.push({date:day,close:q.value,snapshot:true,observedAt:q.observedAt});
+  return history;
 }
 
 class HistoryDashboard {
@@ -80,7 +92,7 @@ class HistoryDashboard {
     }).join('');
     const lines = series.map(line => `<polyline fill="none" stroke="${line.color}" stroke-width="${line.key === 'close' ? 2 : 1.4}" ${line.dash ? 'stroke-dasharray="4 3"' : ''} points="${history.filter(p => p[line.key] !== null).map(p => `${x(p.date)},${y(p[line.key])}`).join(' ')}"/>`).join('');
     const step = Math.max(1, Math.ceil(history.length / 150));
-    const hover = history.filter((p,i) => i % step === 0 || i === history.length - 1).map(p => `<circle cx="${x(p.date)}" cy="${y(p.close)}" r="5" class="fx-point"><title>${p.date} · ${escapeHTML(prefix)}${number(p.close * units)}</title></circle>`).join('');
+    const hover = history.filter((p,i) => i % step === 0 || i === history.length - 1).map(p => `<circle cx="${x(p.date)}" cy="${y(p.close)}" r="5" class="fx-point"><title>${p.date}${p.snapshot ? ' · Snapshot '+escapeHTML(p.observedAt) : ''} · ${escapeHTML(prefix)}${number(p.close * units)}</title></circle>`).join('');
     const markers = history.map(p => {
       const px = x(p.date), py = y(p.close);
       let result = '';
@@ -110,12 +122,12 @@ class HistoryDashboard {
     if (this.settings.filter) columns.push({label:'FR state',key:'state',format:escapeHTML},{label:'FR signal',key:'signal',format:v=>escapeHTML(v || '—')},{label:'FR upper',key:'upper',format:amount},{label:'FR lower',key:'lower',format:amount});
     return `<details><summary>Daily ${this.config.tableNoun}</summary><div class="table-container"><table class="fx-table"><caption>${escapeHTML(view.unitLabel)} · newest first</caption>
       <thead><tr><th>Date</th>${columns.map(c=>`<th>${escapeHTML(c.label)}</th>`).join('')}</tr></thead>
-      <tbody>${[...history].reverse().map(p=>`<tr><th scope="row">${p.date}</th>${columns.map(c=>`<td>${c.format(p[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+      <tbody>${[...history].reverse().map(p=>`<tr><th scope="row">${p.date}${p.snapshot ? ' · Snapshot' : ''}</th>${columns.map(c=>`<td>${c.format(p[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
   }
 
   selection(item) {
     return this.selections.get(item.code) || {range:this.range, days:this.days,
-      start:this.start || item.history[0].date, end:this.end || item.asOf};
+      start:this.start || item.history[0].date, end:this.end || chartHistory(item).at(-1).date};
   }
 
   rangeControls(item) {
@@ -123,14 +135,15 @@ class HistoryDashboard {
     return `<div class="chart-range" data-code="${item.code}">
       <label for="${id}-range">Range</label><select id="${id}-range" data-field="range">${[...Object.keys(historyRanges),'MAX','custom','dates'].map(r => `<option value="${r}" ${r === value.range ? 'selected' : ''}>${r === 'custom' ? 'Custom days' : r === 'dates' ? 'Exact dates' : r}</option>`).join('')}</select>
       <span data-custom ${value.range !== 'custom' ? 'hidden' : ''}><label for="${id}-days">Days</label><input id="${id}-days" data-field="days" type="number" min="1" max="50000" step="1" value="${value.days}"></span>
-      <span data-dates ${value.range !== 'dates' ? 'hidden' : ''}><label for="${id}-start">From</label><input id="${id}-start" data-field="start" type="date" min="${item.history[0].date}" max="${item.asOf}" value="${value.start}"><label for="${id}-end">To</label><input id="${id}-end" data-field="end" type="date" min="${item.history[0].date}" max="${item.asOf}" value="${value.end}"></span>
+      <span data-dates ${value.range !== 'dates' ? 'hidden' : ''}><label for="${id}-start">From</label><input id="${id}-start" data-field="start" type="date" min="${item.history[0].date}" max="${chartHistory(item).at(-1).date}" value="${value.start}"><label for="${id}-end">To</label><input id="${id}-end" data-field="end" type="date" min="${item.history[0].date}" max="${chartHistory(item).at(-1).date}" value="${value.end}"></span>
       <small class="chart-error" role="alert"></small></div>`;
   }
 
   cardBody(item) {
     const view = this.config.describe(item), selection = this.selection(item);
-    const analyzed = this.settings.averages || this.settings.bands || this.settings.filter ? fxAnalyze(item.history,this.settings)
-      : item.history.map((p,i) => ({...p,change:i && p.close > 0 && item.history[i-1].close > 0 ? (p.close/item.history[i-1].close-1)*100 : null}));
+    const points = chartHistory(item);
+    const analyzed = this.settings.averages || this.settings.bands || this.settings.filter ? fxAnalyze(points,this.settings)
+      : points.map((p,i) => ({...p,change:i && p.close > 0 && points[i-1].close > 0 ? (p.close/points[i-1].close-1)*100 : null}));
     const history = this.window(analyzed, selection.range, selection), last = history.at(-1);
     this.rendered.set(item.code, {history,view});
     if (!last) return '<p class="fx-muted">No observations in this range.</p>';
@@ -140,9 +153,9 @@ class HistoryDashboard {
     const delta = value => value == null ? '—' : `${value >= 0 ? '+' : ''}${historyNumber(value * view.scale,view.decimals)}${view.deltaSuffix || ''}`;
     const dailyChange = this.config.absoluteChanges ? delta(fullIndex > 0 ? last.close - analyzed[fullIndex - 1].close : null) : historyPercent(last.change);
     const rangeChange = this.config.absoluteChanges ? delta(last.close - history[0].close) : historyPercent(selectedChange);
-    const quote = selection.range !== 'dates' ? item.quote : null;
-    return `<div class="history-latest"><strong>${amount(quote ? quote.value : last.close)}</strong><span>${escapeHTML(quote ? assetQuoteText(quote) : last.date + (selection.range === 'dates' ? ' · selected end' : ''))}</span></div>
-      ${quote ? `<p class="fx-muted">Daily chart through ${last.date} · Close ${amount(last.close)}</p>` : ''}
+    const quote = last.snapshot || (item.quote?.date === last.date && item.quote.value === last.close) ? item.quote : null;
+    return `<div class="history-latest"><strong>${amount(last.close)}</strong><span>${escapeHTML(quote ? assetQuoteText(quote) : last.date + (selection.range === 'dates' ? ' · selected end' : ''))}</span></div>
+      ${last.snapshot ? '<p class="fx-muted">Latest point: snapshot</p>' : ''}
       <div class="fx-stats"><span>1D <strong>${dailyChange}</strong></span>${selection.range === '1D' ? '' : `<span>Range <strong>${rangeChange}</strong></span>`}<span class="observation-count">${history.length} observations</span></div>
       ${this.chart(history,view)}
       <div class="fx-signals">${this.settings.filter ? `<div><span>Filter rule</span><strong>${last.state}</strong><small>${last.since ? `Since ${last.since}` : 'Awaiting entry'}</small></div>` : ''}${this.settings.bands ? `<div><span>Channel · ${this.settings.channel}</span><strong>${last.breakout === 'Inside' ? 'Inside channel' : last.breakout === 'Warming up' ? 'Warming up' : `${last.breakout} breakout`}</strong><small>${amount(last.support)} – ${amount(last.resistance)}</small></div>` : ''}${this.settings.averages ? `<div><span>SMA ${this.settings.fast} / ${this.settings.slow}</span><strong>${amount(last.fast)} / ${amount(last.slow)}</strong></div>` : ''}</div>
@@ -217,7 +230,7 @@ class HistoryDashboard {
       controls.querySelector('[data-custom]').hidden = selected.range !== 'custom';
       controls.querySelector('[data-dates]').hidden = selected.range !== 'dates';
       const error = selected.range === 'custom' && (!Number.isInteger(selected.days) || selected.days < 1 || selected.days > 50000) ? 'Choose 1–50000 days.'
-        : selected.range === 'dates' && (!historyDate(selected.start) || !historyDate(selected.end) || selected.start > selected.end || selected.start < item.history[0].date || selected.end > item.asOf) ? 'Choose dates within this history.' : '';
+        : selected.range === 'dates' && (!historyDate(selected.start) || !historyDate(selected.end) || selected.start > selected.end || selected.start < item.history[0].date || selected.end > chartHistory(item).at(-1).date) ? 'Choose dates within this history.' : '';
       controls.querySelector('.chart-error').textContent = error;
       if (error) return;
       this.selections.set(item.code,selected);

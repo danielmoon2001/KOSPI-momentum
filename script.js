@@ -291,7 +291,7 @@ function syncView(scroll = false) {
   if (fx) fxDashboard.render();
   else if (commodities) commoditiesDashboard.render();
   else if (crypto) cryptoDashboard.render();
-  else if (bonds) { bondsDashboard.render(); renderBondRates(); }
+  else if (bonds) { bondsDashboard.render(); }
   else if (indices) indicesDashboard.render();
   else if (metrics) metricsDashboard.render();
   else if (tracking) renderTracking();
@@ -313,7 +313,7 @@ function syncView(scroll = false) {
   $("#home-commodities-status").textContent = commoditiesDashboard.state.data ? `9 futures · Coverage through ${formatDate(commoditiesDashboard.state.data.asOf)}`
     : commoditiesDashboard.state.loading ? "Loading commodities snapshot…" : "Commodities snapshot unavailable";
   $("#home-crypto-status").textContent = cryptoDashboard.state.data ? `2 cryptocurrencies · Through ${formatDate(cryptoDashboard.state.data.asOf)}` : cryptoDashboard.state.loading ? "Loading crypto snapshot…" : "Crypto snapshot unavailable";
-  $("#home-bonds-status").textContent = bondsDashboard.state.data ? `9 indices · Through ${formatDate(bondsDashboard.state.data.asOf)}` : bondsDashboard.state.loading ? "Loading bond snapshot…" : "Bond snapshot unavailable";
+  $("#home-bonds-status").textContent = bondsDashboard.state.data ? `Policy rates & yields · Dates shown per rate` : bondsDashboard.state.loading ? "Loading bond snapshot…" : "Bond snapshot unavailable";
   $("#home-indices-status").textContent = indicesDashboard.state.data ? `9 indices · Four markets · Through ${formatDate(indicesDashboard.state.data.asOf)}` : indicesDashboard.state.loading ? "Loading index snapshot…" : "Index snapshot unavailable";
   const metricData = metricsDashboard.state.data;
   $("#home-metrics-status").textContent = metricData

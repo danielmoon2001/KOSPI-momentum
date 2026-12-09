@@ -1,14 +1,17 @@
 # FX, commodity and crypto quotes
 
+Current December 9 behavior: [freshness, VIX, rate-only bonds and chart endpoints](FRESHNESS.md).
+
 Both 07:00 and 21:00 KST cycles refresh all eight KRW currency pairs, nine
 commodity futures and Bitcoin/Ethereum. Each cycle refreshes completed daily
 history and a separate intraday quote for every instrument. Home and the normal
-chart-card headline use that quote; the daily chart, daily returns, indicators
-and exact-date historical views continue to use completed daily bars.
+chart-card headline use that quote; the chart, returns, indicators
+and exact-date historical views include a quote only when its date is selected.
 
 FX and crypto daily history conservatively exclude the cutoff's UTC date.
 At 07:00 KST, that UTC day is still open. Their quote headlines can therefore
-be newer than the last daily chart point without adding an unfinished daily bar.
+be newer than the last completed daily bar. The chart includes that newer quote
+as a labeled snapshot point, without adding it to stored official daily history.
 
 ## Snapshot semantics
 
@@ -32,6 +35,7 @@ requires `quote` on every `pairs`, `commodities`, or `assets` record:
 - `snapshotAt`: the enclosing payload's fixed cutoff.
 - `attemptedAt`: time this quote fetch was attempted.
 - `value`, `observedAt`, `fetchedAt`: value, observation end, original retrieval.
+- `date`: chart bucket date (UTC for FX/crypto, New York session for futures).
 - `status`: `current` (within one hour of cutoff), `stale` (older), or
   `unavailable` (no eligible value; all three value/time fields are null).
 - Optional `error`: a fetch/matching failure; a previously valid quote is retained
@@ -42,9 +46,8 @@ market. It is displayed as **Older quote**, not assumed to be an outage. A faile
 fetch displays **Retained**, or **Unavailable** if there is no prior quote.
 These statuses never fabricate zero values or relabel daily closes as live quotes.
 
-Quotes have no daily percentage-change label on Home. Each chart shows the daily
-close date/value underneath its quote headline; 1D/range changes refer to that
-daily chart. Exact-date views show their selected historical close instead.
+Quotes have no daily percentage-change label on Home. Charts include the latest
+quote in a labeled daily bucket; chart changes and indicators use that display series.
 Legacy files without quotesVersion remain readable; the old USD-only morningQuote
 is replaced on the next refreshed FX payload.
 

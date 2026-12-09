@@ -1,8 +1,10 @@
 # Market metrics
 
+Current December 9 behavior: [freshness, VIX, rate-only bonds and chart endpoints](FRESHNESS.md).
+
 The Metrics page (#metrics) shows daily reference observations, with 1M initially
 selected and range controls beside every chart. These are context indicators,
-not tradable instruments. Changes are absolute points/ratio units/basis points;
+not tradable instruments. A labeled VIX snapshot endpoint may supplement daily history. Changes are absolute points/ratio units/basis points;
 no percentage-return or long/short strategy is implied.
 
 | Metric | Source | Units and coverage |
@@ -37,9 +39,8 @@ delayed/unavailable labels remain visible even when explanatory copy is collapse
 
 ## Snapshot and publication
 
-The 21:00 KST cycle fetches all metrics daily; 07:00 additionally refreshes VIX
-without changing the other four records. Morning VIX must reach the expected
-US session or is explicitly delayed, independently of US screening publication. VIX, MOVE, put/call
+Both cycles refresh all five metrics. VIX includes a cutoff-bounded spot quote;
+Cboe daily history is supplemented by Yahoo when official dates lag. VIX, MOVE, put/call
 and CNN exclude the cutoff calendar date, avoiding the ongoing US session. CNN
 also excludes timestamps after the cutoff and resolves duplicate daily updates.
 OAS uses a conservative two-calendar-day lag because FRED's next-day morning US
