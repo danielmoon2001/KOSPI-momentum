@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-08",
-      "snapshotAt": "2026-12-08T21:00:00+09:00"
+      "asOf": "2026-12-09",
+      "snapshotAt": "2026-12-09T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-08",
       "snapshotAt": "2026-12-09T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-08",
-      "snapshotAt": "2026-12-08T21:00:00+09:00"
+      "asOf": "2026-12-09",
+      "snapshotAt": "2026-12-09T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-08",
-      "snapshotAt": "2026-12-08T21:00:00+09:00"
+      "asOf": "2026-12-09",
+      "snapshotAt": "2026-12-09T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -1452,7 +1452,7 @@
       "name": "삼성에스디에스",
       "foundDate": "2026-12-04",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-04",
@@ -1465,6 +1465,10 @@
         {
           "date": "2026-12-08",
           "close": 275500.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 278000.0
         }
       ]
     },
@@ -1537,7 +1541,7 @@
       "ticker": "010130",
       "name": "고려아연",
       "foundDate": "2026-12-07",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1547,8 +1551,14 @@
         {
           "date": "2026-12-08",
           "close": 1012000.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 992000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-09",
+      "completedAsOf": "2026-12-09"
     },
     {
       "id": "kospi:003240:2026-12-07",
@@ -1557,7 +1567,7 @@
       "name": "태광산업",
       "foundDate": "2026-12-07",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-07",
@@ -1566,6 +1576,10 @@
         {
           "date": "2026-12-08",
           "close": 1055000.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 1056000.0
         }
       ]
     },
@@ -1575,7 +1589,7 @@
       "ticker": "028050",
       "name": "삼성E&A",
       "foundDate": "2026-12-07",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -1585,8 +1599,14 @@
         {
           "date": "2026-12-08",
           "close": 68700.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 67600.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-09",
+      "completedAsOf": "2026-12-09"
     },
     {
       "id": "japan:4704.T:2026-12-07",
@@ -1637,11 +1657,15 @@
       "name": "세아제강지주",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 128200.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 130500.0
         }
       ]
     },
@@ -1652,11 +1676,15 @@
       "name": "KCC",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 451000.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 459000.0
         }
       ]
     },
@@ -1667,11 +1695,15 @@
       "name": "롯데지주",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 27300.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 28200.0
         }
       ]
     },
@@ -1682,11 +1714,15 @@
       "name": "오리온홀딩스",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 26500.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 26800.0
         }
       ]
     },
@@ -1697,11 +1733,15 @@
       "name": "한화",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 95100.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 96100.0
         }
       ]
     },
@@ -1712,11 +1752,15 @@
       "name": "HD현대",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 155300.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 160000.0
         }
       ]
     },
@@ -1726,14 +1770,20 @@
       "ticker": "004020",
       "name": "현대제철",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-08",
           "close": 31600.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 31500.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-09",
+      "completedAsOf": "2026-12-09"
     },
     {
       "id": "kospi:139480:2026-12-08",
@@ -1741,14 +1791,20 @@
       "ticker": "139480",
       "name": "이마트",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-08",
           "close": 75400.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 75000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-09",
+      "completedAsOf": "2026-12-09"
     },
     {
       "id": "kospi:022100:2026-12-08",
@@ -1756,14 +1812,20 @@
       "ticker": "022100",
       "name": "포스코DX",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-08",
           "close": 25900.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 25800.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-09",
+      "completedAsOf": "2026-12-09"
     },
     {
       "id": "kospi:003550:2026-12-08",
@@ -1772,11 +1834,15 @@
       "name": "LG",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 108000.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 108500.0
         }
       ]
     },
@@ -1787,10 +1853,14 @@
       "name": "한국앤컴퍼니",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
+          "close": 21850.0
+        },
+        {
+          "date": "2026-12-09",
           "close": 21850.0
         }
       ]
@@ -1802,11 +1872,15 @@
       "name": "LG씨엔에스",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 89900.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 92100.0
         }
       ]
     },
@@ -1816,14 +1890,20 @@
       "ticker": "383220",
       "name": "F&F",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-08",
           "close": 66200.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 64600.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-09",
+      "completedAsOf": "2026-12-09"
     },
     {
       "id": "kospi:005850:2026-12-08",
@@ -1832,15 +1912,64 @@
       "name": "에스엘",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-08",
           "close": 44550.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 45300.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:000210:2026-12-09",
+      "market": "kospi",
+      "ticker": "000210",
+      "name": "DL",
+      "foundDate": "2026-12-09",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "close": 51300.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:009970:2026-12-09",
+      "market": "kospi",
+      "ticker": "009970",
+      "name": "영원무역홀딩스",
+      "foundDate": "2026-12-09",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "close": 178500.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:457190:2026-12-09",
+      "market": "kospi",
+      "ticker": "457190",
+      "name": "이수스페셜티케미컬",
+      "foundDate": "2026-12-09",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "close": 88100.0
         }
       ]
     }
   ],
-  "snapshotAt": "2026-12-09T07:00:00+09:00",
-  "generatedAt": "2026-12-09T07:01:13+09:00"
+  "snapshotAt": "2026-12-09T21:00:00+09:00",
+  "generatedAt": "2026-12-09T21:07:03+09:00"
 }
