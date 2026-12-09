@@ -9,7 +9,7 @@ no percentage-return or long/short strategy is implied.
 
 | Metric | Source | Units and coverage |
 | --- | --- | --- |
-| VIX | [Cboe daily history](https://www.cboe.com/tradable_products/vix/vix_historical_data/) | Index points; available from January 1990 |
+| VIX | [Cboe daily history](https://www.cboe.com/tradable_products/vix/vix_historical_data/) / [Yahoo spot VIX](https://finance.yahoo.com/quote/%5EVIX/) | Index points; available from January 1990; latest quote at cutoff |
 | MOVE | [Yahoo Finance / ICE](https://finance.yahoo.com/quote/%5EMOVE/) | Index points; available from November 2002 |
 | Cboe put/call | [Cboe daily statistics](https://www.cboe.com/markets/us/options/market-statistics/daily) | Total daily put volume / call volume, not equity-only or open interest; seeded with 90 calendar days and accumulated thereafter |
 | ICE BofA US High Yield OAS | [FRED BAMLH0A0HYM2](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) | Source percentages, displayed in basis points: 3.52% = 352 bps. FRED currently provides a rolling three years |
@@ -40,8 +40,9 @@ delayed/unavailable labels remain visible even when explanatory copy is collapse
 ## Snapshot and publication
 
 Both cycles refresh all five metrics. VIX includes a cutoff-bounded spot quote;
-Cboe daily history is supplemented by Yahoo when official dates lag. VIX, MOVE, put/call
-and CNN exclude the cutoff calendar date, avoiding the ongoing US session. CNN
+Cboe daily history is supplemented by Yahoo when official dates lag. Daily histories
+for VIX, MOVE, put/call and CNN exclude the cutoff calendar date. The separate VIX
+quote admits observations through the cutoff, including available extended hours. CNN
 also excludes timestamps after the cutoff and resolves duplicate daily updates.
 OAS uses a conservative two-calendar-day lag because FRED's next-day morning US
 publication occurs after 21:00 KST. Weekends and holidays can make actual dates older.
@@ -63,8 +64,9 @@ usable previous series, the card says **Source unavailable** and shows no invent
 value. Observations over seven calendar days old are also labeled delayed. A successful
 fetch can still lag a trading day; current means refreshed/recent, not real-time.
 
-A metric outage does not block equity/history publication. It is attempted again
-on the next normal snapshot cycle; there is no extra task or intraday refresh loop.
+A metric outage does not block equity/history publication. All metrics are attempted
+again on the next normal cycle; failed morning VIX quote retrieval also uses the
+existing task retries. There is no extra task or continuous intraday refresh loop.
 Existing required datasets keep their original failure behavior. Technical trading
 controls are omitted on Metrics; the existing asset pages retain theirs.
 
