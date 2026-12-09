@@ -2,9 +2,11 @@
 
 Current December 9 behavior: [freshness, VIX, rate-only bonds and chart endpoints](FRESHNESS.md).
 
-Bond data additionally contains a supplementary `rates` array. See the
-[rate contract and source timing](BOND-RATES.md#payload); return-index fields and
-their meaning are unchanged.
+Bond data contains a `rates` array only. See the
+[rate contract and source timing](BOND-RATES.md#payload); return indices are removed.
+
+Equities/D adds four `results*-down.json` files and persistent `tracking-down.json`.
+See the [downside contract](DOWNSIDE.md) for the mirrored strict rules and lifecycle.
 
 The frontend reads `data/results.json` (Korea), `data/results-us.json` (US),
 `data/results-japan.json` (Japan), and `data/results-hk.json` (Hong Kong).
@@ -184,7 +186,7 @@ metadata is inferred from the generic Yahoo symbol.
 See [COMMODITIES.md](COMMODITIES.md) for exact ticker/unit mappings, validation,
 cutoff, display precision and nonpositive-price handling. The browser loads this
 file independently of FX, equity matches and tracking. The evening cycle publishes
-all eleven files; morning also refreshes commodities, FX and crypto.
+all sixteen files; morning also refreshes commodities, FX and crypto.
 
 ## Crypto and government rates
 

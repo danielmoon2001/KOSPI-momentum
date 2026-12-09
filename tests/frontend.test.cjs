@@ -274,6 +274,52 @@ function payload(ticker, currency = 'USD') {
 }
 function respond(page, file, data) {page.pending[file].resolve({ok: true, json: async () => data});}
 
+test('downside routes isolate all four markets and preserve upward views on late loads',async()=>{
+  const p=page('#downside/us');
+  respond(p,'data/results-us.json',payload('UP'));await settle();
+  assert.match(p.node('#rows').innerHTML,/Loading US/);
+  const files={kospi:'results-down',us:'results-us-down',japan:'results-japan-down',hk:'results-hk-down'};
+  for(const [key,file] of Object.entries(files)) {
+    const data=payload(`DOWN-${key}`);data.direction='down';data.priceMultiplier=.9;
+    data.stocks[0].closes=[100,90,80];data.stocks[0].priceRatio=.8;
+    respond(p,`data/${file}.json`,data);
+  }
+  await settle();
+  for(const key of Object.keys(files)) {
+    p.go(`#downside/${key}`);
+    assert.match(p.node('#rows').innerHTML,new RegExp(`DOWN-${key}`));
+    assert.equal(p.node('#match-price-metric').textContent,'< 0.9×');
+    assert.equal(p.node('#nav-downside')['aria-current'],'page');
+    assert.equal(p.node('#nav-equities')['aria-current'],'false');
+    assert.equal(p.node('#equity-navigation').style.display,'none');
+  }
+  p.go('#USmatches');assert.match(p.node('#rows').innerHTML,/>UP</);
+  assert.equal(p.node('#match-price-metric').textContent,'1.1×');
+  assert.equal(p.node('#match-price-label').textContent,'Price surge');
+  p.go('#downside');assert.equal(p.node('#view-downside').style.display,'block');
+  assert.equal(p.node('#view-home').style.display,'none');
+});
+
+test('downside tracker labels the first rebound and keeps upward state separate',async()=>{
+  const p=page('#downside/tracking'), data=trackingPayload();data.direction='down';
+  data.episodes[0].history=[{date:'2026-11-09',close:100},{date:'2026-11-10',close:100},{date:'2026-11-11',close:90}];
+  data.episodes[1].history=[{date:'2026-11-09',close:100},{date:'2026-11-10',close:90},{date:'2026-11-11',close:95}];
+  respond(p,'data/tracking-down.json',data);respond(p,'data/tracking.json',trackingPayload());await settle();
+  assert.match(p.node('#tracking-cards').innerHTML,/Rebounded after 1 session/);
+  assert.match(p.node('#tracking-cards').innerHTML,/First rise/);
+  assert.doesNotMatch(p.node('#tracking-cards').innerHTML,/OLD|First drop/);
+  p.go('#tracking');assert.match(p.node('#tracking-cards').innerHTML,/Fell after 1 session/);
+  assert.match(p.node('#tracking-cards').innerHTML,/First drop/);
+  assert.equal(p.node('#tracking-title').textContent,'Tracking.');
+});
+
+test('bad downside payload does not leak upward data into its route',async()=>{
+  const p=page('#downside/us');respond(p,'data/results-us-down.json',payload('WRONG'));
+  respond(p,'data/results-us.json',payload('UP'));await settle();
+  assert.match(p.node('#rows').innerHTML,/Couldn&#39;t load/);
+  p.go('#USmatches');assert.match(p.node('#rows').innerHTML,/>UP</);
+});
+
 test('direct US route stays US when KOSPI finishes first; currencies switch independently', async () => {
   const p = page('#USmatches');
   assert.match(p.node('#rows').innerHTML, /Loading US/);

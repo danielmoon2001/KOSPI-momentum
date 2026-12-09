@@ -11,13 +11,16 @@ backend and Windows task live outside this repository; a clone cannot fetch upda
 
 | Route | Content |
 | --- | --- |
-| #home (default) | Numerical executive summary and links to all seven sections |
+| #home (default) | Numerical executive summary and links to market details |
 | #overview / #equities | Equity introduction and market links |
 | #KOSPImatches / #matches | KOSPI 200 screen; second route is a legacy alias |
 | #USmatches | Nasdaq-100 ∪ S&P 500 screen |
 | #JapanMatches | Nikkei 225 screen |
 | #HKmatches | Hang Seng Index screen |
 | #tracking | Discoveries through the first lower close |
+| #downside | Equities/D: independent downside overview |
+| #downside/kospi, /us, /japan, /hk | Four markets' downside matches |
+| #downside/tracking | Downside discoveries through the first higher close |
 | #indices | Nine major price indices across the four markets |
 | #fx | Eight major currencies against KRW; JPY per 100 yen |
 | #commodities | Nine futures series in their quoted USD/US-cent units |
@@ -47,6 +50,10 @@ Tracking began November 15, 2026; older discoveries are not reconstructed.
 Visible records are grouped by market, with each group's count and session date.
 
 ## Data and display
+
+[Equities/D](docs/DOWNSIDE.md) uses the same windows, with volume > 1.5×,
+price < 0.9× and three falling closes. Its separate tracker survives flat/lower
+closes and includes the first rebound day. Existing upward behavior is unchanged.
 
 One local Windows task updates US screening/tracking/indices, all metrics and rates at 07:00 KST;
 the full dashboard updates at 21:00. All FX pairs, commodities and crypto refresh

@@ -38,6 +38,11 @@ host or real-time feed. Future network/provider outages can still delay updates.
 
 ## US regular sessions and tracking
 
+Equities/D follows the same market schedule and readiness checks. Downside and
+upward screening share fetched histories, while their persistent tracking files
+remain separate. A first installation after 21:00 seeds the complete downside
+set at the current evening cutoff. [Downside contract](DOWNSIDE.md).
+
 07:00 KST follows the normal 16:00 Eastern close by one hour in US standard time,
 two in daylight saving time. The expected session comes from the XNYS exchange
 calendar, including holidays and early closes. US prices/volumes are daily

@@ -7,6 +7,8 @@ const markets = {
 };
 const state = Object.fromEntries(Object.keys(markets).map(key => [key,{loading:true}]));
 let trackingState = { loading: true };
+const downState = Object.fromEntries(Object.keys(markets).map(key => [key,{loading:true}]));
+let downTrackingState = {loading:true};
 const $ = (selector) => document.querySelector(selector);
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
@@ -76,6 +78,10 @@ function formatCap(stock, market) {
 
 // Market routes share one set of tables; clear them before each render.
 function activeMarket() {
+  if (currentRoute() === '#downside') {
+    const key = window.location.hash.split('/')[1];
+    return Object.hasOwn(markets,key) ? key : null;
+  }
   const found = Object.keys(markets).find(key => markets[key].route === currentRoute());
   if (found) return found;
   if (["#KOSPImatches", "#matches"].includes(currentRoute())) return "kospi";
@@ -87,15 +93,17 @@ function setMessage(message) {
   $("#mobile-match-cards").innerHTML = `<p class="empty-state">${escapeHTML(message)}</p>`;
 }
 
-function renderMarket(key) {
+function renderMarket(key, down = false) {
   const market = markets[key];
-  const { data, error, loading } = state[key];
-  $("#matches-title").textContent = `${market.name} Matches.`;
+  const { data, error, loading } = (down ? downState : state)[key];
+  $("#matches-title").textContent = `${market.name}${down ? ' Downside' : ' Matches'}.`;
   $("#matches-subtitle").textContent = key === "us"
     ? "Nasdaq-100 or S&P 500 stocks crossing the volume and price thresholds."
     : key === "japan" ? "Nikkei 225 stocks crossing the volume and price thresholds."
     : key === "hk" ? "Hang Seng stocks crossing the volume and price thresholds."
     : "KOSPI 200 stocks crossing the volume and price thresholds.";
+  if (down) $("#matches-subtitle").textContent = `${key === 'kospi' ? 'KOSPI 200' : key === 'us' ? 'Nasdaq-100 or S&P 500' : key === 'japan' ? 'Nikkei 225' : 'Hang Seng'} stocks falling on elevated volume.`;
+  $('#match-price-label').textContent = down ? 'Price below base' : 'Price surge';
   $("#market-cap-heading").textContent = "Market cap";
   $("#prices-subtitle").textContent = `Daily closing prices (${market.symbol}) over the base and evaluation windows.`;
   $("#matches-source").textContent = `${market.source}.`;
@@ -107,7 +115,7 @@ function renderMarket(key) {
   $("#prices-section").style.display = "none";
   $("#normalized-section").style.display = "none";
   $("#match-vol-metric").textContent = `${Number(data?.volumeMultiplier ?? 1.5).toFixed(1)}×`;
-  $("#match-price-metric").textContent = `${Number(data?.priceMultiplier ?? 1.1).toFixed(1)}×`;
+  $("#match-price-metric").textContent = `${down ? '< ' : ''}${Number(data?.priceMultiplier ?? (down ? .9 : 1.1)).toFixed(1)}×`;
   // Earlier saved snapshots used calendar days for both windows.
   const tradingEvaluation = !data || data.evalTradingDays != null;
   $("#match-eval-metric").textContent = `${tradingEvaluation ? data?.evalTradingDays ?? 3 : data.windowDays ?? 5} Days`;
@@ -178,8 +186,10 @@ function trackingChart(episode) {
   </svg>`;
 }
 
-function renderTracking() {
-  const { data, loading, error } = trackingState;
+function renderTracking(down = false) {
+  const { data, loading, error } = down ? downTrackingState : trackingState;
+  $('#tracking-title').textContent = down ? 'Downside tracking.' : 'Tracking.';
+  $('#tracking-subtitle').textContent = `Found once. Followed until the first ${down ? 'higher' : 'lower'} close.`;
   $("#tracking-updated").textContent = "";
   $("#tracking-started").textContent = "";
   if (loading || error) {
@@ -200,7 +210,7 @@ function renderTracking() {
     const count = episode.survivedSessions;
     const unit = count === 1 ? "session" : "sessions";
     const ended = episode.status === "ended";
-    const status = ended ? `Fell after ${count} ${unit}` : `Tracking · ${count} ${unit}`;
+    const status = ended ? `${down ? 'Rebounded' : 'Fell'} after ${count} ${unit}` : `Tracking · ${count} ${unit}`;
     const first = episode.history[0], last = episode.history.at(-1);
     const change = (last.close / first.close - 1) * 100;
     return `<article class="tracking-card${ended ? " tracking-ended" : ""}">
@@ -214,7 +224,7 @@ function renderTracking() {
       <div class="mobile-only tracking-latest"><strong>${market.symbol}${formatPrice(last.close, market)}</strong><span>${escapeHTML(last.date)}</span></div>
       <details class="tracking-prices" ${(window.innerWidth || 1024) > 760 ? 'open' : ''}><summary>Price history</summary><div class="table-container"><table class="tracking-history">
         <caption>Close (${market.symbol})</caption>
-        <thead><tr>${episode.history.map((point) => `<th scope="col">${escapeHTML(point.date)}${ended && point.date === episode.endedDate ? '<span class="history-marker">First drop</span>' : ""}</th>`).join("")}</tr></thead>
+        <thead><tr>${episode.history.map((point) => `<th scope="col">${escapeHTML(point.date)}${ended && point.date === episode.endedDate ? `<span class="history-marker">First ${down ? 'rise' : 'drop'}</span>` : ""}</th>`).join("")}</tr></thead>
         <tbody><tr>${episode.history.map((point) => `<td>${formatPrice(point.close, market)}</td>`).join("")}</tr></tbody>
       </table></div></details>
     </article>`;
@@ -229,24 +239,27 @@ function renderTracking() {
   }).join('');
 }
 
-async function loadTracking() {
+async function loadTracking(down = false) {
   try {
-    const response = await fetch(`data/tracking.json?t=${Date.now()}`);
+    const response = await fetch(`data/tracking${down ? '-down' : ''}.json?t=${Date.now()}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (data.schemaVersion !== 1 || !Array.isArray(data.episodes) || !data.markets?.kospi?.asOf
+    if ((down && data.direction !== 'down') || data.schemaVersion !== 1 || !Array.isArray(data.episodes) || !data.markets?.kospi?.asOf
         || !data.markets?.us?.asOf || !data.generatedAt || !data.startedAt || !data.snapshotAt
         || data.episodes.some((episode) => !markets[episode.market] || !episode.history?.length
           || !["active", "ended"].includes(episode.status)
           || episode.history.some((point) => !Number.isFinite(point.close) || point.close <= 0))) {
       throw new Error("Invalid tracking payload");
     }
-    trackingState = { data, loading: false };
+    if (down) downTrackingState = {data,loading:false};
+    else trackingState = { data, loading: false };
     const count = visibleEpisodes(data).length;
-    $("#count-tracking").textContent = `${count} ${count === 1 ? "stock" : "stocks"} followed`;
+    $(`#count-${down ? 'down-' : ''}tracking`).textContent = `${count} ${count === 1 ? "stock" : "stocks"} followed`;
   } catch (error) {
     console.error("Tracking:", error);
-    trackingState = { error: true, loading: false };
+    if (down) downTrackingState = {error:true,loading:false};
+    else trackingState = { error: true, loading: false };
+    $(`#count-${down ? 'down-' : ''}tracking`).textContent = 'Unavailable';
   }
   syncView();
 }
@@ -254,23 +267,28 @@ async function loadTracking() {
 // Late data responses must always render the currently selected route.
 function syncView(scroll = false) {
   const route = currentRoute();
+  const down = route === '#downside';
   if (scroll) pendingDestination = window.location.hash;
   const key = activeMarket();
-  const tracking = route === "#tracking";
+  const tracking = route === "#tracking" || (down && window.location.hash.split('/')[1] === 'tracking');
   const fx = route === "#fx";
   const commodities = route === "#commodities";
-  const equities = !!key || tracking || ["#overview", "#equities"].includes(route);
+  const equities = !down && (!!key || tracking || ["#overview", "#equities"].includes(route));
   const crypto = route === "#crypto";
   const bonds = route === "#bonds";
   const indices = route === "#indices";
   const metrics = route === "#metrics";
-  const home = !metrics && !equities && !fx && !commodities && !crypto && !bonds && !indices;
+  const home = !down && !metrics && !equities && !fx && !commodities && !crypto && !bonds && !indices;
   const current = tracking ? "tracking" : key || "overview";
   for (const page of ["overview", ...Object.keys(markets), "tracking"]) {
     $(`#nav-${page}`).setAttribute("aria-current", page === current ? "page" : "false");
+    $(`#nav-down-${page}`).setAttribute('aria-current',down && page === current ? 'page' : 'false');
   }
   $("#nav-home").setAttribute("aria-current", home ? "page" : "false");
   $("#nav-equities").setAttribute("aria-current", equities ? "page" : "false");
+  $('#nav-downside').setAttribute('aria-current',down ? 'page' : 'false');
+  $('#downside-navigation').style.display = down ? 'flex' : 'none';
+  $('#view-downside').style.display = down && !key && !tracking ? 'block' : 'none';
   $("#nav-fx").setAttribute("aria-current", fx ? "page" : "false");
   $("#nav-commodities").setAttribute("aria-current", commodities ? "page" : "false");
   $("#nav-crypto").setAttribute("aria-current", crypto ? "page" : "false");
@@ -294,10 +312,10 @@ function syncView(scroll = false) {
   else if (bonds) { bondsDashboard.render(); }
   else if (indices) indicesDashboard.render();
   else if (metrics) metricsDashboard.render();
-  else if (tracking) renderTracking();
-  else if (key) renderMarket(key);
+  else if (tracking) renderTracking(down);
+  else if (key) renderMarket(key,down);
   else {
-    const entries = [...Object.values(state), ...(home ? [fxDashboard.state, commoditiesDashboard.state, cryptoDashboard.state, bondsDashboard.state, indicesDashboard.state, metricsDashboard.state] : [])];
+    const entries = [...Object.values(down ? downState : state), ...(home ? [fxDashboard.state, commoditiesDashboard.state, cryptoDashboard.state, bondsDashboard.state, indicesDashboard.state, metricsDashboard.state] : [])];
     const latest = entries.map((entry) => entry.data?.generatedAt).filter(Boolean).sort().at(-1);
     $("#asof").textContent = latest ? `Updated ${formatUpdated(latest, true)}`
       : entries.some((entry) => entry.loading) ? "Loading…" : "Update unavailable";
@@ -324,20 +342,23 @@ function syncView(scroll = false) {
   revealDestination();
 }
 
-async function loadMarket(key) {
+async function loadMarket(key, down = false) {
   const market = markets[key];
   try {
-    const response = await fetch(`${market.file}?t=${Date.now()}`);
+    const file = down ? market.file.replace('.json','-down.json') : market.file;
+    const response = await fetch(`${file}?t=${Date.now()}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data.stocks) || !Array.isArray(data.dates) || !data.asOf || !data.generatedAt) throw new Error("Invalid results payload");
-    state[key] = { data, loading: false };
-    $(`#count-${key}`).textContent = `${data.stocks.length} ${data.stocks.length === 1 ? "match" : "matches"}`;
-    $(`#${key}-date`).textContent = `${market.name} close: ${formatDate(data.asOf)}`;
+    if (down && (data.direction !== 'down' || data.priceMultiplier !== .9 || data.volumeMultiplier !== 1.5)) throw new Error('Invalid downside rules');
+    (down ? downState : state)[key] = { data, loading: false };
+    $(`#count-${down ? 'down-' : ''}${key}`).textContent = `${data.stocks.length} ${data.stocks.length === 1 ? "match" : "matches"}`;
+    if (!down) $(`#${key}-date`).textContent = `${market.name} close: ${formatDate(data.asOf)}`;
   } catch (error) {
     console.error(`${market.name} results:`, error);
-    state[key] = { error: true, loading: false };
-    $(`#${key}-date`).textContent = `${market.name} results unavailable`;
+    (down ? downState : state)[key] = { error: true, loading: false };
+    if (!down) $(`#${key}-date`).textContent = `${market.name} results unavailable`;
+    else $(`#count-down-${key}`).textContent = 'Unavailable';
   }
   // A late response from one market must never overwrite the other view.
   syncView();
@@ -353,8 +374,10 @@ window.addEventListener('click', event => {
   }
 });
 syncView();
-Promise.allSettled(Object.keys(markets).map(loadMarket));
+Promise.allSettled(Object.keys(markets).map(key => loadMarket(key)));
+Promise.allSettled(Object.keys(markets).map(key => loadMarket(key,true)));
 loadTracking();
+loadTracking(true);
 fxDashboard.init();
 commoditiesDashboard.init();
 
@@ -369,4 +392,5 @@ window.addEventListener('resize', () => {
     .find(d => `#${d.config.id}` === currentRoute());
   if (dashboard?.state.data) dashboard.render();
   if (currentRoute() === '#tracking' && trackingState.data) renderTracking();
+  if (window.location.hash === '#downside/tracking' && downTrackingState.data) renderTracking(true);
 });
