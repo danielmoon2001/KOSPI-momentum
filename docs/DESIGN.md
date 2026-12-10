@@ -15,6 +15,10 @@ their desktop tables and thresholds. Tracking records are grouped by market.
   and return Home using the Moon Quixote brand link.
 - The overview uses a two-column hero above 860 px and one column below it.
   Five lightweight links show the market/tracking label, arrow, and count.
+  Equities/D reuses the same compact link components and 520px content width,
+  including the two-column phone layout. Source/methodology links inherit their
+  surrounding theme color, retaining underlines and visible keyboard focus;
+  visited links do not switch to browser-default blue/purple.
 - The shared market view contains a dark summary, light raw history, parchment
   normalized history, and a compact source/date footer.
 - Four criteria use content-width columns with equal intervening gaps. The final
