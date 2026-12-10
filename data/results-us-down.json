@@ -2,42 +2,61 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-10T07:01:09+09:00",
-  "asOf": "2026-12-09",
-  "snapshotAt": "2026-12-10T07:00:00+09:00",
+  "generatedAt": "2026-12-11T07:01:57+09:00",
+  "asOf": "2026-12-10",
+  "snapshotAt": "2026-12-11T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-02",
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "stocks": [
     {
-      "ticker": "TSLA",
-      "name": "Tesla, Inc.",
+      "ticker": "LUV",
+      "name": "Southwest Airlines Co.",
       "indices": [
-        "S&P 500",
-        "Nasdaq-100"
+        "S&P 500"
       ],
-      "marketCap": 1379591520256,
-      "marketCapAsOf": "2026-12-09",
+      "marketCap": 20044320768,
+      "marketCapAsOf": "2026-12-10",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.85,
-      "priceRatio": 0.83,
+      "volumeRatio": 1.98,
+      "priceRatio": 0.88,
       "closes": [
-        424.59,
-        424.76,
-        410.65,
-        368.12,
-        364.7,
-        349.02
+        47.13,
+        47.23,
+        45.46,
+        44.11,
+        42.84,
+        40.94
+      ]
+    },
+    {
+      "ticker": "FIS",
+      "name": "Fidelity National Information Services, Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 12020765696,
+      "marketCapAsOf": "2026-12-10",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.57,
+      "priceRatio": 0.89,
+      "closes": [
+        26.13,
+        26.39,
+        25.78,
+        25.19,
+        24.7,
+        23.32
       ]
     }
   ],
@@ -50,8 +69,8 @@
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
       "https://en.wikipedia.org/w/index.php?oldid=1390039731"
     ],
-    "retrievedAt": "2026-12-10T07:01:09+09:00"
+    "retrievedAt": "2026-12-11T07:01:57+09:00"
   },
   "direction": "down",
-  "morningSession": "2026-12-09"
+  "morningSession": "2026-12-10"
 }

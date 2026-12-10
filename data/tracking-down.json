@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-10T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-09",
-      "snapshotAt": "2026-12-10T07:00:00+09:00"
+      "asOf": "2026-12-10",
+      "snapshotAt": "2026-12-11T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-10",
@@ -27,16 +27,50 @@
       "name": "Tesla, Inc.",
       "foundDate": "2026-12-09",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-09",
           "close": 349.02
+        },
+        {
+          "date": "2026-12-10",
+          "close": 347.87
+        }
+      ]
+    },
+    {
+      "id": "us:LUV:2026-12-10",
+      "market": "us",
+      "ticker": "LUV",
+      "name": "Southwest Airlines Co.",
+      "foundDate": "2026-12-10",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-10",
+          "close": 40.94
+        }
+      ]
+    },
+    {
+      "id": "us:FIS:2026-12-10",
+      "market": "us",
+      "ticker": "FIS",
+      "name": "Fidelity National Information Services, Inc.",
+      "foundDate": "2026-12-10",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-10",
+          "close": 23.32
         }
       ]
     }
   ],
   "direction": "down",
-  "snapshotAt": "2026-12-10T21:00:00+09:00",
-  "generatedAt": "2026-12-10T21:01:44+09:00"
+  "snapshotAt": "2026-12-11T07:00:00+09:00",
+  "generatedAt": "2026-12-11T07:01:59+09:00"
 }
