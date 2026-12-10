@@ -2,21 +2,21 @@
   "market": "Japan",
   "currency": "JPY",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-09T21:06:45+09:00",
-  "snapshotAt": "2026-12-09T21:00:00+09:00",
-  "asOf": "2026-12-09",
+  "generatedAt": "2026-12-10T21:01:18+09:00",
+  "snapshotAt": "2026-12-10T21:00:00+09:00",
+  "asOf": "2026-12-10",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-02",
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "stocks": [],
   "universe": {
@@ -26,7 +26,7 @@
     "sources": [
       "https://indexes.nikkei.co.jp/en/nkave/index/component"
     ],
-    "membershipAsOf": "2026-12-09",
+    "membershipAsOf": "2026-12-10",
     "referenceRepairs": null
   },
   "direction": "down"
