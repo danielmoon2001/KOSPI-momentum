@@ -718,6 +718,7 @@ tr:last-child td {
 }
 
 /* Reuse Equities' compact overview links, including its mobile layout. */
+.downside-hero-img { transform: rotate(180deg); }
 #view-downside .hero-actions { max-width: 520px; margin-top: 32px; }
 @media (max-width: 760px) {
   #view-downside .hero-actions { margin-top: 24px; }

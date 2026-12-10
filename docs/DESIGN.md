@@ -16,7 +16,9 @@ their desktop tables and thresholds. Tracking records are grouped by market.
 - The overview uses a two-column hero above 860 px and one column below it.
   Five lightweight links show the market/tracking label, arrow, and count.
   Equities/D reuses the same compact link components and 520px content width,
-  including the two-column phone layout. Source/methodology links inherit their
+  including the two-column phone layout. Its right-hand hero reuses the Equities
+  Don Quixote image rotated 180 degrees in CSS; both illustrations remain hidden
+  on phones. Source/methodology links inherit their
   surrounding theme color, retaining underlines and visible keyboard focus;
   visited links do not switch to browser-default blue/purple.
 - The shared market view contains a dark summary, light raw history, parchment

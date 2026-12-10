@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261210-links">
-  <script src="fx-analysis.js?v=20261210-links" defer></script>
-  <script src="history-dashboard.js?v=20261210-links" defer></script>
-  <script src="fx.js?v=20261210-links" defer></script>
-  <script src="commodities.js?v=20261210-links" defer></script>
-  <script src="bond-rates.js?v=20261210-links" defer></script>
-  <script src="crypto-bonds.js?v=20261210-links" defer></script>
-  <script src="indices.js?v=20261210-links" defer></script>
-  <script src="metrics.js?v=20261210-links" defer></script>
-  <script src="home.js?v=20261210-links" defer></script>
-  <script src="script.js?v=20261210-links" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261210-quixote">
+  <script src="fx-analysis.js?v=20261210-quixote" defer></script>
+  <script src="history-dashboard.js?v=20261210-quixote" defer></script>
+  <script src="fx.js?v=20261210-quixote" defer></script>
+  <script src="commodities.js?v=20261210-quixote" defer></script>
+  <script src="bond-rates.js?v=20261210-quixote" defer></script>
+  <script src="crypto-bonds.js?v=20261210-quixote" defer></script>
+  <script src="indices.js?v=20261210-quixote" defer></script>
+  <script src="metrics.js?v=20261210-quixote" defer></script>
+  <script src="home.js?v=20261210-quixote" defer></script>
+  <script src="script.js?v=20261210-quixote" defer></script>
 </head>
 <body>
   <!-- Shared navigation and last-fetch date -->
@@ -63,7 +63,8 @@
   </nav>
 
   <main id="view-downside" class="page-view" style="display:none">
-    <section class="tile tile-light dashboard-intro"><div class="content-bound">
+    <section class="tile tile-light dashboard-intro"><div class="content-bound hero-layout">
+      <div class="hero-text">
       <h1 class="tile-title">Downside.</h1>
       <p class="tile-subtitle downside-intro">Three falling closes. Heavy volume. More than 10% below the base average.</p>
       <div class="hero-actions">
@@ -72,6 +73,10 @@
         <a class="hero-link" href="#downside/japan"><span>Japan</span><span aria-hidden="true">↗</span><span class="hero-link-detail" id="count-down-japan">Loading…</span></a>
         <a class="hero-link" href="#downside/hk"><span>Hong Kong</span><span aria-hidden="true">↗</span><span class="hero-link-detail" id="count-down-hk">Loading…</span></a>
         <a class="hero-link" href="#downside/tracking"><span>Tracking</span><span aria-hidden="true">↗</span><span class="hero-link-detail" id="count-down-tracking">Loading…</span></a>
+      </div>
+      </div>
+      <div class="hero-visual">
+        <img src="hero_image.png" alt="Don Quixote, upside down" class="hero-img downside-hero-img">
       </div>
     </div></section>
     <footer class="tile tile-parchment footer-tile"><div class="content-bound">
