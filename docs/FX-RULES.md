@@ -9,9 +9,11 @@ Commodities uses the same calculation and chart modules with a separate settings
 instance. Its quote units, contract changes and nonpositive-price handling are
 described in [COMMODITIES.md](COMMODITIES.md).
 
-Crypto and government-bond indices also reuse these calculations with independent
-settings. There, Long/Short describes the coin's USD price or bond's total-return index level. Crypto periods include weekends; bond periods count index observations.
-See [crypto and bond methodology](CRYPTO-BONDS.md) for cutoffs and price limitations.
+Crypto and equity indices also reuse these calculations with independent settings.
+Long/Short describes the coin's USD price or the index level. Crypto periods include
+weekends; index periods count available observations. Bonds contains rates only and
+has no technical chart controls. See [crypto and bonds](CRYPTO-BONDS.md) and
+[index methodology](INDICES.md) for cutoffs and limitations.
 
 All indicators and filter rules are off on initial load. Valid settings apply
 immediately; there is no Apply button. Each chart has independent range controls,

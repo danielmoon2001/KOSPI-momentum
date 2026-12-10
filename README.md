@@ -139,15 +139,14 @@ are labeled per card and do not block the other updates. See [Metrics methodolog
 Charts fit the full mobile width without sideways scrolling; exact data tables may
 still scroll. Phone rotation recalculates chart geometry and preserves range selections.
 
-Home has no charts. Its market-pulse strip shows all five metrics; compact panels
-show four-market match counts and active/final-day tracking counts, KOSPI/S&P 500/
-Nikkei/Hang Seng, USD/EUR/100 JPY against KRW, gold/WTI/copper, BTC/ETH, and Korean
-3Y/10Y plus US 1–3Y/3–10Y bond indices. Quotes use each series' latest observation
-and date, independently of chart selections. Daily changes compare the latest two
-observations; the separately timestamped morning USD/KRW reference has no daily
-percentage comparison. Metrics use absolute changes (OAS in bps), other series percentage
-changes where both observations are positive. Loading/unavailable data never becomes
-a zero; delayed metrics stay labeled. Section headers link to the complete pages.
+Home has no charts. It pairs upward/downward equity counts and tracking, then
+KOSPI/S&P 500/Nikkei/Hang Seng with rates (BOK, KR 3Y/10Y, Fed target, US 2Y/10Y).
+Four compact cards show VIX, USD/EUR against KRW, gold/WTI, and BTC/ETH.
+Timestamped quote headlines show the actual observation without a daily change;
+daily-only index summaries compare the final two closes, and rates show bp changes.
+These summaries are independent of chart selections. Loading/unavailable data
+never becomes zero; source dates and delayed states remain visible. Headers link
+to full sections; individual rows link to the corresponding chart/rate/market.
 
 On phones, chart plot margins are 42 coordinate units left and 8 right, and SVG
 height is about 62% of its width. This uses the available width and avoids the tall,

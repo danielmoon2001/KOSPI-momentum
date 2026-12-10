@@ -126,9 +126,9 @@ Each metric includes a short definition and interpretation, documented in [Metri
 
 `#<section>/<code>` opens and focuses a chart (for example `#metrics/vix`,
 `#fx/JPY` or `#crypto/bitcoin`). Bond rate rows use `#bonds/rate-<code>`;
-`#bonds/rate-kr-3y` and `#bonds/kr-3y` deliberately target the yield and total-return
-index separately. USD links to the card containing its morning reference and
-separate daily chart. Counts still open their equity/tracking pages.
+`#bonds/rate-kr-3y` targets the Korean 3Y yield. Retired bond-index destinations
+no longer have charts. USD links to its FX card, whose chart includes a labeled
+cutoff quote endpoint. Counts still open their equity/tracking pages.
 
 Direct links work on a fresh load and with Back/Forward. The renderer waits for
 the destination dataset, then scrolls below the sticky header and focuses it once.
