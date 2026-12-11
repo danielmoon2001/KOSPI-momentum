@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-10",
-      "snapshotAt": "2026-12-10T21:00:00+09:00"
+      "asOf": "2026-12-11",
+      "snapshotAt": "2026-12-11T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-10",
       "snapshotAt": "2026-12-11T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-10",
-      "snapshotAt": "2026-12-10T21:00:00+09:00"
+      "asOf": "2026-12-11",
+      "snapshotAt": "2026-12-11T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-10",
-      "snapshotAt": "2026-12-10T21:00:00+09:00"
+      "asOf": "2026-12-11",
+      "snapshotAt": "2026-12-11T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -1451,7 +1451,7 @@
       "ticker": "018260",
       "name": "삼성에스디에스",
       "foundDate": "2026-12-04",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 4,
       "history": [
         {
@@ -1473,8 +1473,14 @@
         {
           "date": "2026-12-10",
           "close": 294000.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 277000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "us:FTNT:2026-12-04",
@@ -1570,7 +1576,7 @@
       "ticker": "003240",
       "name": "태광산업",
       "foundDate": "2026-12-07",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 3,
       "history": [
         {
@@ -1588,8 +1594,14 @@
         {
           "date": "2026-12-10",
           "close": 1074000.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 1035000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "kospi:028050:2026-12-07",
@@ -1689,7 +1701,7 @@
       "ticker": "002380",
       "name": "KCC",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -1703,8 +1715,14 @@
         {
           "date": "2026-12-10",
           "close": 459500.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 440500.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "kospi:004990:2026-12-08",
@@ -1925,7 +1943,7 @@
       "ticker": "064400",
       "name": "LG씨엔에스",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -1939,8 +1957,14 @@
         {
           "date": "2026-12-10",
           "close": 95400.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 91100.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "kospi:383220:2026-12-08",
@@ -1970,7 +1994,7 @@
       "name": "에스엘",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-08",
@@ -1983,6 +2007,10 @@
         {
           "date": "2026-12-10",
           "close": 46700.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 48450.0
         }
       ]
     },
@@ -2034,7 +2062,7 @@
       "ticker": "457190",
       "name": "이수스페셜티케미컬",
       "foundDate": "2026-12-09",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2044,8 +2072,14 @@
         {
           "date": "2026-12-10",
           "close": 88300.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 85100.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "us:CHTR:2026-12-09",
@@ -2095,14 +2129,20 @@
       "ticker": "051910",
       "name": "LG화학",
       "foundDate": "2026-12-10",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-10",
           "close": 260000.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 246000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "kospi:285130:2026-12-10",
@@ -2110,16 +2150,22 @@
       "ticker": "285130",
       "name": "SK케미칼",
       "foundDate": "2026-12-10",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-10",
           "close": 45600.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 43450.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     }
   ],
-  "snapshotAt": "2026-12-11T07:00:00+09:00",
-  "generatedAt": "2026-12-11T07:01:59+09:00"
+  "snapshotAt": "2026-12-11T21:00:00+09:00",
+  "generatedAt": "2026-12-11T21:01:20+09:00"
 }
