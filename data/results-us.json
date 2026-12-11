@@ -2,23 +2,45 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-11T07:01:56+09:00",
-  "asOf": "2026-12-10",
-  "snapshotAt": "2026-12-11T07:00:00+09:00",
+  "generatedAt": "2026-12-12T07:01:28+09:00",
+  "asOf": "2026-12-11",
+  "snapshotAt": "2026-12-12T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-03",
     "2026-12-04",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
-  "stocks": [],
+  "stocks": [
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 1674589372416,
+      "marketCapAsOf": "2026-12-11",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.04,
+      "priceRatio": 1.12,
+      "closes": [
+        317.18,
+        310.22,
+        312.04,
+        316.37,
+        322.66,
+        350.8
+      ]
+    }
+  ],
   "universe": {
     "name": "Nasdaq-100 ∪ S&P 500",
     "count": 518,
@@ -28,7 +50,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
       "https://en.wikipedia.org/w/index.php?oldid=1390039731"
     ],
-    "retrievedAt": "2026-12-11T07:01:56+09:00"
+    "retrievedAt": "2026-12-12T07:01:28+09:00"
   },
-  "morningSession": "2026-12-10"
+  "morningSession": "2026-12-11"
 }

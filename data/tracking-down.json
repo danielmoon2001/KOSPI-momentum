@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-11T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-10",
-      "snapshotAt": "2026-12-11T07:00:00+09:00"
+      "asOf": "2026-12-11",
+      "snapshotAt": "2026-12-12T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-11",
@@ -26,7 +26,7 @@
       "ticker": "TSLA",
       "name": "Tesla, Inc.",
       "foundDate": "2026-12-09",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -36,8 +36,14 @@
         {
           "date": "2026-12-10",
           "close": 347.87
+        },
+        {
+          "date": "2026-12-11",
+          "close": 349.17
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "us:LUV:2026-12-10",
@@ -45,14 +51,20 @@
       "ticker": "LUV",
       "name": "Southwest Airlines Co.",
       "foundDate": "2026-12-10",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-10",
           "close": 40.94
+        },
+        {
+          "date": "2026-12-11",
+          "close": 43.74
         }
-      ]
+      ],
+      "endedDate": "2026-12-11",
+      "completedAsOf": "2026-12-11"
     },
     {
       "id": "us:FIS:2026-12-10",
@@ -61,16 +73,65 @@
       "name": "Fidelity National Information Services, Inc.",
       "foundDate": "2026-12-10",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-10",
           "close": 23.32
+        },
+        {
+          "date": "2026-12-11",
+          "close": 22.91
+        }
+      ]
+    },
+    {
+      "id": "us:PFG:2026-12-11",
+      "market": "us",
+      "ticker": "PFG",
+      "name": "Principal Financial Group, Inc.",
+      "foundDate": "2026-12-11",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-11",
+          "close": 89.64
+        }
+      ]
+    },
+    {
+      "id": "us:HBAN:2026-12-11",
+      "market": "us",
+      "ticker": "HBAN",
+      "name": "Huntington Bancshares Incorporated",
+      "foundDate": "2026-12-11",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-11",
+          "close": 12.64
+        }
+      ]
+    },
+    {
+      "id": "us:MET:2026-12-11",
+      "market": "us",
+      "ticker": "MET",
+      "name": "MetLife, Inc.",
+      "foundDate": "2026-12-11",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-11",
+          "close": 88.72
         }
       ]
     }
   ],
   "direction": "down",
-  "snapshotAt": "2026-12-11T21:00:00+09:00",
-  "generatedAt": "2026-12-11T21:01:20+09:00"
+  "snapshotAt": "2026-12-12T07:00:00+09:00",
+  "generatedAt": "2026-12-12T07:01:31+09:00"
 }

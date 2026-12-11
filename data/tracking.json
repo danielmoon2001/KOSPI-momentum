@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-11T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-10",
-      "snapshotAt": "2026-12-11T07:00:00+09:00"
+      "asOf": "2026-12-11",
+      "snapshotAt": "2026-12-12T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-11",
@@ -2164,8 +2164,23 @@
       ],
       "endedDate": "2026-12-11",
       "completedAsOf": "2026-12-11"
+    },
+    {
+      "id": "us:AVGO:2026-12-11",
+      "market": "us",
+      "ticker": "AVGO",
+      "name": "Broadcom Inc.",
+      "foundDate": "2026-12-11",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-11",
+          "close": 350.8
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-11T21:00:00+09:00",
-  "generatedAt": "2026-12-11T21:01:20+09:00"
+  "snapshotAt": "2026-12-12T07:00:00+09:00",
+  "generatedAt": "2026-12-12T07:01:30+09:00"
 }

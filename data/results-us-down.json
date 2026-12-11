@@ -2,61 +2,81 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-11T07:01:57+09:00",
-  "asOf": "2026-12-10",
-  "snapshotAt": "2026-12-11T07:00:00+09:00",
+  "generatedAt": "2026-12-12T07:01:29+09:00",
+  "asOf": "2026-12-11",
+  "snapshotAt": "2026-12-12T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-03",
     "2026-12-04",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "stocks": [
     {
-      "ticker": "LUV",
-      "name": "Southwest Airlines Co.",
+      "ticker": "PFG",
+      "name": "Principal Financial Group, Inc.",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 20044320768,
-      "marketCapAsOf": "2026-12-10",
+      "marketCap": 19037425664,
+      "marketCapAsOf": "2026-12-11",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.98,
-      "priceRatio": 0.88,
+      "volumeRatio": 2.26,
+      "priceRatio": 0.83,
       "closes": [
-        47.13,
-        47.23,
-        45.46,
-        44.11,
-        42.84,
-        40.94
+        109.73,
+        107.19,
+        108.41,
+        107.47,
+        98.11,
+        89.64
       ]
     },
     {
-      "ticker": "FIS",
-      "name": "Fidelity National Information Services, Inc.",
+      "ticker": "HBAN",
+      "name": "Huntington Bancshares Incorporated",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 12020765696,
-      "marketCapAsOf": "2026-12-10",
+      "marketCap": 25474496512,
+      "marketCapAsOf": "2026-12-11",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.57,
+      "volumeRatio": 2.32,
       "priceRatio": 0.89,
       "closes": [
-        26.13,
-        26.39,
-        25.78,
-        25.19,
-        24.7,
-        23.32
+        14.3,
+        14.06,
+        14.03,
+        14.02,
+        13.54,
+        12.64
+      ]
+    },
+    {
+      "ticker": "MET",
+      "name": "MetLife, Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 55755386880,
+      "marketCapAsOf": "2026-12-11",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.61,
+      "priceRatio": 0.89,
+      "closes": [
+        99.53,
+        98.98,
+        99.56,
+        99.05,
+        91.56,
+        88.72
       ]
     }
   ],
@@ -69,8 +89,8 @@
       "https://en.wikipedia.org/w/index.php?oldid=1381716526",
       "https://en.wikipedia.org/w/index.php?oldid=1390039731"
     ],
-    "retrievedAt": "2026-12-11T07:01:57+09:00"
+    "retrievedAt": "2026-12-12T07:01:29+09:00"
   },
   "direction": "down",
-  "morningSession": "2026-12-10"
+  "morningSession": "2026-12-11"
 }
