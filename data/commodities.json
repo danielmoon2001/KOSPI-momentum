@@ -3,8 +3,8 @@
   "assetClass": "commodity-futures",
   "quoteCurrency": "USD",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-12T07:00:00+09:00",
-  "generatedAt": "2026-12-12T07:02:19+09:00",
+  "snapshotAt": "2026-12-12T21:00:00+09:00",
+  "generatedAt": "2026-12-12T21:01:12+09:00",
   "asOf": "2026-12-11",
   "commodities": [
     {
@@ -26403,19 +26403,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 3753.600098
+          "close": 3743.699951
         }
       ],
       "quote": {
         "ticker": "GC=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
-        "status": "current",
-        "value": 3754.100098,
-        "observedAt": "2026-12-12T06:53:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
+        "status": "stale",
+        "value": 3743.699951,
+        "observedAt": "2026-12-12T07:00:00+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -52819,19 +52819,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 43.945
+          "close": 43.292
         }
       ],
       "quote": {
         "ticker": "SI=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
-        "status": "current",
-        "value": 43.945,
-        "observedAt": "2026-12-12T06:53:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
+        "status": "stale",
+        "value": 43.681999,
+        "observedAt": "2026-12-12T07:00:00+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -79247,19 +79247,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 5.491
+          "close": 5.389
         }
       ],
       "quote": {
         "ticker": "HG=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
-        "status": "current",
-        "value": 5.491,
-        "observedAt": "2026-12-12T06:52:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
+        "status": "stale",
+        "value": 5.464,
+        "observedAt": "2026-12-12T07:00:00+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -105691,19 +105691,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 76.93
+          "close": 77.199997
         }
       ],
       "quote": {
         "ticker": "CL=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
-        "status": "current",
-        "value": 76.93,
-        "observedAt": "2026-12-12T06:53:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
+        "status": "stale",
+        "value": 77.199997,
+        "observedAt": "2026-12-12T07:00:00+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -125007,19 +125007,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 82.75
+          "close": 84.769997
         }
       ],
       "quote": {
         "ticker": "BZ=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
-        "status": "current",
-        "value": 82.75,
-        "observedAt": "2026-12-12T06:51:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
+        "status": "stale",
+        "value": 83.040001,
+        "observedAt": "2026-12-12T07:00:00+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -151439,19 +151439,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 4.0
+          "close": 3.971
         }
       ],
       "quote": {
         "ticker": "NG=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
-        "status": "current",
-        "value": 4.0,
-        "observedAt": "2026-12-12T06:53:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
+        "status": "stale",
+        "value": 3.971,
+        "observedAt": "2026-12-12T07:00:00+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -177943,19 +177943,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 560.0
+          "close": 534.75
         }
       ],
       "quote": {
         "ticker": "ZW=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
         "status": "stale",
-        "value": 560.0,
+        "value": 560.25,
         "observedAt": "2026-12-12T04:20:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -204399,19 +204399,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 444.5
+          "close": 427.25
         }
       ],
       "quote": {
         "ticker": "ZC=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
         "status": "stale",
-        "value": 444.5,
+        "value": 444.0,
         "observedAt": "2026-12-12T04:20:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     },
@@ -230823,19 +230823,19 @@
         },
         {
           "date": "2026-12-11",
-          "close": 1264.75
+          "close": 1264.25
         }
       ],
       "quote": {
         "ticker": "ZS=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-12T07:00:00+09:00",
-        "attemptedAt": "2026-12-12T07:02:19+09:00",
+        "snapshotAt": "2026-12-12T21:00:00+09:00",
+        "attemptedAt": "2026-12-12T21:01:13+09:00",
         "status": "stale",
-        "value": 1264.75,
+        "value": 1264.25,
         "observedAt": "2026-12-12T04:20:00+09:00",
-        "fetchedAt": "2026-12-12T07:02:19+09:00",
+        "fetchedAt": "2026-12-12T21:01:13+09:00",
         "date": "2026-12-11"
       }
     }
