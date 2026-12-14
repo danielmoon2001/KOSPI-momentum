@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-14T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-11",
-      "snapshotAt": "2026-12-14T07:00:00+09:00"
+      "asOf": "2026-12-14",
+      "snapshotAt": "2026-12-15T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-14",
@@ -72,7 +72,7 @@
       "ticker": "FIS",
       "name": "Fidelity National Information Services, Inc.",
       "foundDate": "2026-12-10",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -82,8 +82,14 @@
         {
           "date": "2026-12-11",
           "close": 22.91
+        },
+        {
+          "date": "2026-12-14",
+          "close": 23.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-14",
+      "completedAsOf": "2026-12-14"
     },
     {
       "id": "us:PFG:2026-12-11",
@@ -91,14 +97,20 @@
       "ticker": "PFG",
       "name": "Principal Financial Group, Inc.",
       "foundDate": "2026-12-11",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-11",
           "close": 89.64
+        },
+        {
+          "date": "2026-12-14",
+          "close": 94.12
         }
-      ]
+      ],
+      "endedDate": "2026-12-14",
+      "completedAsOf": "2026-12-14"
     },
     {
       "id": "us:HBAN:2026-12-11",
@@ -106,14 +118,20 @@
       "ticker": "HBAN",
       "name": "Huntington Bancshares Incorporated",
       "foundDate": "2026-12-11",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-11",
           "close": 12.64
+        },
+        {
+          "date": "2026-12-14",
+          "close": 12.83
         }
-      ]
+      ],
+      "endedDate": "2026-12-14",
+      "completedAsOf": "2026-12-14"
     },
     {
       "id": "us:MET:2026-12-11",
@@ -122,16 +140,80 @@
       "name": "MetLife, Inc.",
       "foundDate": "2026-12-11",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-11",
           "close": 88.72
+        },
+        {
+          "date": "2026-12-14",
+          "close": 88.03
+        }
+      ]
+    },
+    {
+      "id": "us:HAL:2026-12-14",
+      "market": "us",
+      "ticker": "HAL",
+      "name": "Halliburton Company",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 26.79
+        }
+      ]
+    },
+    {
+      "id": "us:BMY:2026-12-14",
+      "market": "us",
+      "ticker": "BMY",
+      "name": "Bristol-Myers Squibb Company",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 54.87
+        }
+      ]
+    },
+    {
+      "id": "us:SLB:2026-12-14",
+      "market": "us",
+      "ticker": "SLB",
+      "name": "SLB N.V.",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 42.68
+        }
+      ]
+    },
+    {
+      "id": "us:APO:2026-12-14",
+      "market": "us",
+      "ticker": "APO",
+      "name": "Apollo Global Management, Inc.",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 106.49
         }
       ]
     }
   ],
   "direction": "down",
-  "snapshotAt": "2026-12-14T21:00:00+09:00",
-  "generatedAt": "2026-12-14T21:01:44+09:00"
+  "snapshotAt": "2026-12-15T07:00:00+09:00",
+  "generatedAt": "2026-12-15T07:01:23+09:00"
 }

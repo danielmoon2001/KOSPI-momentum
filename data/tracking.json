@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-14T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-11",
-      "snapshotAt": "2026-12-14T07:00:00+09:00"
+      "asOf": "2026-12-14",
+      "snapshotAt": "2026-12-15T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-14",
@@ -2175,14 +2175,20 @@
       "ticker": "AVGO",
       "name": "Broadcom Inc.",
       "foundDate": "2026-12-11",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-11",
           "close": 350.8
+        },
+        {
+          "date": "2026-12-14",
+          "close": 348.12
         }
-      ]
+      ],
+      "endedDate": "2026-12-14",
+      "completedAsOf": "2026-12-14"
     },
     {
       "id": "kospi:483650:2026-12-14",
@@ -2213,8 +2219,23 @@
           "close": 14.47
         }
       ]
+    },
+    {
+      "id": "us:SKYD:2026-12-14",
+      "market": "us",
+      "ticker": "SKYD",
+      "name": "Skydance Corporation",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 7.74
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-14T21:00:00+09:00",
-  "generatedAt": "2026-12-14T21:01:43+09:00"
+  "snapshotAt": "2026-12-15T07:00:00+09:00",
+  "generatedAt": "2026-12-15T07:01:22+09:00"
 }
