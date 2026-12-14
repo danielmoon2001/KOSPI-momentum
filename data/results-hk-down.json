@@ -2,21 +2,21 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-13T21:01:41+09:00",
-  "snapshotAt": "2026-12-13T21:00:00+09:00",
-  "asOf": "2026-12-11",
+  "generatedAt": "2026-12-14T21:01:35+09:00",
+  "snapshotAt": "2026-12-14T21:00:00+09:00",
+  "asOf": "2026-12-14",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-04",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-14"
   ],
   "stocks": [],
   "universe": {
@@ -26,7 +26,7 @@
     "sources": [
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
-    "membershipAsOf": "2026-12-11",
+    "membershipAsOf": "2026-12-14",
     "referenceRepairs": null
   },
   "direction": "down"

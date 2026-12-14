@@ -3,9 +3,9 @@
   "assetClass": "crypto",
   "priceBasis": "unadjusted-close",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-14T07:00:00+09:00",
-  "generatedAt": "2026-12-14T07:01:03+09:00",
-  "asOf": "2026-12-12",
+  "snapshotAt": "2026-12-14T21:00:00+09:00",
+  "generatedAt": "2026-12-14T21:02:20+09:00",
+  "asOf": "2026-12-13",
   "assets": [
     {
       "code": "bitcoin",
@@ -15,7 +15,7 @@
       "unit": "USD / BTC",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-12",
+      "asOf": "2026-12-13",
       "history": [
         {
           "date": "2014-09-17",
@@ -17896,19 +17896,23 @@
         {
           "date": "2026-12-12",
           "close": 47602.0625
+        },
+        {
+          "date": "2026-12-13",
+          "close": 47585.773438
         }
       ],
       "quote": {
         "ticker": "BTC-USD",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-14T07:00:00+09:00",
-        "attemptedAt": "2026-12-14T07:01:03+09:00",
+        "snapshotAt": "2026-12-14T21:00:00+09:00",
+        "attemptedAt": "2026-12-14T21:02:20+09:00",
         "status": "current",
-        "value": 47869.269531,
-        "observedAt": "2026-12-14T07:00:00+09:00",
-        "fetchedAt": "2026-12-14T07:01:03+09:00",
-        "date": "2026-12-13"
+        "value": 46865.128906,
+        "observedAt": "2026-12-14T21:00:00+09:00",
+        "fetchedAt": "2026-12-14T21:02:20+09:00",
+        "date": "2026-12-14"
       }
     },
     {
@@ -17919,7 +17923,7 @@
       "unit": "USD / ETH",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-12",
+      "asOf": "2026-12-13",
       "history": [
         {
           "date": "2017-11-09",
@@ -31204,19 +31208,23 @@
         {
           "date": "2026-12-12",
           "close": 1457.706421
+        },
+        {
+          "date": "2026-12-13",
+          "close": 1469.527588
         }
       ],
       "quote": {
         "ticker": "ETH-USD",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-14T07:00:00+09:00",
-        "attemptedAt": "2026-12-14T07:01:03+09:00",
+        "snapshotAt": "2026-12-14T21:00:00+09:00",
+        "attemptedAt": "2026-12-14T21:02:20+09:00",
         "status": "current",
-        "value": 1475.319946,
-        "observedAt": "2026-12-14T07:00:00+09:00",
-        "fetchedAt": "2026-12-14T07:01:03+09:00",
-        "date": "2026-12-13"
+        "value": 1451.800049,
+        "observedAt": "2026-12-14T21:00:00+09:00",
+        "fetchedAt": "2026-12-14T21:02:20+09:00",
+        "date": "2026-12-14"
       }
     }
   ],

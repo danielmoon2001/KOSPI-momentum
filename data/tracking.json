@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-11",
-      "snapshotAt": "2026-12-13T21:00:00+09:00"
+      "asOf": "2026-12-14",
+      "snapshotAt": "2026-12-14T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-11",
       "snapshotAt": "2026-12-14T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-11",
-      "snapshotAt": "2026-12-13T21:00:00+09:00"
+      "asOf": "2026-12-14",
+      "snapshotAt": "2026-12-14T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-11",
-      "snapshotAt": "2026-12-13T21:00:00+09:00"
+      "asOf": "2026-12-14",
+      "snapshotAt": "2026-12-14T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -1994,7 +1994,7 @@
       "name": "에스엘",
       "foundDate": "2026-12-08",
       "status": "active",
-      "survivedSessions": 3,
+      "survivedSessions": 4,
       "history": [
         {
           "date": "2026-12-08",
@@ -2011,6 +2011,10 @@
         {
           "date": "2026-12-11",
           "close": 48450.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 52500.0
         }
       ]
     },
@@ -2179,8 +2183,38 @@
           "close": 350.8
         }
       ]
+    },
+    {
+      "id": "kospi:483650:2026-12-14",
+      "market": "kospi",
+      "ticker": "483650",
+      "name": "달바글로벌",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 150200.0
+        }
+      ]
+    },
+    {
+      "id": "hk:0175.HK:2026-12-14",
+      "market": "hk",
+      "ticker": "0175.HK",
+      "name": "GEELY AUTO",
+      "foundDate": "2026-12-14",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-14",
+          "close": 14.47
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-14T07:00:00+09:00",
-  "generatedAt": "2026-12-14T07:00:09+09:00"
+  "snapshotAt": "2026-12-14T21:00:00+09:00",
+  "generatedAt": "2026-12-14T21:01:43+09:00"
 }
