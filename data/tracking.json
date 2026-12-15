@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-14",
-      "snapshotAt": "2026-12-14T21:00:00+09:00"
+      "asOf": "2026-12-15",
+      "snapshotAt": "2026-12-15T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-14",
       "snapshotAt": "2026-12-15T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-14",
-      "snapshotAt": "2026-12-14T21:00:00+09:00"
+      "asOf": "2026-12-15",
+      "snapshotAt": "2026-12-15T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-14",
-      "snapshotAt": "2026-12-14T21:00:00+09:00"
+      "asOf": "2026-12-15",
+      "snapshotAt": "2026-12-15T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -1993,7 +1993,7 @@
       "ticker": "005850",
       "name": "에스엘",
       "foundDate": "2026-12-08",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 4,
       "history": [
         {
@@ -2015,8 +2015,14 @@
         {
           "date": "2026-12-14",
           "close": 52500.0
+        },
+        {
+          "date": "2026-12-15",
+          "close": 48350.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-15",
+      "completedAsOf": "2026-12-15"
     },
     {
       "id": "kospi:000210:2026-12-09",
@@ -2196,14 +2202,20 @@
       "ticker": "483650",
       "name": "달바글로벌",
       "foundDate": "2026-12-14",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-14",
           "close": 150200.0
+        },
+        {
+          "date": "2026-12-15",
+          "close": 146900.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-15",
+      "completedAsOf": "2026-12-15"
     },
     {
       "id": "hk:0175.HK:2026-12-14",
@@ -2212,11 +2224,15 @@
       "name": "GEELY AUTO",
       "foundDate": "2026-12-14",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-14",
           "close": 14.47
+        },
+        {
+          "date": "2026-12-15",
+          "close": 14.55
         }
       ]
     },
@@ -2234,8 +2250,53 @@
           "close": 7.74
         }
       ]
+    },
+    {
+      "id": "kospi:377300:2026-12-15",
+      "market": "kospi",
+      "ticker": "377300",
+      "name": "카카오페이",
+      "foundDate": "2026-12-15",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "close": 39050.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:082740:2026-12-15",
+      "market": "kospi",
+      "ticker": "082740",
+      "name": "한화엔진",
+      "foundDate": "2026-12-15",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "close": 29850.0
+        }
+      ]
+    },
+    {
+      "id": "japan:9501.T:2026-12-15",
+      "market": "japan",
+      "ticker": "9501.T",
+      "name": "TOKYO ELECTRIC POWER COMPANY HOLDINGS, I",
+      "foundDate": "2026-12-15",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "close": 460.8
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-15T07:00:00+09:00",
-  "generatedAt": "2026-12-15T07:01:22+09:00"
+  "snapshotAt": "2026-12-15T21:00:00+09:00",
+  "generatedAt": "2026-12-15T21:01:21+09:00"
 }
