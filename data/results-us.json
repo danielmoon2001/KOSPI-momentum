@@ -2,9 +2,9 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-15T07:01:19+09:00",
-  "asOf": "2026-12-14",
-  "snapshotAt": "2026-12-15T07:00:00+09:00",
+  "generatedAt": "2026-12-16T07:01:12+09:00",
+  "asOf": "2026-12-15",
+  "snapshotAt": "2026-12-16T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
@@ -16,27 +16,71 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "stocks": [
     {
-      "ticker": "SKYD",
-      "name": "Skydance Corporation",
+      "ticker": "SHOP",
+      "name": "Shopify Inc.",
+      "indices": [
+        "Nasdaq-100"
+      ],
+      "marketCap": 216804687872,
+      "marketCapAsOf": "2026-12-15",
+      "marketCapMethod": "reported",
+      "volumeRatio": 4.0,
+      "priceRatio": 1.13,
+      "closes": [
+        147.02,
+        150.85,
+        154.08,
+        146.2,
+        161.28,
+        164.23,
+        168.52
+      ]
+    },
+    {
+      "ticker": "ORCL",
+      "name": "Oracle Corporation",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 39042281472,
-      "marketCapAsOf": "2026-12-14",
+      "marketCap": 337710120960,
+      "marketCapAsOf": "2026-12-15",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.1,
-      "priceRatio": 1.2,
+      "volumeRatio": 1.93,
+      "priceRatio": 1.12,
       "closes": [
-        6.44,
-        6.52,
-        6.45,
-        6.93,
-        7.06,
-        7.74
+        94.8,
+        97.18,
+        99.35,
+        96.76,
+        97.18,
+        98.6,
+        108.32
+      ]
+    },
+    {
+      "ticker": "SPCX",
+      "name": "Space Exploration Technologies Corp.",
+      "indices": [
+        "Nasdaq-100"
+      ],
+      "marketCap": 2026973822976,
+      "marketCapAsOf": "2026-12-15",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.53,
+      "priceRatio": 1.1,
+      "closes": [
+        128.2,
+        135.13,
+        137.98,
+        139.22,
+        144.76,
+        146.95,
+        149.25
       ]
     }
   ],
@@ -49,7 +93,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-15T07:01:19+09:00"
+    "retrievedAt": "2026-12-16T07:01:12+09:00"
   },
-  "morningSession": "2026-12-14"
+  "morningSession": "2026-12-15"
 }

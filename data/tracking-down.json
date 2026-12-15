@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-15T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-14",
-      "snapshotAt": "2026-12-15T07:00:00+09:00"
+      "asOf": "2026-12-15",
+      "snapshotAt": "2026-12-16T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-15",
@@ -140,7 +140,7 @@
       "name": "MetLife, Inc.",
       "foundDate": "2026-12-11",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-11",
@@ -149,6 +149,10 @@
         {
           "date": "2026-12-14",
           "close": 88.03
+        },
+        {
+          "date": "2026-12-15",
+          "close": 85.28
         }
       ]
     },
@@ -158,14 +162,20 @@
       "ticker": "HAL",
       "name": "Halliburton Company",
       "foundDate": "2026-12-14",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-14",
           "close": 26.79
+        },
+        {
+          "date": "2026-12-15",
+          "close": 26.97
         }
-      ]
+      ],
+      "endedDate": "2026-12-15",
+      "completedAsOf": "2026-12-15"
     },
     {
       "id": "us:BMY:2026-12-14",
@@ -174,11 +184,15 @@
       "name": "Bristol-Myers Squibb Company",
       "foundDate": "2026-12-14",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-14",
           "close": 54.87
+        },
+        {
+          "date": "2026-12-15",
+          "close": 53.5
         }
       ]
     },
@@ -189,11 +203,15 @@
       "name": "SLB N.V.",
       "foundDate": "2026-12-14",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-14",
           "close": 42.68
+        },
+        {
+          "date": "2026-12-15",
+          "close": 41.79
         }
       ]
     },
@@ -204,11 +222,15 @@
       "name": "Apollo Global Management, Inc.",
       "foundDate": "2026-12-14",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-14",
           "close": 106.49
+        },
+        {
+          "date": "2026-12-15",
+          "close": 105.93
         }
       ]
     },
@@ -256,9 +278,24 @@
           "close": 511000.0
         }
       ]
+    },
+    {
+      "id": "us:FANG:2026-12-15",
+      "market": "us",
+      "ticker": "FANG",
+      "name": "Diamondback Energy, Inc.",
+      "foundDate": "2026-12-15",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "close": 162.85
+        }
+      ]
     }
   ],
   "direction": "down",
-  "snapshotAt": "2026-12-15T21:00:00+09:00",
-  "generatedAt": "2026-12-15T21:01:22+09:00"
+  "snapshotAt": "2026-12-16T07:00:00+09:00",
+  "generatedAt": "2026-12-16T07:01:16+09:00"
 }
