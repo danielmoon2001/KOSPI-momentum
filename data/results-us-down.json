@@ -2,22 +2,21 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-16T07:01:14+09:00",
-  "asOf": "2026-12-15",
-  "snapshotAt": "2026-12-16T07:00:00+09:00",
+  "generatedAt": "2026-12-17T07:01:17+09:00",
+  "asOf": "2026-12-16",
+  "snapshotAt": "2026-12-17T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-07",
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "stocks": [
     {
@@ -26,83 +25,38 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 109358596096,
-      "marketCapAsOf": "2026-12-15",
+      "marketCap": 109276831744,
+      "marketCapAsOf": "2026-12-16",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.33,
-      "priceRatio": 0.86,
+      "volumeRatio": 2.31,
+      "priceRatio": 0.88,
       "closes": [
-        64.69,
-        62.08,
         62.35,
         61.0,
         59.9,
         54.87,
-        53.5
+        53.5,
+        53.46
       ]
     },
     {
-      "ticker": "MET",
-      "name": "MetLife, Inc.",
+      "ticker": "LYB",
+      "name": "LyondellBasell Industries N.V.",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 53593542656,
-      "marketCapAsOf": "2026-12-15",
+      "marketCap": 14507123712,
+      "marketCapAsOf": "2026-12-16",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.52,
-      "priceRatio": 0.88,
+      "volumeRatio": 1.68,
+      "priceRatio": 0.89,
       "closes": [
-        98.98,
-        99.56,
-        99.05,
-        91.56,
-        88.72,
-        88.03,
-        85.28
-      ]
-    },
-    {
-      "ticker": "SLB",
-      "name": "SLB N.V.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 61683277824,
-      "marketCapAsOf": "2026-12-15",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.54,
-      "priceRatio": 0.88,
-      "closes": [
-        47.35,
-        48.12,
-        48.6,
-        46.58,
-        44.11,
-        42.68,
-        41.79
-      ]
-    },
-    {
-      "ticker": "FANG",
-      "name": "Diamondback Energy, Inc.",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 45462482944,
-      "marketCapAsOf": "2026-12-15",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.66,
-      "priceRatio": 0.9,
-      "closes": [
-        180.17,
-        181.09,
-        182.25,
-        180.5,
-        170.04,
-        165.83,
-        162.85
+        53.0,
+        50.4,
+        47.41,
+        46.69,
+        46.42,
+        44.88
       ]
     }
   ],
@@ -115,8 +69,8 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-16T07:01:14+09:00"
+    "retrievedAt": "2026-12-17T07:01:17+09:00"
   },
   "direction": "down",
-  "morningSession": "2026-12-15"
+  "morningSession": "2026-12-16"
 }

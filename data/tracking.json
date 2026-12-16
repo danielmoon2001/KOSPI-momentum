@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-16T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-15",
-      "snapshotAt": "2026-12-16T07:00:00+09:00"
+      "asOf": "2026-12-16",
+      "snapshotAt": "2026-12-17T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-16",
@@ -2248,7 +2248,7 @@
       "ticker": "SKYD",
       "name": "Skydance Corporation",
       "foundDate": "2026-12-14",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2258,8 +2258,14 @@
         {
           "date": "2026-12-15",
           "close": 7.76
+        },
+        {
+          "date": "2026-12-16",
+          "close": 7.64
         }
-      ]
+      ],
+      "endedDate": "2026-12-16",
+      "completedAsOf": "2026-12-16"
     },
     {
       "id": "kospi:377300:2026-12-15",
@@ -2328,14 +2334,20 @@
       "ticker": "SHOP",
       "name": "Shopify Inc.",
       "foundDate": "2026-12-15",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-15",
           "close": 168.52
+        },
+        {
+          "date": "2026-12-16",
+          "close": 168.26
         }
-      ]
+      ],
+      "endedDate": "2026-12-16",
+      "completedAsOf": "2026-12-16"
     },
     {
       "id": "us:ORCL:2026-12-15",
@@ -2344,11 +2356,15 @@
       "name": "Oracle Corporation",
       "foundDate": "2026-12-15",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-15",
           "close": 108.32
+        },
+        {
+          "date": "2026-12-16",
+          "close": 112.42
         }
       ]
     },
@@ -2358,16 +2374,52 @@
       "ticker": "SPCX",
       "name": "Space Exploration Technologies Corp.",
       "foundDate": "2026-12-15",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-15",
           "close": 149.25
+        },
+        {
+          "date": "2026-12-16",
+          "close": 147.21
+        }
+      ],
+      "endedDate": "2026-12-16",
+      "completedAsOf": "2026-12-16"
+    },
+    {
+      "id": "us:JBL:2026-12-16",
+      "market": "us",
+      "ticker": "JBL",
+      "name": "Jabil Inc.",
+      "foundDate": "2026-12-16",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-16",
+          "close": 287.42
+        }
+      ]
+    },
+    {
+      "id": "us:FLEX:2026-12-16",
+      "market": "us",
+      "ticker": "FLEX",
+      "name": "Flex Ltd.",
+      "foundDate": "2026-12-16",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-16",
+          "close": 81.51
         }
       ]
     }
   ],
-  "snapshotAt": "2026-12-16T21:00:00+09:00",
-  "generatedAt": "2026-12-16T23:25:23+09:00"
+  "snapshotAt": "2026-12-17T07:00:00+09:00",
+  "generatedAt": "2026-12-17T07:01:19+09:00"
 }

@@ -2,43 +2,61 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-16T07:01:12+09:00",
-  "asOf": "2026-12-15",
-  "snapshotAt": "2026-12-16T07:00:00+09:00",
+  "generatedAt": "2026-12-17T07:01:16+09:00",
+  "asOf": "2026-12-16",
+  "snapshotAt": "2026-12-17T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-07",
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "stocks": [
     {
-      "ticker": "SHOP",
-      "name": "Shopify Inc.",
+      "ticker": "JBL",
+      "name": "Jabil Inc.",
       "indices": [
-        "Nasdaq-100"
+        "S&P 500"
       ],
-      "marketCap": 216804687872,
-      "marketCapAsOf": "2026-12-15",
+      "marketCap": 29501294592,
+      "marketCapAsOf": "2026-12-16",
       "marketCapMethod": "reported",
-      "volumeRatio": 4.0,
-      "priceRatio": 1.13,
+      "volumeRatio": 2.06,
+      "priceRatio": 1.22,
       "closes": [
-        147.02,
-        150.85,
-        154.08,
-        146.2,
-        161.28,
-        164.23,
-        168.52
+        240.19,
+        231.06,
+        233.01,
+        233.47,
+        237.56,
+        287.42
+      ]
+    },
+    {
+      "ticker": "FLEX",
+      "name": "Flex Ltd.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 30114750464,
+      "marketCapAsOf": "2026-12-16",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.55,
+      "priceRatio": 1.17,
+      "closes": [
+        71.66,
+        66.63,
+        70.91,
+        71.54,
+        74.68,
+        81.51
       ]
     },
     {
@@ -47,40 +65,18 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 337710120960,
-      "marketCapAsOf": "2026-12-15",
+      "marketCap": 350492721152,
+      "marketCapAsOf": "2026-12-16",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.93,
-      "priceRatio": 1.12,
+      "volumeRatio": 2.4,
+      "priceRatio": 1.15,
       "closes": [
-        94.8,
-        97.18,
         99.35,
         96.76,
         97.18,
         98.6,
-        108.32
-      ]
-    },
-    {
-      "ticker": "SPCX",
-      "name": "Space Exploration Technologies Corp.",
-      "indices": [
-        "Nasdaq-100"
-      ],
-      "marketCap": 2026973822976,
-      "marketCapAsOf": "2026-12-15",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.53,
-      "priceRatio": 1.1,
-      "closes": [
-        128.2,
-        135.13,
-        137.98,
-        139.22,
-        144.76,
-        146.95,
-        149.25
+        108.32,
+        112.42
       ]
     }
   ],
@@ -93,7 +89,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-16T07:01:12+09:00"
+    "retrievedAt": "2026-12-17T07:01:16+09:00"
   },
-  "morningSession": "2026-12-15"
+  "morningSession": "2026-12-16"
 }
