@@ -2,46 +2,23 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-15T21:01:16+09:00",
-  "snapshotAt": "2026-12-15T21:00:00+09:00",
-  "asOf": "2026-12-15",
+  "generatedAt": "2026-12-16T23:25:18+09:00",
+  "snapshotAt": "2026-12-16T21:00:00+09:00",
+  "asOf": "2026-12-16",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-07",
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
-  "stocks": [
-    {
-      "ticker": "0175.HK",
-      "name": "GEELY AUTO",
-      "indices": [
-        "Hang Seng"
-      ],
-      "marketCap": 156946120704,
-      "marketCapAsOf": "2026-12-15",
-      "marketCapMethod": "reported",
-      "volumeRatio": 2.66,
-      "priceRatio": 1.18,
-      "closes": [
-        12.23,
-        12.3,
-        12.15,
-        12.57,
-        13.51,
-        14.47,
-        14.55
-      ]
-    }
-  ],
+  "stocks": [],
   "universe": {
     "name": "Hang Seng",
     "count": 95,
@@ -49,7 +26,7 @@
     "sources": [
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
-    "membershipAsOf": "2026-12-15",
+    "membershipAsOf": "2026-12-16",
     "referenceRepairs": null
   }
 }
