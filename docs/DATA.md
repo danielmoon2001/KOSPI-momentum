@@ -231,9 +231,11 @@ or stored summary file. Values use the final observation and its date; changes
 compare the final two observations, regardless of chart range/indicator settings.
 JPY applies displayUnits=100; OAS converts source percent to bps. Nonpositive
 price observations have no percentage change. Metrics use absolute changes.
-Match counts come from stocks.length. Tracking counts use active episodes and
-the same visible final-day episode predicate as the tracking tab, excluding archived
-completed episodes. Missing/failed data is unavailable, never a synthetic zero.
+Match counts come from stocks.length. Each direction's Home tracking count includes
+active episodes only; no separate first-reversal row appears there. Tracking pages
+still include eligible final-day episodes. Home indices include Nasdaq-100 alongside
+KOSPI, S&P 500, Nikkei and Hang Seng; headline rates are BOK, KR 10Y, Fed target
+and US 10Y. Missing/failed data is unavailable, never a synthetic zero.
 
 Since December 8, `quotesVersion: 1` adds a `quote` per FX, commodity and crypto
 instrument. Home uses those values and actual timestamps, without a daily-change

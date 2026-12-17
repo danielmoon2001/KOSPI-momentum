@@ -48,7 +48,7 @@ Valid zero/negative rates remain valid values. These supplementary source outage
 do not block other daily datasets; invalid schemas
 still fail validation. Provider availability is not guaranteed by the regression tests.
 
-Home shows BOK, Korea 3Y/10Y, the Fed target range and US 2Y/10Y. Full rates
+Home shows BOK, Korea 10Y, the Fed target range and US 10Y. Full rates
 remain in Bonds; all rate changes use basis points.
 
 ## Payload

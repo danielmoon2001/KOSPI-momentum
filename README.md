@@ -139,8 +139,10 @@ are labeled per card and do not block the other updates. See [Metrics methodolog
 Charts fit the full mobile width without sideways scrolling; exact data tables may
 still scroll. Phone rotation recalculates chart geometry and preserves range selections.
 
-Home has no charts. It pairs upward/downward equity counts and tracking, then
-KOSPI/S&P 500/Nikkei/Hang Seng with rates (BOK, KR 3Y/10Y, Fed target, US 2Y/10Y).
+Home has no charts. It pairs upward/downward equity counts and active tracking,
+then KOSPI/S&P 500/Nasdaq-100/Nikkei/Hang Seng with rates
+(BOK, KR 10Y, Fed target, US 10Y). First-down-day/first-rebound summary rows are
+omitted; completed episodes remain visible on their tracking pages as before.
 Four compact cards show VIX, USD/EUR against KRW, gold/WTI, and BTC/ETH.
 Timestamped quote headlines show the actual observation without a daily change;
 daily-only index summaries compare the final two closes, and rates show bp changes.

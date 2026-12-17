@@ -53,7 +53,6 @@ function renderHomeEquities(entries, tracker, down = false) {
   const tracked = tracker.data ? visibleEpisodes(tracker.data) : null;
   $(`#home-${trackingSection}-summary`).innerHTML = tracked
     ? homeRow('Tracking',String(tracked.filter(p => p.status === 'active').length),'Active','All four markets',trackingRoute)
-      + homeRow(down ? 'First rebound' : 'First down day',String(tracked.filter(p => p.status === 'ended').length),'Ended','Current market sessions',trackingRoute)
     : homeRow('Tracking','—','',tracker.loading ? 'Loading…' : 'Unavailable',trackingRoute);
 }
 
@@ -61,7 +60,7 @@ function renderHomeSummary() {
   renderHomeEquities(state, trackingState);
   renderHomeEquities(downState, downTrackingState, true);
   const sections = [
-    [indicesDashboard,[['kospi','KOSPI','Points'],['sp500','S&P 500','Points'],['nikkei','Nikkei 225','Points'],['hangseng','Hang Seng','Points']]],
+    [indicesDashboard,[['kospi','KOSPI','Points'],['sp500','S&P 500','Points'],['nasdaq100','Nasdaq-100','Points'],['nikkei','Nikkei 225','Points'],['hangseng','Hang Seng','Points']]],
     [fxDashboard,[['USD','USD / KRW','₩ per USD'],['EUR','EUR / KRW','₩ per EUR']]],
     [commoditiesDashboard,[['gold','Gold','USD / troy oz'],['wti','WTI','USD / barrel']]],
     [cryptoDashboard,[['bitcoin','Bitcoin','USD'],['ethereum','Ethereum','USD']]],
@@ -70,6 +69,6 @@ function renderHomeSummary() {
   for (const [dashboard,selections] of sections) {
     $(`#home-${dashboard.config.id}-summary`).innerHTML = homeHistoryRows(dashboard,selections);
   }
-  $('#home-rates-summary').innerHTML = ['bok','kr-3y','kr-10y','ffr','us-2y','us-10y']
+  $('#home-rates-summary').innerHTML = ['bok','kr-10y','ffr','us-10y']
     .map(code => bondRateRow(code,true)).join('');
 }

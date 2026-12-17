@@ -98,9 +98,12 @@ test('home summarizes every section with latest numbers, correct units and visib
   await settle();
   assert.match(p.node('#home-equities-summary').innerHTML,/href="#KOSPImatches"/);
   assert.match(p.node('#home-equities-summary').innerHTML,/<strong>0<\/strong>/);
-  assert.equal((p.node('#home-tracking-summary').innerHTML.match(/<strong>1<\/strong>/g)||[]).length,2);
+  assert.equal((p.node('#home-tracking-summary').innerHTML.match(/<strong>1<\/strong>/g)||[]).length,1);
+  assert.doesNotMatch(p.node('#home-tracking-summary').innerHTML,/First down day|First rebound/);
   assert.match(p.node('#home-indices-summary').innerHTML,/125\.00/);
   assert.match(p.node('#home-indices-summary').innerHTML,/\+25\.00%/);
+  assert.match(p.node('#home-indices-summary').innerHTML,/href="#indices\/nasdaq100">Nasdaq-100/);
+  assert.equal((p.node('#home-indices-summary').innerHTML.match(/class="home-quote"/g)||[]).length,5);
   assert.match(p.node('#home-fx-summary').innerHTML,/₩1,029\.00/);
   assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/JPY/);
   assert.match(p.node('#home-crypto-summary').innerHTML,/\$110\.00/);
@@ -117,7 +120,7 @@ test('home summarizes every section with latest numbers, correct units and visib
   assert.equal(p.node('#home-fx-summary').innerHTML,original);
 });
 
-test('Home keeps downside counts, links and first-rebound tracking independent of upward data',async()=>{
+test('Home keeps downside counts and active tracking independent of upward data',async()=>{
   const p=page('#home');
   respond(p,'data/results.json',payload('UP'));
   const down={...payload('DOWN'),direction:'down',priceMultiplier:.9,stocks:[]};
@@ -133,10 +136,10 @@ test('Home keeps downside counts, links and first-rebound tracking independent o
   assert.match(summary,/Loading…/);
   assert.match(p.node('#home-equities-summary').innerHTML,/<strong>1<\/strong>/);
   const tracking=p.node('#home-downside-tracking-summary').innerHTML;
-  assert.match(tracking,/First rebound/);
-  assert.equal((tracking.match(/<strong>1<\/strong>/g)||[]).length,2);
+  assert.match(tracking,/Active/);
+  assert.equal((tracking.match(/<strong>1<\/strong>/g)||[]).length,1);
   assert.match(tracking,/href="#downside\/tracking"/);
-  assert.doesNotMatch(tracking,/First down day|OLD/);
+  assert.doesNotMatch(tracking,/First rebound|First down day|OLD/);
   assert.match(p.node('#home-tracking-summary').innerHTML,/Loading…/);
   p.go('#downside/us');
   respond(p,'data/results-japan-down.json',down);await settle();
@@ -933,8 +936,8 @@ test('bond rates and Home show percent levels, bp changes and a correctly paired
   p.go('#home');
   assert.match(p.node('#home-rates-summary').innerHTML,/Fed target range/);
   assert.match(p.node('#home-rates-summary').innerHTML,/Korea 10Y/);
-  assert.match(p.node('#home-rates-summary').innerHTML,/US 2Y/);
-  assert.doesNotMatch(p.node('#home-rates-summary').innerHTML,/US 30Y|<svg/);
+  assert.match(p.node('#home-rates-summary').innerHTML,/US 10Y/);
+  assert.doesNotMatch(p.node('#home-rates-summary').innerHTML,/Korea 3Y|US 2Y|US 30Y|<svg/);
   p.evaluate('renderHomeSummary()');
   assert.match(p.node('#home-rates-summary').innerHTML,/3\.025%/);
 });

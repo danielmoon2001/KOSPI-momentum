@@ -80,13 +80,16 @@ then equity indices with government rates. Four compact cards follow: market pul
 (VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Matching
 card edges and footer alignment use a four-column grid with the first four cards
 spanning two columns. Tablet widths use two columns, and phones stack the same DOM
-order. Downside market counts and active/first-rebound counts use their independent
+order. Downside market counts and active tracking counts use their independent
 payloads and link directly to downside markets/tracking; unavailable data is not zero.
 Each panel header links to its full section. Each quote's entire row/tile links to
 its specific chart or rate, including the number and change, not just the label.
 Selected latest levels, daily changes,
 units and observation dates provide the overview; there are no homepage charts.
-The Bonds summary includes BOK, Korea 3Y/10Y, the Fed target range and US 2Y/10Y.
+The index summary includes KOSPI, S&P 500, Nasdaq-100, Nikkei 225 and Hang Seng.
+The Bonds summary includes BOK, Korea 10Y, the Fed target range and US 10Y.
+Each equity card has one active Tracking row; first-down-day/first-rebound counts
+are omitted from Home. The tracking pages retain their existing lifecycle/display.
 Rates show percent levels and bp changes. The Bonds page uses two responsive country panels;
 the target range and effective fed funds rate are explicitly distinct. Source
 dates and delayed/unavailable states stay visible. No rate charts are added.
