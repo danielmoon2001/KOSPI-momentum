@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
-  "snapshotAt": "2026-12-18T07:00:00+09:00",
-  "generatedAt": "2026-12-18T21:12:48+09:00",
+  "snapshotAt": "2026-12-18T21:00:00+09:00",
+  "generatedAt": "2026-12-18T21:20:30+09:00",
   "asOf": "2026-12-16",
   "metrics": [
     {
@@ -37377,19 +37377,19 @@
       ],
       "asOf": "2026-12-17",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:12:48+09:00",
+      "fetchedAt": "2026-12-18T21:20:30+09:00",
       "ticker": "^VIX",
       "quote": {
         "ticker": "^VIX",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T07:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:12:53+09:00",
-        "value": 20.389999,
-        "observedAt": "2026-12-18T06:15:00+09:00",
-        "fetchedAt": "2026-12-18T21:12:53+09:00",
+        "snapshotAt": "2026-12-18T21:00:00+09:00",
+        "attemptedAt": "2026-12-18T21:20:34+09:00",
+        "value": 20.74,
+        "observedAt": "2026-12-18T21:00:00+09:00",
+        "fetchedAt": "2026-12-18T21:20:34+09:00",
         "status": "current",
-        "date": "2026-12-17"
+        "date": "2026-12-18"
       }
     },
     {
@@ -61239,7 +61239,7 @@
       ],
       "asOf": "2026-12-17",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:12:48+09:00"
+      "fetchedAt": "2026-12-18T21:20:30+09:00"
     },
     {
       "code": "putcall",
@@ -61580,7 +61580,7 @@
       ],
       "asOf": "2026-12-17",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:12:48+09:00"
+      "fetchedAt": "2026-12-18T21:20:30+09:00"
     },
     {
       "code": "hy_oas",
@@ -64737,7 +64737,7 @@
       ],
       "asOf": "2026-12-16",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:12:48+09:00"
+      "fetchedAt": "2026-12-18T21:20:30+09:00"
     },
     {
       "code": "feargreed",
@@ -70662,9 +70662,8 @@
       ],
       "asOf": "2026-12-17",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:12:48+09:00"
+      "fetchedAt": "2026-12-18T21:20:30+09:00"
     }
   ],
-  "refreshVersion": 2,
-  "morningSnapshotAt": "2026-12-18T07:00:00+09:00"
+  "refreshVersion": 2
 }
