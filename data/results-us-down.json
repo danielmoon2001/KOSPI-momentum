@@ -2,61 +2,41 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-17T07:01:17+09:00",
-  "asOf": "2026-12-16",
-  "snapshotAt": "2026-12-17T07:00:00+09:00",
+  "generatedAt": "2026-12-18T21:12:34+09:00",
+  "asOf": "2026-12-17",
+  "snapshotAt": "2026-12-18T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "stocks": [
     {
-      "ticker": "BMY",
-      "name": "Bristol-Myers Squibb Company",
+      "ticker": "LEN",
+      "name": "Lennar Corporation",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 109276831744,
-      "marketCapAsOf": "2026-12-16",
+      "marketCap": 15722825728,
+      "marketCapAsOf": "2026-12-17",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.31,
+      "volumeRatio": 2.34,
       "priceRatio": 0.88,
       "closes": [
-        62.35,
-        61.0,
-        59.9,
-        54.87,
-        53.5,
-        53.46
-      ]
-    },
-    {
-      "ticker": "LYB",
-      "name": "LyondellBasell Industries N.V.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 14507123712,
-      "marketCapAsOf": "2026-12-16",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.68,
-      "priceRatio": 0.89,
-      "closes": [
-        53.0,
-        50.4,
-        47.41,
-        46.69,
-        46.42,
-        44.88
+        75.84,
+        75.91,
+        72.88,
+        71.46,
+        69.93,
+        66.09
       ]
     }
   ],
@@ -69,8 +49,8 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-17T07:01:17+09:00"
+    "retrievedAt": "2026-12-18T21:12:34+09:00"
   },
   "direction": "down",
-  "morningSession": "2026-12-16"
+  "morningSession": "2026-12-17"
 }

@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-17T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-16",
-      "snapshotAt": "2026-12-17T07:00:00+09:00"
+      "asOf": "2026-12-17",
+      "snapshotAt": "2026-12-18T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-17",
@@ -2360,7 +2360,7 @@
       "name": "Oracle Corporation",
       "foundDate": "2026-12-15",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-15",
@@ -2369,6 +2369,10 @@
         {
           "date": "2026-12-16",
           "close": 112.42
+        },
+        {
+          "date": "2026-12-17",
+          "close": 120.01
         }
       ]
     },
@@ -2400,11 +2404,15 @@
       "name": "Jabil Inc.",
       "foundDate": "2026-12-16",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-16",
           "close": 287.42
+        },
+        {
+          "date": "2026-12-17",
+          "close": 308.0
         }
       ]
     },
@@ -2415,11 +2423,15 @@
       "name": "Flex Ltd.",
       "foundDate": "2026-12-16",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-16",
           "close": 81.51
+        },
+        {
+          "date": "2026-12-17",
+          "close": 87.2
         }
       ]
     },
@@ -2437,8 +2449,38 @@
           "close": 44500.0
         }
       ]
+    },
+    {
+      "id": "us:ARM:2026-12-17",
+      "market": "us",
+      "ticker": "ARM",
+      "name": "Arm Holdings plc",
+      "foundDate": "2026-12-17",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-17",
+          "close": 192.6
+        }
+      ]
+    },
+    {
+      "id": "us:WDC:2026-12-17",
+      "market": "us",
+      "ticker": "WDC",
+      "name": "Western Digital Corporation",
+      "foundDate": "2026-12-17",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-17",
+          "close": 380.03
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-17T21:00:00+09:00",
-  "generatedAt": "2026-12-17T23:09:24+09:00"
+  "snapshotAt": "2026-12-18T07:00:00+09:00",
+  "generatedAt": "2026-12-18T21:12:36+09:00"
 }

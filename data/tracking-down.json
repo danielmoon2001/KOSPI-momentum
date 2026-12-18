@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-17T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-16",
-      "snapshotAt": "2026-12-17T07:00:00+09:00"
+      "asOf": "2026-12-17",
+      "snapshotAt": "2026-12-18T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-17",
@@ -189,7 +189,7 @@
       "ticker": "BMY",
       "name": "Bristol-Myers Squibb Company",
       "foundDate": "2026-12-14",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -203,8 +203,14 @@
         {
           "date": "2026-12-16",
           "close": 53.46
+        },
+        {
+          "date": "2026-12-17",
+          "close": 53.93
         }
-      ]
+      ],
+      "endedDate": "2026-12-17",
+      "completedAsOf": "2026-12-17"
     },
     {
       "id": "us:SLB:2026-12-14",
@@ -325,7 +331,7 @@
       "ticker": "FANG",
       "name": "Diamondback Energy, Inc.",
       "foundDate": "2026-12-15",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -335,8 +341,14 @@
         {
           "date": "2026-12-16",
           "close": 162.59
+        },
+        {
+          "date": "2026-12-17",
+          "close": 166.49
         }
-      ]
+      ],
+      "endedDate": "2026-12-17",
+      "completedAsOf": "2026-12-17"
     },
     {
       "id": "kospi:078930:2026-12-16",
@@ -384,17 +396,38 @@
       "ticker": "LYB",
       "name": "LyondellBasell Industries N.V.",
       "foundDate": "2026-12-16",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-16",
           "close": 44.88
+        },
+        {
+          "date": "2026-12-17",
+          "close": 46.5
+        }
+      ],
+      "endedDate": "2026-12-17",
+      "completedAsOf": "2026-12-17"
+    },
+    {
+      "id": "us:LEN:2026-12-17",
+      "market": "us",
+      "ticker": "LEN",
+      "name": "Lennar Corporation",
+      "foundDate": "2026-12-17",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-17",
+          "close": 66.09
         }
       ]
     }
   ],
   "direction": "down",
-  "snapshotAt": "2026-12-17T21:00:00+09:00",
-  "generatedAt": "2026-12-17T23:09:32+09:00"
+  "snapshotAt": "2026-12-18T07:00:00+09:00",
+  "generatedAt": "2026-12-18T21:12:37+09:00"
 }

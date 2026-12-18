@@ -2,21 +2,21 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-17T07:01:16+09:00",
-  "asOf": "2026-12-16",
-  "snapshotAt": "2026-12-17T07:00:00+09:00",
+  "generatedAt": "2026-12-18T21:12:33+09:00",
+  "asOf": "2026-12-17",
+  "snapshotAt": "2026-12-18T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "stocks": [
     {
@@ -25,18 +25,38 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 29501294592,
-      "marketCapAsOf": "2026-12-16",
+      "marketCap": 31613659136,
+      "marketCapAsOf": "2026-12-17",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.06,
-      "priceRatio": 1.22,
+      "volumeRatio": 2.52,
+      "priceRatio": 1.32,
       "closes": [
-        240.19,
         231.06,
         233.01,
         233.47,
         237.56,
-        287.42
+        287.42,
+        308.0
+      ]
+    },
+    {
+      "ticker": "ARM",
+      "name": "Arm Holdings plc",
+      "indices": [
+        "Nasdaq-100"
+      ],
+      "marketCap": 206081998848,
+      "marketCapAsOf": "2026-12-17",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.57,
+      "priceRatio": 1.25,
+      "closes": [
+        152.12,
+        156.95,
+        151.9,
+        156.44,
+        170.79,
+        192.6
       ]
     },
     {
@@ -45,18 +65,39 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 30114750464,
-      "marketCapAsOf": "2026-12-16",
+      "marketCap": 32216981504,
+      "marketCapAsOf": "2026-12-17",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.55,
-      "priceRatio": 1.17,
+      "volumeRatio": 1.67,
+      "priceRatio": 1.25,
       "closes": [
-        71.66,
         66.63,
         70.91,
         71.54,
         74.68,
-        81.51
+        81.51,
+        87.2
+      ]
+    },
+    {
+      "ticker": "WDC",
+      "name": "Western Digital Corporation",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 142254063616,
+      "marketCapAsOf": "2026-12-17",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.62,
+      "priceRatio": 1.24,
+      "closes": [
+        296.74,
+        303.89,
+        315.35,
+        313.16,
+        347.8,
+        380.03
       ]
     },
     {
@@ -65,18 +106,18 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 350492721152,
-      "marketCapAsOf": "2026-12-16",
+      "marketCap": 376765054976,
+      "marketCapAsOf": "2026-12-17",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.4,
-      "priceRatio": 1.15,
+      "volumeRatio": 1.51,
+      "priceRatio": 1.23,
       "closes": [
-        99.35,
         96.76,
         97.18,
         98.6,
         108.32,
-        112.42
+        112.42,
+        120.01
       ]
     }
   ],
@@ -89,7 +130,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-17T07:01:16+09:00"
+    "retrievedAt": "2026-12-18T21:12:33+09:00"
   },
-  "morningSession": "2026-12-16"
+  "morningSession": "2026-12-17"
 }
