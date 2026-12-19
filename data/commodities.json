@@ -3,9 +3,9 @@
   "assetClass": "commodity-futures",
   "quoteCurrency": "USD",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-18T21:00:00+09:00",
-  "generatedAt": "2026-12-18T21:19:01+09:00",
-  "asOf": "2026-12-17",
+  "snapshotAt": "2026-12-19T07:00:00+09:00",
+  "generatedAt": "2026-12-19T09:09:03+09:00",
+  "asOf": "2026-12-18",
   "commodities": [
     {
       "code": "gold",
@@ -15,7 +15,7 @@
       "unit": "USD / troy oz",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-08-30",
@@ -26420,18 +26420,22 @@
         {
           "date": "2026-12-17",
           "close": 3734.600098
+        },
+        {
+          "date": "2026-12-18",
+          "close": 3675.100098
         }
       ],
       "quote": {
         "ticker": "GC=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
         "status": "current",
-        "value": 3666.100098,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "value": 3675.100098,
+        "observedAt": "2026-12-19T07:00:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -26443,7 +26447,7 @@
       "unit": "USD / troy oz",
       "pricePrefix": "$",
       "decimals": 3,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-08-30",
@@ -52852,18 +52856,22 @@
         {
           "date": "2026-12-17",
           "close": 43.321999
+        },
+        {
+          "date": "2026-12-18",
+          "close": 43.105
         }
       ],
       "quote": {
         "ticker": "SI=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
         "status": "current",
-        "value": 42.68,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "value": 43.105,
+        "observedAt": "2026-12-19T07:00:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -52875,7 +52883,7 @@
       "unit": "USD / lb",
       "pricePrefix": "$",
       "decimals": 4,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-08-30",
@@ -79296,18 +79304,22 @@
         {
           "date": "2026-12-17",
           "close": 5.4115
+        },
+        {
+          "date": "2026-12-18",
+          "close": 5.4665
         }
       ],
       "quote": {
         "ticker": "HG=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
         "status": "current",
-        "value": 5.4445,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "value": 5.4665,
+        "observedAt": "2026-12-19T07:00:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -79319,7 +79331,7 @@
       "unit": "USD / barrel",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-08-23",
@@ -105756,18 +105768,22 @@
         {
           "date": "2026-12-17",
           "close": 81.510002
+        },
+        {
+          "date": "2026-12-18",
+          "close": 81.050003
         }
       ],
       "quote": {
         "ticker": "CL=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
         "status": "current",
-        "value": 80.169998,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "value": 81.050003,
+        "observedAt": "2026-12-19T07:00:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -105779,7 +105795,7 @@
       "unit": "USD / barrel",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2007-07-30",
@@ -125088,18 +125104,22 @@
         {
           "date": "2026-12-17",
           "close": 89.660004
+        },
+        {
+          "date": "2026-12-18",
+          "close": 88.230003
         }
       ],
       "quote": {
         "ticker": "BZ=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
         "status": "current",
-        "value": 87.150002,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "value": 88.230003,
+        "observedAt": "2026-12-19T07:00:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -125111,7 +125131,7 @@
       "unit": "USD / MMBtu",
       "pricePrefix": "$",
       "decimals": 3,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-08-30",
@@ -151536,18 +151556,22 @@
         {
           "date": "2026-12-17",
           "close": 3.607
+        },
+        {
+          "date": "2026-12-18",
+          "close": 3.571
         }
       ],
       "quote": {
         "ticker": "NG=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
         "status": "current",
-        "value": 3.562,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "value": 3.571,
+        "observedAt": "2026-12-19T07:00:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -151559,7 +151583,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-07-17",
@@ -178056,18 +178080,22 @@
         {
           "date": "2026-12-17",
           "close": 552.5
+        },
+        {
+          "date": "2026-12-18",
+          "close": 551.75
         }
       ],
       "quote": {
         "ticker": "ZW=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
-        "status": "current",
-        "value": 550.0,
-        "observedAt": "2026-12-18T20:59:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
+        "status": "stale",
+        "value": 551.75,
+        "observedAt": "2026-12-19T04:20:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -178079,7 +178107,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-07-17",
@@ -204528,18 +204556,22 @@
         {
           "date": "2026-12-17",
           "close": 441.5
+        },
+        {
+          "date": "2026-12-18",
+          "close": 442.0
         }
       ],
       "quote": {
         "ticker": "ZC=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
-        "status": "current",
-        "value": 442.25,
-        "observedAt": "2026-12-18T20:58:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
+        "status": "stale",
+        "value": 442.0,
+        "observedAt": "2026-12-19T04:20:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     },
@@ -204551,7 +204583,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-09-15",
@@ -230968,18 +231000,22 @@
         {
           "date": "2026-12-17",
           "close": 1259.5
+        },
+        {
+          "date": "2026-12-18",
+          "close": 1269.75
         }
       ],
       "quote": {
         "ticker": "ZS=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-18T21:00:00+09:00",
-        "attemptedAt": "2026-12-18T21:19:04+09:00",
-        "status": "current",
-        "value": 1264.75,
-        "observedAt": "2026-12-18T21:00:00+09:00",
-        "fetchedAt": "2026-12-18T21:19:04+09:00",
+        "snapshotAt": "2026-12-19T07:00:00+09:00",
+        "attemptedAt": "2026-12-19T09:09:12+09:00",
+        "status": "stale",
+        "value": 1269.75,
+        "observedAt": "2026-12-19T04:20:00+09:00",
+        "fetchedAt": "2026-12-19T09:09:12+09:00",
         "date": "2026-12-18"
       }
     }

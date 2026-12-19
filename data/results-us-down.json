@@ -2,21 +2,21 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-18T21:12:34+09:00",
-  "asOf": "2026-12-17",
-  "snapshotAt": "2026-12-18T07:00:00+09:00",
+  "generatedAt": "2026-12-19T09:06:42+09:00",
+  "asOf": "2026-12-18",
+  "snapshotAt": "2026-12-19T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "stocks": [
     {
@@ -25,18 +25,18 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 15722825728,
-      "marketCapAsOf": "2026-12-17",
+      "marketCap": 15230372864,
+      "marketCapAsOf": "2026-12-18",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.34,
-      "priceRatio": 0.88,
+      "volumeRatio": 2.37,
+      "priceRatio": 0.87,
       "closes": [
-        75.84,
         75.91,
         72.88,
         71.46,
         69.93,
-        66.09
+        66.09,
+        64.02
       ]
     }
   ],
@@ -49,8 +49,8 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-18T21:12:34+09:00"
+    "retrievedAt": "2026-12-19T09:06:42+09:00"
   },
   "direction": "down",
-  "morningSession": "2026-12-17"
+  "morningSession": "2026-12-18"
 }

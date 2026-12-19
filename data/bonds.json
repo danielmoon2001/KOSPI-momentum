@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "assetClass": "government-rates",
-  "snapshotAt": "2026-12-18T21:00:00+09:00",
-  "generatedAt": "2026-12-18T21:20:15+09:00",
+  "snapshotAt": "2026-12-19T07:00:00+09:00",
+  "generatedAt": "2026-12-19T09:08:21+09:00",
   "source": "BOK ECOS · Federal Reserve / FRED",
   "rates": [
     {
@@ -167,7 +167,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "kr-2y",
@@ -295,7 +295,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "kr-3y",
@@ -423,7 +423,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "kr-5y",
@@ -551,7 +551,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "kr-10y",
@@ -679,7 +679,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "kr-20y",
@@ -807,7 +807,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "kr-30y",
@@ -935,7 +935,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-18T21:19:31+09:00"
+      "fetchedAt": "2026-12-19T09:06:57+09:00"
     },
     {
       "code": "ffr-lower",
@@ -1110,7 +1110,7 @@
         }
       ],
       "asOf": "2026-12-17",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -1286,7 +1286,7 @@
         }
       ],
       "asOf": "2026-12-17",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -1462,7 +1462,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -1634,7 +1634,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -1806,7 +1806,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -1978,7 +1978,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -2150,7 +2150,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -2322,7 +2322,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -2494,7 +2494,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     },
     {
@@ -2666,7 +2666,7 @@
         }
       ],
       "asOf": "2026-12-16",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-18T21:19:31+09:00"
     }
   ],

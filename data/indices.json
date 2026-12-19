@@ -3,9 +3,9 @@
   "assetClass": "equity-indices",
   "priceBasis": "price-index",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-18T21:00:00+09:00",
-  "generatedAt": "2026-12-18T21:20:23+09:00",
-  "asOf": "2026-12-17",
+  "snapshotAt": "2026-12-19T07:00:00+09:00",
+  "generatedAt": "2026-12-19T09:06:51+09:00",
+  "asOf": "2026-12-18",
   "indices": [
     {
       "code": "kospi",
@@ -52406,7 +52406,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-01-03",
@@ -79531,6 +79531,10 @@
         {
           "date": "2026-12-17",
           "close": 7196.600098
+        },
+        {
+          "date": "2026-12-18",
+          "close": 7301.330078
         }
       ]
     },
@@ -79543,7 +79547,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-01-03",
@@ -106668,6 +106672,10 @@
         {
           "date": "2026-12-17",
           "close": 27406.289062
+        },
+        {
+          "date": "2026-12-18",
+          "close": 27826.761719
         }
       ]
     },
@@ -106680,7 +106688,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-01-03",
@@ -133805,6 +133813,10 @@
         {
           "date": "2026-12-17",
           "close": 24420.179688
+        },
+        {
+          "date": "2026-12-18",
+          "close": 24888.179688
         }
       ]
     },
@@ -133817,7 +133829,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2000-01-03",
@@ -160942,6 +160954,10 @@
         {
           "date": "2026-12-17",
           "close": 48973.789062
+        },
+        {
+          "date": "2026-12-18",
+          "close": 49574.628906
         }
       ]
     },

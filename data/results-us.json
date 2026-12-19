@@ -2,21 +2,21 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-18T21:12:33+09:00",
-  "asOf": "2026-12-17",
-  "snapshotAt": "2026-12-18T07:00:00+09:00",
+  "generatedAt": "2026-12-19T09:06:41+09:00",
+  "asOf": "2026-12-18",
+  "snapshotAt": "2026-12-19T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "stocks": [
     {
@@ -25,18 +25,18 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 31613659136,
-      "marketCapAsOf": "2026-12-17",
+      "marketCap": 32122761216,
+      "marketCapAsOf": "2026-12-18",
       "marketCapMethod": "reported",
-      "volumeRatio": 2.52,
-      "priceRatio": 1.32,
+      "volumeRatio": 2.11,
+      "priceRatio": 1.33,
       "closes": [
-        231.06,
         233.01,
         233.47,
         237.56,
         287.42,
-        308.0
+        308.0,
+        312.96
       ]
     },
     {
@@ -45,18 +45,18 @@
       "indices": [
         "Nasdaq-100"
       ],
-      "marketCap": 206081998848,
-      "marketCapAsOf": "2026-12-17",
+      "marketCap": 208917495808,
+      "marketCapAsOf": "2026-12-18",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.57,
-      "priceRatio": 1.25,
+      "volumeRatio": 2.21,
+      "priceRatio": 1.26,
       "closes": [
-        152.12,
         156.95,
         151.9,
         156.44,
         170.79,
-        192.6
+        192.6,
+        195.25
       ]
     },
     {
@@ -65,59 +65,368 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 32216981504,
-      "marketCapAsOf": "2026-12-17",
+      "marketCap": 32811812864,
+      "marketCapAsOf": "2026-12-18",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.67,
-      "priceRatio": 1.25,
+      "volumeRatio": 1.68,
+      "priceRatio": 1.23,
       "closes": [
-        66.63,
         70.91,
         71.54,
         74.68,
         81.51,
-        87.2
+        87.2,
+        88.81
       ]
     },
     {
-      "ticker": "WDC",
-      "name": "Western Digital Corporation",
+      "ticker": "ANET",
+      "name": "Arista Networks, Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 285781622784,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.57,
+      "priceRatio": 1.19,
+      "closes": [
+        189.56,
+        189.23,
+        190.48,
+        204.11,
+        219.67,
+        226.2
+      ]
+    },
+    {
+      "ticker": "NTAP",
+      "name": "NetApp, Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 38712258560,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.82,
+      "priceRatio": 1.19,
+      "closes": [
+        164.13,
+        164.91,
+        169.69,
+        177.62,
+        190.74,
+        198.07
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Technologies Inc.",
       "indices": [
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 142254063616,
-      "marketCapAsOf": "2026-12-17",
+      "marketCap": 492163956736,
+      "marketCapAsOf": "2026-12-18",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.62,
-      "priceRatio": 1.24,
+      "volumeRatio": 1.66,
+      "priceRatio": 1.15,
       "closes": [
-        296.74,
-        303.89,
-        315.35,
-        313.16,
-        347.8,
-        380.03
+        179.83,
+        175.89,
+        177.96,
+        182.96,
+        194.8,
+        204.26
       ]
     },
     {
-      "ticker": "ORCL",
-      "name": "Oracle Corporation",
+      "ticker": "RDDT",
+      "name": "Reddit, Inc.",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 376765054976,
-      "marketCapAsOf": "2026-12-17",
+      "marketCap": 20823226368,
+      "marketCapAsOf": "2026-12-18",
       "marketCapMethod": "reported",
-      "volumeRatio": 1.51,
-      "priceRatio": 1.23,
+      "volumeRatio": 1.77,
+      "priceRatio": 1.14,
       "closes": [
-        96.76,
-        97.18,
-        98.6,
-        108.32,
-        112.42,
-        120.01
+        94.78,
+        94.11,
+        96.06,
+        97.84,
+        100.53,
+        107.84
+      ]
+    },
+    {
+      "ticker": "GNRC",
+      "name": "Generac Holdings Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 13723787264,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.69,
+      "priceRatio": 1.14,
+      "closes": [
+        205.56,
+        204.16,
+        205.07,
+        218.45,
+        227.57,
+        232.65
+      ]
+    },
+    {
+      "ticker": "VRT",
+      "name": "Vertiv Holdings Co",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 73858441216,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.52,
+      "priceRatio": 1.13,
+      "closes": [
+        172.29,
+        170.58,
+        168.22,
+        181.13,
+        190.33,
+        191.81
+      ]
+    },
+    {
+      "ticker": "QCOM",
+      "name": "QUALCOMM Incorporated",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 180669513728,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.12,
+      "priceRatio": 1.13,
+      "closes": [
+        155.65,
+        148.35,
+        145.98,
+        157.21,
+        168.01,
+        168.85
+      ]
+    },
+    {
+      "ticker": "FFIV",
+      "name": "F5, Inc.",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 25843290112,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.76,
+      "priceRatio": 1.13,
+      "closes": [
+        398.95,
+        394.22,
+        410.68,
+        436.95,
+        441.85,
+        453.9
+      ]
+    },
+    {
+      "ticker": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 274039701504,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.23,
+      "priceRatio": 1.13,
+      "closes": [
+        275.85,
+        261.85,
+        259.04,
+        273.26,
+        290.88,
+        299.9
+      ]
+    },
+    {
+      "ticker": "AXON",
+      "name": "Axon Enterprise, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 35896352768,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.81,
+      "priceRatio": 1.12,
+      "closes": [
+        394.08,
+        392.09,
+        391.94,
+        391.28,
+        414.61,
+        440.81
+      ]
+    },
+    {
+      "ticker": "APP",
+      "name": "AppLovin Corporation",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 162914369536,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.52,
+      "priceRatio": 1.12,
+      "closes": [
+        448.53,
+        431.93,
+        432.54,
+        448.21,
+        450.08,
+        491.71
+      ]
+    },
+    {
+      "ticker": "MCHP",
+      "name": "Microchip Technology Incorporated",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 35107868672,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.39,
+      "priceRatio": 1.12,
+      "closes": [
+        59.5,
+        56.66,
+        56.76,
+        59.3,
+        63.6,
+        64.51
+      ]
+    },
+    {
+      "ticker": "ADI",
+      "name": "Analog Devices, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 177214636032,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.88,
+      "priceRatio": 1.11,
+      "closes": [
+        338.61,
+        326.83,
+        323.19,
+        339.24,
+        362.86,
+        367.15
+      ]
+    },
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 139462606848,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.81,
+      "priceRatio": 1.11,
+      "closes": [
+        173.11,
+        168.37,
+        171.6,
+        174.13,
+        179.48,
+        189.82
+      ]
+    },
+    {
+      "ticker": "CDW",
+      "name": "CDW Corporation",
+      "indices": [
+        "S&P 500"
+      ],
+      "marketCap": 23227015168,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.56,
+      "priceRatio": 1.11,
+      "closes": [
+        167.82,
+        166.6,
+        170.33,
+        173.81,
+        180.3,
+        186.1
+      ]
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CrowdStrike Holdings, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 262946406400,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.66,
+      "priceRatio": 1.11,
+      "closes": [
+        231.4,
+        227.34,
+        231.75,
+        235.13,
+        241.1,
+        255.14
+      ]
+    },
+    {
+      "ticker": "CSCO",
+      "name": "Cisco Systems, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 516342448128,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.76,
+      "priceRatio": 1.11,
+      "closes": [
+        117.58,
+        119.01,
+        118.44,
+        120.15,
+        125.22,
+        130.97
       ]
     }
   ],
@@ -130,7 +439,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1390039731",
       "https://en.wikipedia.org/w/index.php?oldid=1391196585"
     ],
-    "retrievedAt": "2026-12-18T21:12:33+09:00"
+    "retrievedAt": "2026-12-19T09:06:41+09:00"
   },
-  "morningSession": "2026-12-17"
+  "morningSession": "2026-12-18"
 }
