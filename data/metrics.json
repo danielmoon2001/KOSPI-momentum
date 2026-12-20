@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
-  "snapshotAt": "2026-12-19T07:00:00+09:00",
-  "generatedAt": "2026-12-19T09:06:53+09:00",
+  "snapshotAt": "2026-12-20T07:00:00+09:00",
+  "generatedAt": "2026-12-20T10:09:58+09:00",
   "asOf": "2026-12-17",
   "metrics": [
     {
@@ -37376,23 +37376,23 @@
         },
         {
           "date": "2026-12-18",
-          "close": 17.389999
+          "close": 17.39
         }
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-19T09:06:53+09:00",
+      "fetchedAt": "2026-12-20T10:09:58+09:00",
       "ticker": "^VIX",
       "quote": {
         "ticker": "^VIX",
         "source": "Yahoo Finance",
-        "interval": "1m",
-        "snapshotAt": "2026-12-19T07:00:00+09:00",
-        "attemptedAt": "2026-12-19T09:06:57+09:00",
+        "interval": "5m",
+        "snapshotAt": "2026-12-20T07:00:00+09:00",
+        "attemptedAt": "2026-12-20T10:10:07+09:00",
         "value": 17.389999,
-        "observedAt": "2026-12-19T06:16:00+09:00",
-        "fetchedAt": "2026-12-19T09:06:57+09:00",
-        "status": "current",
+        "observedAt": "2026-12-19T06:20:00+09:00",
+        "fetchedAt": "2026-12-20T10:10:07+09:00",
+        "status": "stale",
         "date": "2026-12-18"
       }
     },
@@ -61242,12 +61242,12 @@
         },
         {
           "date": "2026-12-18",
-          "close": 87.040398
+          "close": 87.040001
         }
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-19T09:06:53+09:00"
+      "fetchedAt": "2026-12-20T10:09:58+09:00"
     },
     {
       "code": "putcall",
@@ -61584,11 +61584,15 @@
         {
           "date": "2026-12-17",
           "close": 0.73
+        },
+        {
+          "date": "2026-12-18",
+          "close": 0.74
         }
       ],
-      "asOf": "2026-12-17",
-      "status": "stale",
-      "fetchedAt": "2026-12-18T21:20:30+09:00"
+      "asOf": "2026-12-18",
+      "status": "current",
+      "fetchedAt": "2026-12-20T10:09:58+09:00"
     },
     {
       "code": "hy_oas",
@@ -64745,7 +64749,7 @@
       ],
       "asOf": "2026-12-17",
       "status": "current",
-      "fetchedAt": "2026-12-19T09:06:53+09:00"
+      "fetchedAt": "2026-12-20T10:09:58+09:00"
     },
     {
       "code": "feargreed",
@@ -70674,9 +70678,9 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-19T09:06:53+09:00"
+      "fetchedAt": "2026-12-20T10:09:58+09:00"
     }
   ],
   "refreshVersion": 2,
-  "morningSnapshotAt": "2026-12-19T07:00:00+09:00"
+  "morningSnapshotAt": "2026-12-20T07:00:00+09:00"
 }
