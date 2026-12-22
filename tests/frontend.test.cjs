@@ -5,6 +5,9 @@ const vm = require('node:vm');
 const path = require('node:path');
 const source = ['fx-analysis.js', 'history-dashboard.js', 'fx.js', 'commodities.js', 'bond-rates.js', 'crypto-bonds.js', 'indices.js', 'metrics.js', 'home.js', 'script.js'].map(file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
 const settle = () => new Promise(resolve => setImmediate(resolve));
+const sessionDate = new Intl.DateTimeFormat(undefined, {
+  year: 'numeric', month: 'short', day: 'numeric'
+});
 
 function metricsPayload() {
   const specs=[['vix','VIX','Index points',1],['move','MOVE','Index points',1],
@@ -416,7 +419,8 @@ test('phone stock summaries keep currencies, dates and ratios and clear on empty
   assert.match(html,/\$120\.75/);
   assert.match(html,/\$0\.1bn/);
   assert.match(html,/2\.00×/);assert.match(html,/1\.20×/);
-  assert.match(p.node('#matches-session').textContent,/Oct 30, 2026 · USD/);
+  const closeDate = sessionDate.format(new Date('2026-10-30T00:00:00'));
+  assert.equal(p.node('#matches-session').textContent, `Close ${closeDate} · USD`);
   respond(p,'data/results.json',{...payload('KR','KRW'),stocks:[]});await settle();
   p.go('#KOSPImatches');
   assert.match(p.node('#mobile-match-cards').innerHTML,/No KOSPI stocks matched/);
@@ -549,7 +553,9 @@ test('tracking groups visible episodes by market without changing final-day visi
   assert.ok(desktop.indexOf('tracking-market-kospi')<desktop.indexOf('tracking-market-us'));
   assert.match(desktop,/KOSPI <span>1<\/span>/);assert.match(desktop,/US <span>1<\/span>/);
   assert.doesNotMatch(desktop,/tracking-market-japan|tracking-market-hk|OLD/);
-  assert.match(desktop,/Nov 12, 2026/);assert.match(desktop,/Nov 11, 2026/);
+  const usStart = desktop.indexOf('tracking-market-us');
+  assert.ok(desktop.slice(0, usStart).includes(sessionDate.format(new Date('2026-11-12T00:00:00'))));
+  assert.ok(desktop.slice(usStart).includes(sessionDate.format(new Date('2026-11-11T00:00:00'))));
   assert.equal((desktop.match(/class="tracking-prices" open/g)||[]).length,2);
   p.evaluate('window.innerWidth=390;renderTracking()');
   const mobile=p.node('#tracking-cards').innerHTML;
