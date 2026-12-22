@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-18",
-      "snapshotAt": "2026-12-18T21:00:00+09:00"
+      "asOf": "2026-12-21",
+      "snapshotAt": "2026-12-21T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-18",
-      "snapshotAt": "2026-12-20T07:00:00+09:00"
+      "snapshotAt": "2026-12-21T21:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-18",
-      "snapshotAt": "2026-12-18T21:00:00+09:00"
+      "asOf": "2026-12-21",
+      "snapshotAt": "2026-12-21T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-18",
-      "snapshotAt": "2026-12-18T21:00:00+09:00"
+      "asOf": "2026-12-21",
+      "snapshotAt": "2026-12-21T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -2521,11 +2521,15 @@
       "name": "SOFTBANK GROUP CORP.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-18",
           "close": 4229.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 4520.0
         }
       ]
     },
@@ -2536,10 +2540,14 @@
       "name": "SHARP CORP.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-18",
+          "close": 471.0
+        },
+        {
+          "date": "2026-12-21",
           "close": 471.0
         }
       ]
@@ -2551,11 +2559,15 @@
       "name": "YASKAWA ELECTRIC CORP.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-18",
           "close": 4091.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 4412.0
         }
       ]
     },
@@ -2813,8 +2825,128 @@
           "close": 130.97
         }
       ]
+    },
+    {
+      "id": "kospi:005380:2026-12-21",
+      "market": "kospi",
+      "ticker": "005380",
+      "name": "현대차",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 314000.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:012330:2026-12-21",
+      "market": "kospi",
+      "ticker": "012330",
+      "name": "현대모비스",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 447000.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:066570:2026-12-21",
+      "market": "kospi",
+      "ticker": "066570",
+      "name": "LG전자",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 168600.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:028050:2026-12-21",
+      "market": "kospi",
+      "ticker": "028050",
+      "name": "삼성E&A",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 72200.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:307950:2026-12-21",
+      "market": "kospi",
+      "ticker": "307950",
+      "name": "현대오토에버",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 473500.0
+        }
+      ]
+    },
+    {
+      "id": "japan:6954.T:2026-12-21",
+      "market": "japan",
+      "ticker": "6954.T",
+      "name": "FANUC CORP.",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 6154.0
+        }
+      ]
+    },
+    {
+      "id": "hk:1024.HK:2026-12-21",
+      "market": "hk",
+      "ticker": "1024.HK",
+      "name": "KUAISHOU - W",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 23.96
+        }
+      ]
+    },
+    {
+      "id": "hk:2269.HK:2026-12-21",
+      "market": "hk",
+      "ticker": "2269.HK",
+      "name": "WUXI BIO",
+      "foundDate": "2026-12-21",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "close": 49.84
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-20T07:00:00+09:00",
-  "generatedAt": "2026-12-20T10:09:51+09:00"
+  "snapshotAt": "2026-12-21T21:00:00+09:00",
+  "generatedAt": "2026-12-22T16:24:37+09:00"
 }

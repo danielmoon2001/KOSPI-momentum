@@ -2,9 +2,9 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-19T09:06:41+09:00",
+  "generatedAt": "2026-12-22T16:23:07+09:00",
   "asOf": "2026-12-18",
-  "snapshotAt": "2026-12-20T07:00:00+09:00",
+  "snapshotAt": "2026-12-21T21:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
@@ -25,9 +25,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 32122761216,
+      "marketCap": 32122762768,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 2.11,
       "priceRatio": 1.33,
       "closes": [
@@ -45,9 +46,10 @@
       "indices": [
         "Nasdaq-100"
       ],
-      "marketCap": 208917495808,
+      "marketCap": 208917500000,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 2.21,
       "priceRatio": 1.26,
       "closes": [
@@ -60,14 +62,36 @@
       ]
     },
     {
+      "ticker": "ANT",
+      "name": "Anthropic, PBC",
+      "indices": [
+        "Nasdaq-100"
+      ],
+      "marketCap": 2072765315329,
+      "marketCapAsOf": "2026-12-18",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
+      "volumeRatio": 1.81,
+      "priceRatio": 1.24,
+      "closes": [
+        121.64,
+        123.21,
+        129.22,
+        131.4,
+        137.5,
+        155.07
+      ]
+    },
+    {
       "ticker": "FLEX",
       "name": "Flex Ltd.",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 32811812864,
+      "marketCap": 32811813101,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.68,
       "priceRatio": 1.23,
       "closes": [
@@ -85,10 +109,11 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 285781622784,
+      "marketCap": 285781604321,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.57,
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
+      "volumeRatio": 1.58,
       "priceRatio": 1.19,
       "closes": [
         189.56,
@@ -105,9 +130,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 38712258560,
+      "marketCap": 38712258838,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.82,
       "priceRatio": 1.19,
       "closes": [
@@ -126,9 +152,10 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 492163956736,
+      "marketCap": 492163940803,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.66,
       "priceRatio": 1.15,
       "closes": [
@@ -146,9 +173,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 20823226368,
+      "marketCap": 20823227244,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.77,
       "priceRatio": 1.14,
       "closes": [
@@ -166,9 +194,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 13723787264,
+      "marketCap": 13723786302,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.69,
       "priceRatio": 1.14,
       "closes": [
@@ -186,9 +215,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 73858441216,
+      "marketCap": 73858438412,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.52,
       "priceRatio": 1.13,
       "closes": [
@@ -207,9 +237,10 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 180669513728,
+      "marketCap": 180669506531,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 2.12,
       "priceRatio": 1.13,
       "closes": [
@@ -227,9 +258,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 25843290112,
+      "marketCap": 25843290903,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.76,
       "priceRatio": 1.13,
       "closes": [
@@ -248,9 +280,10 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 274039701504,
+      "marketCap": 274039712191,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 2.23,
       "priceRatio": 1.13,
       "closes": [
@@ -269,9 +302,10 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 35896352768,
+      "marketCap": 35896353578,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.81,
       "priceRatio": 1.12,
       "closes": [
@@ -290,10 +324,11 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 162914369536,
+      "marketCap": 162914371225,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.52,
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
+      "volumeRatio": 1.53,
       "priceRatio": 1.12,
       "closes": [
         448.53,
@@ -308,12 +343,12 @@
       "ticker": "MCHP",
       "name": "Microchip Technology Incorporated",
       "indices": [
-        "S&P 500",
-        "Nasdaq-100"
+        "S&P 500"
       ],
-      "marketCap": 35107868672,
+      "marketCap": 35107867340,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 2.39,
       "priceRatio": 1.12,
       "closes": [
@@ -332,9 +367,10 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 177214636032,
+      "marketCap": 177214642087,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.88,
       "priceRatio": 1.11,
       "closes": [
@@ -353,10 +389,11 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 139462606848,
+      "marketCap": 139462608418,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.81,
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
+      "volumeRatio": 1.82,
       "priceRatio": 1.11,
       "closes": [
         173.11,
@@ -373,9 +410,10 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 23227015168,
+      "marketCap": 23227015772,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
       "volumeRatio": 1.56,
       "priceRatio": 1.11,
       "closes": [
@@ -394,10 +432,11 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 262946406400,
+      "marketCap": 262946395739,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.66,
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
+      "volumeRatio": 1.67,
       "priceRatio": 1.11,
       "closes": [
         231.4,
@@ -415,10 +454,11 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 516342448128,
+      "marketCap": 516342443471,
       "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "reported",
-      "volumeRatio": 1.76,
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-18",
+      "volumeRatio": 1.8,
       "priceRatio": 1.11,
       "closes": [
         117.58,
@@ -436,10 +476,9 @@
     "screenedCount": 518,
     "excludedSecurities": [],
     "sources": [
-      "https://en.wikipedia.org/w/index.php?oldid=1390039731",
-      "https://en.wikipedia.org/w/index.php?oldid=1391196585"
+      "https://en.wikipedia.org/w/index.php?oldid=1392475295",
+      "https://en.wikipedia.org/w/index.php?oldid=1392578254"
     ],
-    "retrievedAt": "2026-12-19T09:06:41+09:00"
-  },
-  "morningSession": "2026-12-18"
+    "retrievedAt": "2026-12-22T16:23:07+09:00"
+  }
 }

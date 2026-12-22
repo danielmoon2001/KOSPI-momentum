@@ -2,23 +2,65 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-20T11:33:43+09:00",
-  "snapshotAt": "2026-12-19T21:00:00+09:00",
-  "asOf": "2026-12-18",
+  "generatedAt": "2026-12-22T16:24:32+09:00",
+  "snapshotAt": "2026-12-21T21:00:00+09:00",
+  "asOf": "2026-12-21",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-11",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
   ],
-  "stocks": [],
+  "stocks": [
+    {
+      "ticker": "1024.HK",
+      "name": "KUAISHOU - W",
+      "indices": [
+        "Hang Seng"
+      ],
+      "marketCap": 101932092900,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-21",
+      "volumeRatio": 2.07,
+      "priceRatio": 1.12,
+      "closes": [
+        21.64,
+        21.46,
+        21.2,
+        21.18,
+        21.32,
+        23.96
+      ]
+    },
+    {
+      "ticker": "2269.HK",
+      "name": "WUXI BIO",
+      "indices": [
+        "Hang Seng"
+      ],
+      "marketCap": null,
+      "marketCapAsOf": null,
+      "marketCapMethod": "unavailable",
+      "volumeRatio": 1.61,
+      "priceRatio": 1.1,
+      "closes": [
+        44.9,
+        44.1,
+        46.56,
+        46.9,
+        47.76,
+        49.84
+      ]
+    }
+  ],
   "universe": {
     "name": "Hang Seng",
     "count": 95,
@@ -26,7 +68,7 @@
     "sources": [
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
-    "membershipAsOf": "2026-12-18",
+    "membershipAsOf": "2026-12-21",
     "referenceRepairs": null
   }
 }
