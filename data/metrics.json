@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
-  "snapshotAt": "2026-12-22T07:00:00+09:00",
-  "generatedAt": "2026-12-22T16:27:57+09:00",
+  "snapshotAt": "2026-12-22T21:00:00+09:00",
+  "generatedAt": "2026-12-22T22:34:14+09:00",
   "asOf": "2026-12-18",
   "metrics": [
     {
@@ -37385,19 +37385,19 @@
       ],
       "asOf": "2026-12-21",
       "status": "current",
-      "fetchedAt": "2026-12-22T16:27:57+09:00",
+      "fetchedAt": "2026-12-22T22:34:14+09:00",
       "ticker": "^VIX",
       "quote": {
         "ticker": "^VIX",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-22T07:00:00+09:00",
-        "attemptedAt": "2026-12-22T16:28:01+09:00",
-        "value": 17.0,
-        "observedAt": "2026-12-22T06:16:00+09:00",
-        "fetchedAt": "2026-12-22T16:28:01+09:00",
+        "snapshotAt": "2026-12-22T21:00:00+09:00",
+        "attemptedAt": "2026-12-22T22:34:19+09:00",
+        "value": 17.75,
+        "observedAt": "2026-12-22T21:00:00+09:00",
+        "fetchedAt": "2026-12-22T22:34:19+09:00",
         "status": "current",
-        "date": "2026-12-21"
+        "date": "2026-12-22"
       }
     },
     {
@@ -61255,7 +61255,7 @@
       ],
       "asOf": "2026-12-21",
       "status": "current",
-      "fetchedAt": "2026-12-22T16:27:57+09:00"
+      "fetchedAt": "2026-12-22T22:34:14+09:00"
     },
     {
       "code": "putcall",
@@ -61604,7 +61604,7 @@
       ],
       "asOf": "2026-12-21",
       "status": "current",
-      "fetchedAt": "2026-12-22T16:27:57+09:00"
+      "fetchedAt": "2026-12-22T22:34:14+09:00"
     },
     {
       "code": "hy_oas",
@@ -64753,7 +64753,7 @@
       ],
       "asOf": "2026-12-18",
       "status": "current",
-      "fetchedAt": "2026-12-22T16:27:57+09:00"
+      "fetchedAt": "2026-12-22T22:34:14+09:00"
     },
     {
       "code": "feargreed",
@@ -70681,14 +70681,13 @@
         },
         {
           "date": "2026-12-21",
-          "close": 40.142857
+          "close": 42.371429
         }
       ],
       "asOf": "2026-12-21",
       "status": "current",
-      "fetchedAt": "2026-12-22T16:27:57+09:00"
+      "fetchedAt": "2026-12-22T22:34:14+09:00"
     }
   ],
-  "refreshVersion": 2,
-  "morningSnapshotAt": "2026-12-22T07:00:00+09:00"
+  "refreshVersion": 2
 }

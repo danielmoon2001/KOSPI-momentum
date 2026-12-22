@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-21",
-      "snapshotAt": "2026-12-21T21:00:00+09:00"
+      "asOf": "2026-12-22",
+      "snapshotAt": "2026-12-22T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-21",
       "snapshotAt": "2026-12-22T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-21",
-      "snapshotAt": "2026-12-21T21:00:00+09:00"
+      "asOf": "2026-12-22",
+      "snapshotAt": "2026-12-22T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-21",
-      "snapshotAt": "2026-12-21T21:00:00+09:00"
+      "asOf": "2026-12-22",
+      "snapshotAt": "2026-12-22T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -2540,7 +2540,7 @@
       "ticker": "9984.T",
       "name": "SOFTBANK GROUP CORP.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2550,8 +2550,14 @@
         {
           "date": "2026-12-21",
           "close": 4520.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 4429.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "japan:6753.T:2026-12-18",
@@ -2559,7 +2565,7 @@
       "ticker": "6753.T",
       "name": "SHARP CORP.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2569,8 +2575,14 @@
         {
           "date": "2026-12-21",
           "close": 471.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 468.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "japan:6506.T:2026-12-18",
@@ -2578,7 +2590,7 @@
       "ticker": "6506.T",
       "name": "YASKAWA ELECTRIC CORP.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2588,8 +2600,14 @@
         {
           "date": "2026-12-21",
           "close": 4412.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 4394.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:ANET:2026-12-18",
@@ -2931,11 +2949,15 @@
       "name": "현대차",
       "foundDate": "2026-12-21",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-21",
           "close": 314000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 316000.0
         }
       ]
     },
@@ -2946,11 +2968,15 @@
       "name": "현대모비스",
       "foundDate": "2026-12-21",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-21",
           "close": 447000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 450500.0
         }
       ]
     },
@@ -2960,14 +2986,20 @@
       "ticker": "066570",
       "name": "LG전자",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 168600.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 167600.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "kospi:028050:2026-12-21",
@@ -2975,14 +3007,20 @@
       "ticker": "028050",
       "name": "삼성E&A",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 72200.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 72000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "kospi:307950:2026-12-21",
@@ -2990,14 +3028,20 @@
       "ticker": "307950",
       "name": "현대오토에버",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 473500.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 466000.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "japan:6954.T:2026-12-21",
@@ -3006,10 +3050,14 @@
       "name": "FANUC CORP.",
       "foundDate": "2026-12-21",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-21",
+          "close": 6154.0
+        },
+        {
+          "date": "2026-12-22",
           "close": 6154.0
         }
       ]
@@ -3020,14 +3068,20 @@
       "ticker": "1024.HK",
       "name": "KUAISHOU - W",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 23.96
+        },
+        {
+          "date": "2026-12-22",
+          "close": 22.74
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "hk:2269.HK:2026-12-21",
@@ -3036,11 +3090,15 @@
       "name": "WUXI BIO",
       "foundDate": "2026-12-21",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-21",
           "close": 49.84
+        },
+        {
+          "date": "2026-12-22",
+          "close": 50.55
         }
       ]
     },
@@ -3088,8 +3146,23 @@
           "close": 91.43
         }
       ]
+    },
+    {
+      "id": "kospi:204320:2026-12-22",
+      "market": "kospi",
+      "ticker": "204320",
+      "name": "HL만도",
+      "foundDate": "2026-12-22",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "close": 45300.0
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-22T07:00:00+09:00",
-  "generatedAt": "2026-12-22T16:27:52+09:00"
+  "snapshotAt": "2026-12-22T21:00:00+09:00",
+  "generatedAt": "2026-12-22T22:32:51+09:00"
 }
