@@ -2,126 +2,61 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-22T16:23:07+09:00",
-  "asOf": "2026-12-18",
-  "snapshotAt": "2026-12-21T21:00:00+09:00",
+  "generatedAt": "2026-12-22T16:27:48+09:00",
+  "asOf": "2026-12-21",
+  "snapshotAt": "2026-12-22T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-11",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
   ],
   "stocks": [
-    {
-      "ticker": "JBL",
-      "name": "Jabil Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 32122762768,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 2.11,
-      "priceRatio": 1.33,
-      "closes": [
-        233.01,
-        233.47,
-        237.56,
-        287.42,
-        308.0,
-        312.96
-      ]
-    },
     {
       "ticker": "ARM",
       "name": "Arm Holdings plc",
       "indices": [
         "Nasdaq-100"
       ],
-      "marketCap": 208917500000,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 2.21,
-      "priceRatio": 1.26,
+      "marketCap": 211003998208,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.51,
+      "priceRatio": 1.23,
       "closes": [
-        156.95,
         151.9,
         156.44,
         170.79,
         192.6,
-        195.25
+        195.25,
+        197.2
       ]
     },
     {
-      "ticker": "ANT",
-      "name": "Anthropic, PBC",
-      "indices": [
-        "Nasdaq-100"
-      ],
-      "marketCap": 2072765315329,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.81,
-      "priceRatio": 1.24,
-      "closes": [
-        121.64,
-        123.21,
-        129.22,
-        131.4,
-        137.5,
-        155.07
-      ]
-    },
-    {
-      "ticker": "FLEX",
-      "name": "Flex Ltd.",
+      "ticker": "RDDT",
+      "name": "Reddit, Inc.",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 32811813101,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.68,
-      "priceRatio": 1.23,
+      "marketCap": 21904553984,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.77,
+      "priceRatio": 1.18,
       "closes": [
-        70.91,
-        71.54,
-        74.68,
-        81.51,
-        87.2,
-        88.81
-      ]
-    },
-    {
-      "ticker": "ANET",
-      "name": "Arista Networks, Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 285781604321,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.58,
-      "priceRatio": 1.19,
-      "closes": [
-        189.56,
-        189.23,
-        190.48,
-        204.11,
-        219.67,
-        226.2
+        94.11,
+        96.06,
+        97.84,
+        100.53,
+        107.84,
+        113.44
       ]
     },
     {
@@ -130,19 +65,18 @@
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 38712258838,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.82,
-      "priceRatio": 1.19,
+      "marketCap": 38776754176,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.86,
+      "priceRatio": 1.16,
       "closes": [
-        164.13,
         164.91,
         169.69,
         177.62,
         190.74,
-        198.07
+        198.07,
+        198.4
       ]
     },
     {
@@ -152,234 +86,38 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 492163940803,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.66,
-      "priceRatio": 1.15,
+      "marketCap": 498862358528,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.77,
+      "priceRatio": 1.16,
       "closes": [
-        179.83,
         175.89,
         177.96,
         182.96,
         194.8,
-        204.26
+        204.26,
+        207.04
       ]
     },
     {
-      "ticker": "RDDT",
-      "name": "Reddit, Inc.",
+      "ticker": "VST",
+      "name": "Vistra Corp.",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 20823227244,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.77,
-      "priceRatio": 1.14,
+      "marketCap": 50535866368,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.64,
+      "priceRatio": 1.15,
       "closes": [
-        94.78,
-        94.11,
-        96.06,
-        97.84,
-        100.53,
-        107.84
-      ]
-    },
-    {
-      "ticker": "GNRC",
-      "name": "Generac Holdings Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 13723786302,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.69,
-      "priceRatio": 1.14,
-      "closes": [
-        205.56,
-        204.16,
-        205.07,
-        218.45,
-        227.57,
-        232.65
-      ]
-    },
-    {
-      "ticker": "VRT",
-      "name": "Vertiv Holdings Co",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 73858438412,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.52,
-      "priceRatio": 1.13,
-      "closes": [
-        172.29,
-        170.58,
-        168.22,
-        181.13,
-        190.33,
-        191.81
-      ]
-    },
-    {
-      "ticker": "QCOM",
-      "name": "QUALCOMM Incorporated",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 180669506531,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 2.12,
-      "priceRatio": 1.13,
-      "closes": [
-        155.65,
-        148.35,
-        145.98,
-        157.21,
-        168.01,
-        168.85
-      ]
-    },
-    {
-      "ticker": "FFIV",
-      "name": "F5, Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 25843290903,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.76,
-      "priceRatio": 1.13,
-      "closes": [
-        398.95,
-        394.22,
-        410.68,
-        436.95,
-        441.85,
-        453.9
-      ]
-    },
-    {
-      "ticker": "TXN",
-      "name": "Texas Instruments Incorporated",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 274039712191,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 2.23,
-      "priceRatio": 1.13,
-      "closes": [
-        275.85,
-        261.85,
-        259.04,
-        273.26,
-        290.88,
-        299.9
-      ]
-    },
-    {
-      "ticker": "AXON",
-      "name": "Axon Enterprise, Inc.",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 35896353578,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.81,
-      "priceRatio": 1.12,
-      "closes": [
-        394.08,
-        392.09,
-        391.94,
-        391.28,
-        414.61,
-        440.81
-      ]
-    },
-    {
-      "ticker": "APP",
-      "name": "AppLovin Corporation",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 162914371225,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.53,
-      "priceRatio": 1.12,
-      "closes": [
-        448.53,
-        431.93,
-        432.54,
-        448.21,
-        450.08,
-        491.71
-      ]
-    },
-    {
-      "ticker": "MCHP",
-      "name": "Microchip Technology Incorporated",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 35107867340,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 2.39,
-      "priceRatio": 1.12,
-      "closes": [
-        59.5,
-        56.66,
-        56.76,
-        59.3,
-        63.6,
-        64.51
-      ]
-    },
-    {
-      "ticker": "ADI",
-      "name": "Analog Devices, Inc.",
-      "indices": [
-        "S&P 500",
-        "Nasdaq-100"
-      ],
-      "marketCap": 177214642087,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.88,
-      "priceRatio": 1.11,
-      "closes": [
-        338.61,
-        326.83,
-        323.19,
-        339.24,
-        362.86,
-        367.15
+        127.6,
+        129.42,
+        130.27,
+        135.5,
+        139.86,
+        148.9
       ]
     },
     {
@@ -389,40 +127,101 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 139462608418,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.82,
-      "priceRatio": 1.11,
+      "marketCap": 143363915776,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.8,
+      "priceRatio": 1.14,
       "closes": [
-        173.11,
         168.37,
         171.6,
         174.13,
         179.48,
-        189.82
+        189.82,
+        195.13
       ]
     },
     {
-      "ticker": "CDW",
-      "name": "CDW Corporation",
+      "ticker": "AXON",
+      "name": "Axon Enterprise, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 36299448320,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.09,
+      "priceRatio": 1.14,
+      "closes": [
+        392.09,
+        391.94,
+        391.28,
+        414.61,
+        440.81,
+        445.76
+      ]
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 1912585977856,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.6,
+      "priceRatio": 1.13,
+      "closes": [
+        348.12,
+        349.95,
+        360.68,
+        389.05,
+        391.05,
+        399.79
+      ]
+    },
+    {
+      "ticker": "MCHP",
+      "name": "Microchip Technology Incorporated",
       "indices": [
         "S&P 500"
       ],
-      "marketCap": 23227015772,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.56,
-      "priceRatio": 1.11,
+      "marketCap": 35336437760,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 2.15,
+      "priceRatio": 1.13,
       "closes": [
-        167.82,
-        166.6,
-        170.33,
-        173.81,
-        180.3,
-        186.1
+        56.66,
+        56.76,
+        59.3,
+        63.6,
+        64.51,
+        64.93
+      ]
+    },
+    {
+      "ticker": "ADI",
+      "name": "Analog Devices, Inc.",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 177731108864,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.59,
+      "priceRatio": 1.12,
+      "closes": [
+        326.83,
+        323.19,
+        339.24,
+        362.86,
+        367.15,
+        368.22
       ]
     },
     {
@@ -432,19 +231,39 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 262946395739,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.67,
+      "marketCap": 263956381696,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.8,
       "priceRatio": 1.11,
       "closes": [
-        231.4,
         227.34,
         231.75,
         235.13,
         241.1,
-        255.14
+        255.14,
+        256.12
+      ]
+    },
+    {
+      "ticker": "GM",
+      "name": "General Motors Company",
+      "indices": [
+        "S&P 500",
+        "Nasdaq-100"
+      ],
+      "marketCap": 77125722112,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 3.19,
+      "priceRatio": 1.11,
+      "closes": [
+        83.2,
+        80.89,
+        82.55,
+        83.37,
+        85.1,
+        91.43
       ]
     },
     {
@@ -454,19 +273,18 @@
         "S&P 500",
         "Nasdaq-100"
       ],
-      "marketCap": 516342443471,
-      "marketCapAsOf": "2026-12-18",
-      "marketCapMethod": "estimated",
-      "sharesAsOf": "2026-12-18",
-      "volumeRatio": 1.8,
-      "priceRatio": 1.11,
+      "marketCap": 518431932416,
+      "marketCapAsOf": "2026-12-21",
+      "marketCapMethod": "reported",
+      "volumeRatio": 1.78,
+      "priceRatio": 1.1,
       "closes": [
-        117.58,
         119.01,
         118.44,
         120.15,
         125.22,
-        130.97
+        130.97,
+        131.5
       ]
     }
   ],
@@ -479,6 +297,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1392475295",
       "https://en.wikipedia.org/w/index.php?oldid=1392578254"
     ],
-    "retrievedAt": "2026-12-22T16:23:07+09:00"
-  }
+    "retrievedAt": "2026-12-22T16:27:48+09:00"
+  },
+  "morningSession": "2026-12-21"
 }
