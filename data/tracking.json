@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-22T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-21",
-      "snapshotAt": "2026-12-22T07:00:00+09:00"
+      "asOf": "2026-12-22",
+      "snapshotAt": "2026-12-23T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-22",
@@ -2365,7 +2365,7 @@
       "ticker": "ORCL",
       "name": "Oracle Corporation",
       "foundDate": "2026-12-15",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 4,
       "history": [
         {
@@ -2387,8 +2387,14 @@
         {
           "date": "2026-12-21",
           "close": 120.98
+        },
+        {
+          "date": "2026-12-22",
+          "close": 118.06
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:SPCX:2026-12-15",
@@ -2496,7 +2502,7 @@
       "ticker": "ARM",
       "name": "Arm Holdings plc",
       "foundDate": "2026-12-17",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -2510,8 +2516,14 @@
         {
           "date": "2026-12-21",
           "close": 197.2
+        },
+        {
+          "date": "2026-12-22",
+          "close": 187.13
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:WDC:2026-12-17",
@@ -2615,7 +2627,7 @@
       "ticker": "ANET",
       "name": "Arista Networks, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2625,8 +2637,14 @@
         {
           "date": "2026-12-21",
           "close": 230.67
+        },
+        {
+          "date": "2026-12-22",
+          "close": 226.3
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:NTAP:2026-12-18",
@@ -2635,7 +2653,7 @@
       "name": "NetApp, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-18",
@@ -2644,6 +2662,10 @@
         {
           "date": "2026-12-21",
           "close": 198.4
+        },
+        {
+          "date": "2026-12-22",
+          "close": 200.26
         }
       ]
     },
@@ -2653,7 +2675,7 @@
       "ticker": "PLTR",
       "name": "Palantir Technologies Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2663,8 +2685,14 @@
         {
           "date": "2026-12-21",
           "close": 207.04
+        },
+        {
+          "date": "2026-12-22",
+          "close": 205.75
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:RDDT:2026-12-18",
@@ -2673,7 +2701,7 @@
       "name": "Reddit, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-18",
@@ -2682,6 +2710,10 @@
         {
           "date": "2026-12-21",
           "close": 113.44
+        },
+        {
+          "date": "2026-12-22",
+          "close": 114.23
         }
       ]
     },
@@ -2712,7 +2744,7 @@
       "ticker": "VRT",
       "name": "Vertiv Holdings Co",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2722,8 +2754,14 @@
         {
           "date": "2026-12-21",
           "close": 195.08
+        },
+        {
+          "date": "2026-12-22",
+          "close": 181.71
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:QCOM:2026-12-18",
@@ -2794,7 +2832,7 @@
       "ticker": "AXON",
       "name": "Axon Enterprise, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2804,8 +2842,14 @@
         {
           "date": "2026-12-21",
           "close": 445.76
+        },
+        {
+          "date": "2026-12-22",
+          "close": 431.99
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:APP:2026-12-18",
@@ -2814,7 +2858,7 @@
       "name": "AppLovin Corporation",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-18",
@@ -2823,6 +2867,10 @@
         {
           "date": "2026-12-21",
           "close": 496.16
+        },
+        {
+          "date": "2026-12-22",
+          "close": 497.6
         }
       ]
     },
@@ -2833,7 +2881,7 @@
       "name": "Microchip Technology Incorporated",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-18",
@@ -2842,6 +2890,10 @@
         {
           "date": "2026-12-21",
           "close": 64.93
+        },
+        {
+          "date": "2026-12-22",
+          "close": 66.14
         }
       ]
     },
@@ -2851,7 +2903,7 @@
       "ticker": "ADI",
       "name": "Analog Devices, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2861,8 +2913,14 @@
         {
           "date": "2026-12-21",
           "close": 368.22
+        },
+        {
+          "date": "2026-12-22",
+          "close": 356.59
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:FTNT:2026-12-18",
@@ -2871,7 +2929,7 @@
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 1,
+      "survivedSessions": 2,
       "history": [
         {
           "date": "2026-12-18",
@@ -2880,6 +2938,10 @@
         {
           "date": "2026-12-21",
           "close": 195.13
+        },
+        {
+          "date": "2026-12-22",
+          "close": 196.73
         }
       ]
     },
@@ -2910,7 +2972,7 @@
       "ticker": "CRWD",
       "name": "CrowdStrike Holdings, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2920,8 +2982,14 @@
         {
           "date": "2026-12-21",
           "close": 256.12
+        },
+        {
+          "date": "2026-12-22",
+          "close": 253.46
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:CSCO:2026-12-18",
@@ -2929,7 +2997,7 @@
       "ticker": "CSCO",
       "name": "Cisco Systems, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 1,
       "history": [
         {
@@ -2939,8 +3007,14 @@
         {
           "date": "2026-12-21",
           "close": 131.5
+        },
+        {
+          "date": "2026-12-22",
+          "close": 130.62
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "kospi:005380:2026-12-21",
@@ -3108,14 +3182,20 @@
       "ticker": "VST",
       "name": "Vistra Corp.",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 148.9
+        },
+        {
+          "date": "2026-12-22",
+          "close": 148.22
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:AVGO:2026-12-21",
@@ -3123,14 +3203,20 @@
       "ticker": "AVGO",
       "name": "Broadcom Inc.",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 399.79
+        },
+        {
+          "date": "2026-12-22",
+          "close": 388.94
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "us:GM:2026-12-21",
@@ -3138,14 +3224,20 @@
       "ticker": "GM",
       "name": "General Motors Company",
       "foundDate": "2026-12-21",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-21",
           "close": 91.43
+        },
+        {
+          "date": "2026-12-22",
+          "close": 89.3
         }
-      ]
+      ],
+      "endedDate": "2026-12-22",
+      "completedAsOf": "2026-12-22"
     },
     {
       "id": "kospi:204320:2026-12-22",
@@ -3163,6 +3255,6 @@
       ]
     }
   ],
-  "snapshotAt": "2026-12-22T21:00:00+09:00",
-  "generatedAt": "2026-12-22T22:32:51+09:00"
+  "snapshotAt": "2026-12-23T07:00:00+09:00",
+  "generatedAt": "2026-12-23T07:01:58+09:00"
 }
