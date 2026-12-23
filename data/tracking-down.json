@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-22T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-22",
-      "snapshotAt": "2026-12-23T07:00:00+09:00"
+      "asOf": "2026-12-23",
+      "snapshotAt": "2026-12-24T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-22",
@@ -427,7 +427,7 @@
       "ticker": "LEN",
       "name": "Lennar Corporation",
       "foundDate": "2026-12-17",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 3,
       "history": [
         {
@@ -445,8 +445,14 @@
         {
           "date": "2026-12-22",
           "close": 62.76
+        },
+        {
+          "date": "2026-12-23",
+          "close": 63.32
         }
-      ]
+      ],
+      "endedDate": "2026-12-23",
+      "completedAsOf": "2026-12-23"
     },
     {
       "id": "japan:6723.T:2026-12-22",
@@ -465,6 +471,6 @@
     }
   ],
   "direction": "down",
-  "snapshotAt": "2026-12-23T07:00:00+09:00",
-  "generatedAt": "2026-12-23T07:01:59+09:00"
+  "snapshotAt": "2026-12-24T07:00:00+09:00",
+  "generatedAt": "2026-12-24T07:03:15+09:00"
 }

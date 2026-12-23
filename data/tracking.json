@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-22T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-22",
-      "snapshotAt": "2026-12-23T07:00:00+09:00"
+      "asOf": "2026-12-23",
+      "snapshotAt": "2026-12-24T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-22",
@@ -2653,7 +2653,7 @@
       "name": "NetApp, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-18",
@@ -2666,6 +2666,10 @@
         {
           "date": "2026-12-22",
           "close": 200.26
+        },
+        {
+          "date": "2026-12-23",
+          "close": 202.83
         }
       ]
     },
@@ -2701,7 +2705,7 @@
       "name": "Reddit, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-18",
@@ -2714,6 +2718,10 @@
         {
           "date": "2026-12-22",
           "close": 114.23
+        },
+        {
+          "date": "2026-12-23",
+          "close": 115.46
         }
       ]
     },
@@ -2857,7 +2865,7 @@
       "ticker": "APP",
       "name": "AppLovin Corporation",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 2,
       "history": [
         {
@@ -2871,8 +2879,14 @@
         {
           "date": "2026-12-22",
           "close": 497.6
+        },
+        {
+          "date": "2026-12-23",
+          "close": 496.49
         }
-      ]
+      ],
+      "endedDate": "2026-12-23",
+      "completedAsOf": "2026-12-23"
     },
     {
       "id": "us:MCHP:2026-12-18",
@@ -2881,7 +2895,7 @@
       "name": "Microchip Technology Incorporated",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-18",
@@ -2894,6 +2908,10 @@
         {
           "date": "2026-12-22",
           "close": 66.14
+        },
+        {
+          "date": "2026-12-23",
+          "close": 66.845
         }
       ]
     },
@@ -2929,7 +2947,7 @@
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-18",
@@ -2942,6 +2960,10 @@
         {
           "date": "2026-12-22",
           "close": 196.73
+        },
+        {
+          "date": "2026-12-23",
+          "close": 199.41
         }
       ]
     },
@@ -3253,8 +3275,23 @@
           "close": 45300.0
         }
       ]
+    },
+    {
+      "id": "us:PLTR:2026-12-23",
+      "market": "us",
+      "ticker": "PLTR",
+      "name": "Palantir Technologies Inc.",
+      "foundDate": "2026-12-23",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-23",
+          "close": 207.83
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-23T07:00:00+09:00",
-  "generatedAt": "2026-12-23T07:01:58+09:00"
+  "snapshotAt": "2026-12-24T07:00:00+09:00",
+  "generatedAt": "2026-12-24T07:03:14+09:00"
 }
