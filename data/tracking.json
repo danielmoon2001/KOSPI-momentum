@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-22T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-23",
-      "snapshotAt": "2026-12-24T07:00:00+09:00"
+      "asOf": "2026-12-24",
+      "snapshotAt": "2026-12-25T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-22",
@@ -2653,7 +2653,7 @@
       "name": "NetApp, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 3,
+      "survivedSessions": 4,
       "history": [
         {
           "date": "2026-12-18",
@@ -2670,6 +2670,10 @@
         {
           "date": "2026-12-23",
           "close": 202.83
+        },
+        {
+          "date": "2026-12-24",
+          "close": 206.18
         }
       ]
     },
@@ -2704,7 +2708,7 @@
       "ticker": "RDDT",
       "name": "Reddit, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 3,
       "history": [
         {
@@ -2722,8 +2726,14 @@
         {
           "date": "2026-12-23",
           "close": 115.46
+        },
+        {
+          "date": "2026-12-24",
+          "close": 115.27
         }
-      ]
+      ],
+      "endedDate": "2026-12-24",
+      "completedAsOf": "2026-12-24"
     },
     {
       "id": "us:GNRC:2026-12-18",
@@ -2895,7 +2905,7 @@
       "name": "Microchip Technology Incorporated",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 3,
+      "survivedSessions": 4,
       "history": [
         {
           "date": "2026-12-18",
@@ -2912,6 +2922,10 @@
         {
           "date": "2026-12-23",
           "close": 66.845
+        },
+        {
+          "date": "2026-12-24",
+          "close": 67.3
         }
       ]
     },
@@ -2947,7 +2961,7 @@
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 3,
+      "survivedSessions": 4,
       "history": [
         {
           "date": "2026-12-18",
@@ -2964,6 +2978,10 @@
         {
           "date": "2026-12-23",
           "close": 199.41
+        },
+        {
+          "date": "2026-12-24",
+          "close": 202.14
         }
       ]
     },
@@ -3283,15 +3301,19 @@
       "name": "Palantir Technologies Inc.",
       "foundDate": "2026-12-23",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-23",
           "close": 207.83
+        },
+        {
+          "date": "2026-12-24",
+          "close": 208.16
         }
       ]
     }
   ],
-  "snapshotAt": "2026-12-24T07:00:00+09:00",
-  "generatedAt": "2026-12-24T07:03:14+09:00"
+  "snapshotAt": "2026-12-25T07:00:00+09:00",
+  "generatedAt": "2026-12-25T07:02:46+09:00"
 }
