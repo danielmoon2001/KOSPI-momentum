@@ -2,24 +2,45 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-22T22:32:41+09:00",
-  "snapshotAt": "2026-12-22T21:00:00+09:00",
-  "asOf": "2026-12-22",
+  "generatedAt": "2026-12-24T11:12:53+09:00",
+  "snapshotAt": "2026-12-23T21:00:00+09:00",
+  "asOf": "2026-12-23",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-14",
-    "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "stocks": [],
+  "stocks": [
+    {
+      "ticker": "0981.HK",
+      "name": "SMIC",
+      "indices": [
+        "Hang Seng"
+      ],
+      "marketCap": 380860160478,
+      "marketCapAsOf": "2026-12-23",
+      "marketCapMethod": "estimated",
+      "sharesAsOf": "2026-12-23",
+      "volumeRatio": 2.01,
+      "priceRatio": 0.89,
+      "closes": [
+        49.98,
+        50.1,
+        50.1,
+        49.18,
+        45.94,
+        44.48
+      ]
+    }
+  ],
   "universe": {
     "name": "Hang Seng",
     "count": 95,
@@ -27,8 +48,13 @@
     "sources": [
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
-    "membershipAsOf": "2026-12-22",
-    "referenceRepairs": null
+    "membershipAsOf": "2026-12-23",
+    "referenceRepairs": {
+      "source": "Hang Seng official daily history",
+      "dates": [
+        "2026-12-23"
+      ]
+    }
   },
   "direction": "down"
 }
