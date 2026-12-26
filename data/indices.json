@@ -3,8 +3,8 @@
   "assetClass": "equity-indices",
   "priceBasis": "price-index",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-25T07:00:00+09:00",
-  "generatedAt": "2026-12-25T07:02:49+09:00",
+  "snapshotAt": "2026-12-26T07:00:00+09:00",
+  "generatedAt": "2026-12-26T10:23:04+09:00",
   "asOf": "2026-12-22",
   "indices": [
     {
