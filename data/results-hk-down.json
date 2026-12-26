@@ -2,8 +2,8 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-25T11:29:27+09:00",
-  "snapshotAt": "2026-12-24T21:00:00+09:00",
+  "generatedAt": "2026-12-26T20:43:58+09:00",
+  "snapshotAt": "2026-12-25T21:00:00+09:00",
   "asOf": "2026-12-24",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 0.9,
@@ -27,12 +27,7 @@
       "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2"
     ],
     "membershipAsOf": "2026-12-24",
-    "referenceRepairs": {
-      "source": "Hang Seng official daily history",
-      "dates": [
-        "2026-12-24"
-      ]
-    }
+    "referenceRepairs": null
   },
   "direction": "down"
 }
