@@ -3,9 +3,9 @@
   "assetClass": "commodity-futures",
   "quoteCurrency": "USD",
   "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-30T21:00:00+09:00",
-  "generatedAt": "2026-12-30T21:01:50+09:00",
-  "asOf": "2026-12-29",
+  "snapshotAt": "2026-12-31T07:00:00+09:00",
+  "generatedAt": "2026-12-31T07:01:37+09:00",
+  "asOf": "2026-12-30",
   "commodities": [
     {
       "code": "gold",
@@ -15,7 +15,7 @@
       "unit": "USD / troy oz",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-08-30",
@@ -26448,18 +26448,23 @@
         {
           "date": "2026-12-29",
           "close": 3564.199951
+        },
+        {
+          "date": "2026-12-30",
+          "close": 3532.399902
         }
       ],
       "quote": {
         "ticker": "GC=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 3547.600098,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -26471,7 +26476,7 @@
       "unit": "USD / troy oz",
       "pricePrefix": "$",
       "decimals": 3,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-08-30",
@@ -52908,18 +52913,23 @@
         {
           "date": "2026-12-29",
           "close": 41.132999
+        },
+        {
+          "date": "2026-12-30",
+          "close": 40.57
         }
       ],
       "quote": {
         "ticker": "SI=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 40.945,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -52931,7 +52941,7 @@
       "unit": "USD / lb",
       "pricePrefix": "$",
       "decimals": 4,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-08-30",
@@ -79380,18 +79390,23 @@
         {
           "date": "2026-12-29",
           "close": 5.378
+        },
+        {
+          "date": "2026-12-30",
+          "close": 5.482
         }
       ],
       "quote": {
         "ticker": "HG=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 5.506,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -79403,7 +79418,7 @@
       "unit": "USD / barrel",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-08-23",
@@ -105868,18 +105883,23 @@
         {
           "date": "2026-12-29",
           "close": 78.93
+        },
+        {
+          "date": "2026-12-30",
+          "close": 77.07
         }
       ],
       "quote": {
         "ticker": "CL=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 76.779999,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -105891,7 +105911,7 @@
       "unit": "USD / barrel",
       "pricePrefix": "$",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2007-07-30",
@@ -125228,18 +125248,23 @@
         {
           "date": "2026-12-29",
           "close": 89.370003
+        },
+        {
+          "date": "2026-12-30",
+          "close": 85.099998
         }
       ],
       "quote": {
         "ticker": "BZ=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 85.050003,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -125251,7 +125276,7 @@
       "unit": "USD / MMBtu",
       "pricePrefix": "$",
       "decimals": 3,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-08-30",
@@ -151704,18 +151729,23 @@
         {
           "date": "2026-12-29",
           "close": 3.08
+        },
+        {
+          "date": "2026-12-30",
+          "close": 2.762
         }
       ],
       "quote": {
         "ticker": "NG=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 2.75,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -151727,7 +151757,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-07-17",
@@ -178252,14 +178282,18 @@
         {
           "date": "2026-12-29",
           "close": 548.25
+        },
+        {
+          "date": "2026-12-30",
+          "close": 552.25
         }
       ],
       "quote": {
         "ticker": "ZW=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
         "status": "stale",
         "value": 548.25,
         "observedAt": "2026-12-30T04:20:00+09:00",
@@ -178276,7 +178310,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-07-17",
@@ -204753,18 +204787,23 @@
         {
           "date": "2026-12-29",
           "close": 445.75
+        },
+        {
+          "date": "2026-12-30",
+          "close": 443.75
         }
       ],
       "quote": {
         "ticker": "ZC=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
-        "status": "current",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
+        "status": "stale",
         "value": 445.75,
         "observedAt": "2026-12-30T20:52:00+09:00",
         "fetchedAt": "2026-12-30T21:01:50+09:00",
+        "error": "No eligible intraday quote returned; retained value if available.",
         "date": "2026-12-30"
       }
     },
@@ -204776,7 +204815,7 @@
       "unit": "US cents / bushel",
       "pricePrefix": "US¢",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-09-15",
@@ -231221,14 +231260,18 @@
         {
           "date": "2026-12-29",
           "close": 1265.75
+        },
+        {
+          "date": "2026-12-30",
+          "close": 1260.0
         }
       ],
       "quote": {
         "ticker": "ZS=F",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2026-12-30T21:00:00+09:00",
-        "attemptedAt": "2026-12-30T21:01:50+09:00",
+        "snapshotAt": "2026-12-31T07:00:00+09:00",
+        "attemptedAt": "2026-12-31T07:01:38+09:00",
         "status": "stale",
         "value": 1260.25,
         "observedAt": "2026-12-30T04:20:00+09:00",

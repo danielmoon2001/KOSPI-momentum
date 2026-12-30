@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-30T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-29",
-      "snapshotAt": "2026-12-30T07:00:00+09:00"
+      "asOf": "2026-12-30",
+      "snapshotAt": "2026-12-31T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-30",
@@ -2977,7 +2977,7 @@
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 6,
+      "survivedSessions": 7,
       "history": [
         {
           "date": "2026-12-18",
@@ -3006,6 +3006,10 @@
         {
           "date": "2026-12-29",
           "close": 208.01
+        },
+        {
+          "date": "2026-12-30",
+          "close": 214.82
         }
       ]
     },
@@ -3718,8 +3722,23 @@
           "close": 1591000.0
         }
       ]
+    },
+    {
+      "id": "us:OKTA:2026-12-30",
+      "market": "us",
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "foundDate": "2026-12-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-30",
+          "close": 254.05
+        }
+      ]
     }
   ],
-  "snapshotAt": "2026-12-30T21:00:00+09:00",
-  "generatedAt": "2026-12-30T21:01:38+09:00"
+  "snapshotAt": "2026-12-31T07:00:00+09:00",
+  "generatedAt": "2026-12-31T07:01:12+09:00"
 }
