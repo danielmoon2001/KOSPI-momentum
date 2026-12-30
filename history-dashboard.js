@@ -1,4 +1,6 @@
 // Shared chart UI; each history section owns separate state, controls and data.
+const quickRanges = ['1M','6M','1Y'];
+const extraRangeLabel = range => quickRanges.includes(range) ? '' : ({custom:'Days',dates:'Dates'}[range] || range);
 const historyRanges = {'1D':1,'1W':7,'2W':14,'1M':30,'3M':90,'6M':180,'1Y':365,'2Y':730,'3Y':1095,'5Y':1825,'10Y':3652,'20Y':7305};
 const historyPercent = value => value == null ? '—' : `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
 const historyFormatters = new Map();
@@ -133,7 +135,13 @@ class HistoryDashboard {
   rangeControls(item) {
     const value = this.selection(item), id = `${this.config.id}-${item.code}`;
     return `<div class="chart-range" data-code="${item.code}">
-      <label for="${id}-range">Range</label><select id="${id}-range" data-field="range">${[...Object.keys(historyRanges),'MAX','custom','dates'].map(r => `<option value="${r}" ${r === value.range ? 'selected' : ''}>${r === 'custom' ? 'Custom days' : r === 'dates' ? 'Exact dates' : r}</option>`).join('')}</select>
+      <div class="range-picker" role="group" aria-label="Chart range">
+        ${quickRanges.map(range => `<button type="button" data-preset="${range}" aria-pressed="${range === value.range}">${range}</button>`).join('')}
+        <label class="range-more">
+          <span aria-hidden="true">${extraRangeLabel(value.range)}</span>
+          <select id="${id}-range" data-field="range" aria-label="All chart ranges">${[...Object.keys(historyRanges),'MAX','custom','dates'].map(r => `<option value="${r}" ${r === value.range ? 'selected' : ''}>${r === 'custom' ? 'Custom days' : r === 'dates' ? 'Exact dates' : r}</option>`).join('')}</select>
+        </label>
+      </div>
       <span data-custom ${value.range !== 'custom' ? 'hidden' : ''}><label for="${id}-days">Days</label><input id="${id}-days" data-field="days" type="number" min="1" max="50000" step="1" value="${value.days}"></span>
       <span data-dates ${value.range !== 'dates' ? 'hidden' : ''}><label for="${id}-start">From</label><input id="${id}-start" data-field="start" type="date" min="${item.history[0].date}" max="${chartHistory(item).at(-1).date}" value="${value.start}"><label for="${id}-end">To</label><input id="${id}-end" data-field="end" type="date" min="${item.history[0].date}" max="${chartHistory(item).at(-1).date}" value="${value.end}"></span>
       <small class="chart-error" role="alert"></small></div>`;
@@ -221,12 +229,18 @@ class HistoryDashboard {
       form.addEventListener('input',updateSettings);
     }
     const content = this.node('content');
-    const updateRange = event => {
-      const controls = event.target.closest('.chart-range');
-      if (!controls || !event.target.dataset.field || !this.state.data) return;
+    const updateRange = ({target}) => {
+      const controls = target.closest('.chart-range');
+      if (!controls || !this.state.data) return;
+      if (target.dataset.preset) controls.querySelector('[data-field="range"]').value = target.dataset.preset;
+      else if (!target.dataset.field) return;
       const item = this.config.items(this.state.data).find(p => p.code === controls.dataset.code);
       const field = key => controls.querySelector(`[data-field="${key}"]`).value;
       const selected = {range:field('range'),days:Number(field('days')),start:field('start'),end:field('end')};
+      for (const button of controls.querySelectorAll('[data-preset]')) {
+        button.setAttribute('aria-pressed',String(button.dataset.preset === selected.range));
+      }
+      controls.querySelector('.range-more span').textContent = extraRangeLabel(selected.range);
       controls.querySelector('[data-custom]').hidden = selected.range !== 'custom';
       controls.querySelector('[data-dates]').hidden = selected.range !== 'dates';
       const error = selected.range === 'custom' && (!Number.isInteger(selected.days) || selected.days < 1 || selected.days > 50000) ? 'Choose 1–50000 days.'
@@ -236,6 +250,9 @@ class HistoryDashboard {
       this.selections.set(item.code,selected);
       controls.closest('article').querySelector('.history-body').innerHTML = this.cardBody(item);
     };
+    content.addEventListener('click',event => {
+      if (event.target.dataset.preset) updateRange(event);
+    });
     content.addEventListener('change',updateRange);
     content.addEventListener('input',updateRange);
     // Long histories stay inexpensive until their exact daily table is requested.

@@ -55,7 +55,7 @@ hero artwork, criteria strip and footer disclaimers are hidden; the desktop copy
 remains unchanged. Units, observation dates, errors and delayed/unavailable labels
 remain visible. Home retains its numerical summaries with tighter spacing.
 Tabs have 44 px touch targets; equity labels shorten on phones without changing
-their routes or desktop names. Chart range selectors remain native controls.
+their routes or desktop names. The arrow opens the native chart range selector.
 
 Equity matches use compact stock cards with latest close, cap and both screening
 ratios instead of the desktop summary table. Raw and normalized history remain
@@ -77,8 +77,8 @@ behavior. Keep provider data escaped before inserting names or symbols into HTML
 
 Home pairs upward equity signals/tracking with Equities/D in its first desktop row,
 then equity indices with government rates. Four compact cards follow: market pulse
-(VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Matching
-card edges and footer alignment use a four-column grid with the first four cards
+(VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Home shows observation dates and warnings on the rows and omits per-card footers.
+The four-column grid has the first four cards
 spanning two columns. Tablet widths use two columns, and phones stack the same DOM
 order. Downside market counts and active tracking counts use their independent
 payloads and link directly to downside markets/tracking; unavailable data is not zero.
@@ -100,9 +100,10 @@ The five history dashboards retain the same content
 width, white surfaces, restrained typography, and compact footer. Accent colors distinguish the closing rate, two moving averages and channel
 boundaries; filter entries/exits also use different marker shapes.
 
-Each chart has a range control with presets through 20Y/MAX, a numeric day
-count and exact dates. Technical controls are in a native disclosure, start
-off, and apply valid changes immediately.
+Each chart starts at 1M and has direct 1M, 6M and 1Y buttons. The arrow opens
+the full list through 20Y/MAX, custom days and exact dates. On pages with
+technical controls, the disclosure follows all charts. Indicators start off
+and valid changes apply immediately.
 Settings apply independently within Indices, FX, Commodities, Crypto and Metrics. Bond rate cards are grouped into Korea and United States, with maturity labels and percent yields. Date controls use each chart instrument’s
 available coverage. No earlier observations are synthesized.
 The renderer and technical calculations are shared. Chart cards use two columns on desktop and

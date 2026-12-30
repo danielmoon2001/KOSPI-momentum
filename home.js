@@ -6,6 +6,17 @@ function homeRow(label, value, change = '—', detail = '', href = '', id = '') 
     <strong>${escapeHTML(value)}</strong><span class="home-change">${escapeHTML(change)}</span></li>`;
 }
 
+function homeQuoteTime(quote, unit = '') {
+  if (quote.status === 'unavailable') return 'Unavailable';
+  const {observedAt, snapshotAt} = quote;
+  const time = new Date(observedAt).toLocaleString('en-US', {
+    month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'Asia/Seoul',
+    year:observedAt.slice(0,4) === snapshotAt.slice(0,4) ? undefined : 'numeric'
+  });
+  const warning = quote.error ? 'Retained' : quote.status === 'stale' && !quote.fallback ? 'Delayed' : '';
+  return [unit, quote.fallback, `${time} KST`, warning].filter(Boolean).join(' · ');
+}
+
 function homeHistoryRows(dashboard, selections) {
   const {data,loading} = dashboard.state;
   if (!data) return `<li class="home-empty">${loading ? 'Loading…' : 'Unavailable'}</li>`;
@@ -16,11 +27,11 @@ function homeHistoryRows(dashboard, selections) {
     if (item?.quote) {
       const view = dashboard.config.describe(item), quote = item.quote;
       return homeRow(label,quote.value == null ? '—' : `${view.prefix}${historyNumber(quote.value * view.scale,view.decimals)}${view.suffix || ''}`,
-        '',`${unit} · ${assetQuoteText(quote)}`,href);
+        '',homeQuoteTime(quote,dashboard.config.id === 'commodities' ? unit : ''),href);
     }
     if (dashboard.config.id === 'fx' && code === 'USD' && data.morningQuote) {
       const quote = data.morningQuote;
-      return homeRow(label,quote.value == null ? '—' : `₩${historyNumber(quote.value,2)}`,'',morningFXText(quote),href);
+      return homeRow(label,quote.value == null ? '—' : `₩${historyNumber(quote.value,2)}`,'',homeQuoteTime(quote),href);
     }
     if (!item || item.status === 'unavailable' || !item.history.length) return homeRow(label,'—','', 'Unavailable',href);
     const view = dashboard.config.describe(item), last = item.history.at(-1), previous = item.history.at(-2);
@@ -32,7 +43,7 @@ function homeHistoryRows(dashboard, selections) {
     } else if (previous && previous.close > 0 && last.close > 0) {
       change = historyPercent((last.close / previous.close - 1) * 100);
     }
-    const detail = `${unit} · ${last.date}${item.status === 'stale' ? ' · Delayed' : ''}`;
+    const detail = `${unit ? unit + ' · ' : ''}${last.date}${item.status === 'stale' ? ' · Delayed' : ''}`;
     return homeRow(label,value,change,detail,href);
   }).join('');
 }
@@ -41,10 +52,6 @@ function renderHomeEquities(entries, tracker, down = false) {
   const section = down ? 'downside' : 'equities';
   const trackingSection = down ? 'downside-tracking' : 'tracking';
   const trackingRoute = down ? '#downside/tracking' : '#tracking';
-  const equitySnapshots = Object.values(entries).map(entry => entry.data?.snapshotAt).filter(Boolean);
-  $(`#home-${section}-status`).textContent = equitySnapshots.length === 4 && equitySnapshots.every(stamp => stamp === equitySnapshots[0])
-    ? `Snapshot ${formatSnapshot(equitySnapshots[0])}`
-    : 'US: 7 AM KST · Asia: 9 PM KST · Dates shown per market';
   $(`#home-${section}-summary`).innerHTML = Object.entries(markets).map(([key,market]) => {
     const entry = entries[key];
     return homeRow(market.name,entry.data ? String(entry.data.stocks.length) : '—','',
@@ -60,7 +67,7 @@ function renderHomeSummary() {
   renderHomeEquities(state, trackingState);
   renderHomeEquities(downState, downTrackingState, true);
   const sections = [
-    [indicesDashboard,[['kospi','KOSPI','Points'],['sp500','S&P 500','Points'],['nasdaq100','Nasdaq-100','Points'],['nikkei','Nikkei 225','Points'],['hangseng','Hang Seng','Points']]],
+    [indicesDashboard,[['kospi','KOSPI'],['sp500','S&P 500'],['nasdaq100','Nasdaq-100'],['nikkei','Nikkei 225'],['hangseng','Hang Seng']]],
     [fxDashboard,[['USD','USD / KRW','₩ per USD'],['EUR','EUR / KRW','₩ per EUR']]],
     [commoditiesDashboard,[['gold','Gold','USD / troy oz'],['wti','WTI','USD / barrel']]],
     [cryptoDashboard,[['bitcoin','Bitcoin','USD'],['ethereum','Ethereum','USD']]],

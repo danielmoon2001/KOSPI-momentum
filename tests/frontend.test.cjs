@@ -43,7 +43,8 @@ test('both-cycle quotes drive asset cards and Home while daily histories and exa
   await settle();
   assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/JPY/);
   for(const name of ['commodities','crypto']) assert.match(p.node(`#home-${name}-summary`).innerHTML,/123\.45/);
-  assert.match(p.node('#home-fx-summary').innerHTML,/Quote · .* KST/);
+  assert.match(p.node('#home-fx-summary').innerHTML,/Nov 18, 21:00 KST/);
+  assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/Quote/);
   p.go('#fx');assert.match(p.node('#fx-content').innerHTML,/Latest point: snapshot/);
   assert.equal(p.evaluate('JSON.stringify(fxDashboard.state.data.pairs[2].history)'),history);
   p.evaluate('fxDashboard.selections.set("JPY",{range:"dates",start:fxDashboard.state.data.pairs[2].history[0].date,end:fxDashboard.state.data.pairs[2].asOf});fxDashboard.render()');
@@ -70,8 +71,8 @@ test('morning Home uses a timestamped USD reference without changing daily FX hi
   respond(p,'data/results-us.json',us);respond(p,'data/results.json',payload('KR','KRW'));
   await settle();
   assert.match(p.node('#home-fx-summary').innerHTML,/₩1,343\.98/);
-  assert.match(p.node('#home-fx-summary').innerHTML,/7 AM reference · 2026-11-26 07:00 KST/);
-  assert.match(p.node('#home-equities-status').textContent,/US: 7 AM KST/);
+  assert.match(p.node('#home-fx-summary').innerHTML,/Nov 26, 07:00 KST/);
+  assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/7 AM reference/);
   p.go('#fx');assert.match(p.node('#fx-content').innerHTML,/Daily chart below/);
   assert.equal(p.evaluate('JSON.stringify(fxDashboard.state.data.pairs[0].history)'),daily);
   p.go('#USmatches');assert.match(p.node('#matches-updated').textContent,/7 AM KST/);
@@ -196,7 +197,7 @@ test('metrics renders five independent reference series, basis points and explic
   assert.match(html,/Source unavailable/);assert.match(html,/Total daily options volume/);
   assert.match(html,/<option value="1M" selected>/);
   assert.doesNotMatch(html,/SMA 20|Filter rule|&amp; signals/);
-  p.go('#home');assert.match(p.node('#home-metrics-status').textContent,/3\/5 refreshed/);
+  p.go('#home');assert.match(p.node('#home-metrics-summary').innerHTML,/VIX/);
 });
 
 test('invalid metrics and late responses cannot disable or replace an equity route', async()=>{
@@ -262,7 +263,8 @@ test('index page groups nine actual indices, starts at 1M, and stays separate fr
   p.evaluate('indicesDashboard.selections.set("kospi",{range:"MAX",days:30});indicesDashboard.render()');
   assert.equal(p.evaluate('indicesDashboard.rendered.get("kospi").history.length'),60);
   assert.ok(p.evaluate('indicesDashboard.rendered.get("kosdaq").history.length')<32);
-  p.go('#home');assert.match(p.node('#home-indices-status').textContent,/9 indices · Four markets/);
+  p.go('#home');assert.match(p.node('#home-indices-summary').innerHTML,/KOSPI/);
+  assert.doesNotMatch(p.node('#home-indices-summary').innerHTML,/Points|undefined/);
 });
 
 test('index validation rejects mismatched series, unfinished sessions and missing indices', async () => {
@@ -367,7 +369,7 @@ test('direct US route stays US when KOSPI finishes first; currencies switch inde
   assert.equal(p.node('#match-base-metric').textContent, '5 Days');
   assert.match(p.node('#asof').textContent, /^Updated /);
   assert.match(p.node('#matches-updated').textContent, /Prices & caps:/);
-  assert.match(p.node('#snapshot-status').textContent, /9 PM KST/);
+  assert.match(p.node('#matches-updated').textContent, /9 PM KST/);
   assert.match(p.node('#prices-body').innerHTML, />100\.25</);
   assert.doesNotMatch(p.node('#prices-body').innerHTML, /[$₩]/);
   assert.match(p.node('#prices-head').innerHTML, /\$/);
@@ -746,7 +748,7 @@ test('commodities route has nine charts with explicit units and independent late
   assert.doesNotMatch(html,/₩|JPY|NaN|Infinity/);
   assert.equal(p.node('#nav-commodities')['aria-current'],'page');
   p.go('#home');
-  assert.match(p.node('#home-commodities-status').textContent,/9 futures/);
+  assert.match(p.node('#home-commodities-summary').innerHTML,/Gold.*WTI/s);
   p.go('#fx');
   assert.match(p.node('#fx-content').innerHTML,/JPY \/ KRW/);
   assert.equal(p.node('#view-commodities').style.display,'none');
@@ -857,8 +859,8 @@ test('crypto and bond routes show only their instruments, correct units and coun
   assert.match(p.node('#bonds-rates').innerHTML,/Rates unavailable/);
   assert.equal(p.node('#view-crypto').style.display,'none');
   p.go('#home');
-  assert.match(p.node('#home-crypto-status').textContent,/2 cryptocurrencies/);
-  assert.match(p.node('#home-bonds-status').textContent,/unavailable/);
+  assert.match(p.node('#home-crypto-summary').innerHTML,/Bitcoin.*Ethereum/s);
+  assert.match(p.node('#home-rates-summary').innerHTML,/Unavailable/);
 });
 
 
@@ -1005,4 +1007,45 @@ test('Home keeps only requested highlights while full subpages retain coverage',
   assert.equal((p.node('#home-metrics-summary').innerHTML.match(/class="home-quote"/g)||[]).length,1);
   p.go('#fx');assert.equal((p.node('#fx-content').innerHTML.match(/<article /g)||[]).length,8);
   p.go('#metrics');assert.equal((p.node('#metrics-content').innerHTML.match(/<article /g)||[]).length,5);
+});
+
+test('Home omits redundant footers and chart settings follow the charts', () => {
+  const html = fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+  assert.doesNotMatch(html,/dashboard-status|home-[a-z]+-status/);
+  assert.match(html,/07:00 US .*21:00 All markets/);
+  for (const name of ['indices','fx','commodities','crypto']) {
+    const chart = html.indexOf('id="' + name + '-content"');
+    assert.ok(chart > 0 && chart < html.indexOf('id="' + name + '-controls"'));
+  }
+});
+
+test('quick ranges and the full menu share one selection per chart', async () => {
+  const p = page('#fx');
+  respond(p,'data/fx.json',fxPayload());
+  await settle();
+  const {innerHTML,handlers} = p.node('#fx-content');
+  assert.match(innerHTML,/data-preset="1M" aria-pressed="true".*data-preset="6M".*data-preset="1Y"/);
+  const controls = {
+    dataset:{code:'USD'}, querySelector:p.node, querySelectorAll:() => buttons,
+    closest:() => ({querySelector:p.node})
+  };
+  const buttons = ['1M','6M','1Y'].map(preset => ({
+    dataset:{preset}, closest:() => controls, setAttribute(name,value) {this[name]=value;}
+  }));
+  const select = p.node('[data-field="range"]');
+  select.closest = () => controls;
+  select.dataset = {field:'range'};
+  for (const button of buttons) {
+    handlers.click({target:button});
+    assert.equal(select.value,button.dataset.preset);
+    assert.equal(p.evaluate('fxDashboard.selections.get("USD").range'),select.value);
+    assert.equal(button['aria-pressed'],'true');
+    assert.equal(p.evaluate('fxDashboard.selection(fxDashboard.state.data.pairs[1]).range'),'1M');
+  }
+  select.value = 'MAX';
+  handlers.change({target:select});
+  assert.equal(p.node('.range-more span').textContent,'MAX');
+  assert.ok(buttons.every(b => b['aria-pressed'] === 'false'));
+  handlers.click({target:buttons[0]});
+  assert.equal(p.node('.range-more span').textContent,'');
 });

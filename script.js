@@ -320,23 +320,6 @@ function syncView(scroll = false) {
     $("#asof").textContent = latest ? `Updated ${formatUpdated(latest, true)}`
       : entries.some((entry) => entry.loading) ? "Loading…" : "Update unavailable";
   }
-  const snapshots = Object.values(state).map((entry) => entry.data?.snapshotAt);
-  $("#snapshot-status").textContent = snapshots.every(Boolean) && snapshots.every(stamp => stamp === snapshots[0])
-    ? `Snapshot: ${formatSnapshot(snapshots[0])}.`
-    : "US: 7 AM KST · Evening: 9 PM KST · Dates shown per market.";
-  $("#home-equities-status").textContent = Object.entries(state).map(([key, value]) => value.data
-    ? `${markets[key].name}: ${formatDate(value.data.asOf)}` : `${markets[key].name}: ${value.loading ? "loading" : "unavailable"}`).join(" · ");
-  $("#home-fx-status").textContent = fxDashboard.state.data ? `8 currencies · Coverage through ${formatDate(fxDashboard.state.data.asOf)}`
-    : fxDashboard.state.loading ? "Loading FX snapshot…" : "FX snapshot unavailable";
-  $("#home-commodities-status").textContent = commoditiesDashboard.state.data ? `9 futures · Coverage through ${formatDate(commoditiesDashboard.state.data.asOf)}`
-    : commoditiesDashboard.state.loading ? "Loading commodities snapshot…" : "Commodities snapshot unavailable";
-  $("#home-crypto-status").textContent = cryptoDashboard.state.data ? `2 cryptocurrencies · Through ${formatDate(cryptoDashboard.state.data.asOf)}` : cryptoDashboard.state.loading ? "Loading crypto snapshot…" : "Crypto snapshot unavailable";
-  $("#home-bonds-status").textContent = bondsDashboard.state.data ? `Policy rates & yields · Dates shown per rate` : bondsDashboard.state.loading ? "Loading bond snapshot…" : "Bond snapshot unavailable";
-  $("#home-indices-status").textContent = indicesDashboard.state.data ? `9 indices · Four markets · Through ${formatDate(indicesDashboard.state.data.asOf)}` : indicesDashboard.state.loading ? "Loading index snapshot…" : "Index snapshot unavailable";
-  const metricData = metricsDashboard.state.data;
-  $("#home-metrics-status").textContent = metricData
-    ? `${metricData.metrics.filter(p => p.status === 'current').length}/5 refreshed · Observation dates vary`
-    : metricsDashboard.state.loading ? 'Loading metrics…' : 'Metrics unavailable';
   if (home) renderHomeSummary();
   if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
   revealDestination();
