@@ -3,20 +3,20 @@
   "startedAt": "2026-11-15T10:04:55+09:00",
   "markets": {
     "kospi": {
-      "asOf": "2026-12-29",
-      "snapshotAt": "2026-12-29T21:00:00+09:00"
+      "asOf": "2026-12-30",
+      "snapshotAt": "2026-12-30T21:00:00+09:00"
     },
     "us": {
       "asOf": "2026-12-29",
       "snapshotAt": "2026-12-30T07:00:00+09:00"
     },
     "japan": {
-      "asOf": "2026-12-29",
-      "snapshotAt": "2026-12-29T21:00:00+09:00"
+      "asOf": "2026-12-30",
+      "snapshotAt": "2026-12-30T21:00:00+09:00"
     },
     "hk": {
-      "asOf": "2026-12-29",
-      "snapshotAt": "2026-12-29T21:00:00+09:00"
+      "asOf": "2026-12-30",
+      "snapshotAt": "2026-12-30T21:00:00+09:00"
     }
   },
   "episodes": [
@@ -3513,7 +3513,7 @@
       "name": "세아제강지주",
       "foundDate": "2026-12-24",
       "status": "active",
-      "survivedSessions": 2,
+      "survivedSessions": 3,
       "history": [
         {
           "date": "2026-12-24",
@@ -3526,6 +3526,10 @@
         {
           "date": "2026-12-29",
           "close": 129800.0
+        },
+        {
+          "date": "2026-12-30",
+          "close": 129900.0
         }
       ]
     },
@@ -3577,14 +3581,20 @@
       "ticker": "010060",
       "name": "OCI홀딩스",
       "foundDate": "2026-12-29",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-29",
           "close": 234000.0
+        },
+        {
+          "date": "2026-12-30",
+          "close": 233500.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-30",
+      "completedAsOf": "2026-12-30"
     },
     {
       "id": "kospi:009830:2026-12-29",
@@ -3593,11 +3603,15 @@
       "name": "한화솔루션",
       "foundDate": "2026-12-29",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-29",
           "close": 27200.0
+        },
+        {
+          "date": "2026-12-30",
+          "close": 27300.0
         }
       ]
     },
@@ -3607,14 +3621,20 @@
       "ticker": "112610",
       "name": "씨에스윈드",
       "foundDate": "2026-12-29",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-29",
           "close": 47550.0
+        },
+        {
+          "date": "2026-12-30",
+          "close": 47200.0
         }
-      ]
+      ],
+      "endedDate": "2026-12-30",
+      "completedAsOf": "2026-12-30"
     },
     {
       "id": "kospi:011780:2026-12-29",
@@ -3623,11 +3643,15 @@
       "name": "금호석유화학",
       "foundDate": "2026-12-29",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-29",
           "close": 115100.0
+        },
+        {
+          "date": "2026-12-30",
+          "close": 116100.0
         }
       ]
     },
@@ -3638,15 +3662,64 @@
       "name": "에코프로머티",
       "foundDate": "2026-12-29",
       "status": "active",
-      "survivedSessions": 0,
+      "survivedSessions": 1,
       "history": [
         {
           "date": "2026-12-29",
           "close": 33650.0
+        },
+        {
+          "date": "2026-12-30",
+          "close": 39850.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:272210:2026-12-30",
+      "market": "kospi",
+      "ticker": "272210",
+      "name": "한화시스템",
+      "foundDate": "2026-12-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-30",
+          "close": 81300.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:006110:2026-12-30",
+      "market": "kospi",
+      "ticker": "006110",
+      "name": "삼아알미늄",
+      "foundDate": "2026-12-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-30",
+          "close": 63300.0
+        }
+      ]
+    },
+    {
+      "id": "kospi:207940:2026-12-30",
+      "market": "kospi",
+      "ticker": "207940",
+      "name": "삼성바이오로직스",
+      "foundDate": "2026-12-30",
+      "status": "active",
+      "survivedSessions": 0,
+      "history": [
+        {
+          "date": "2026-12-30",
+          "close": 1591000.0
         }
       ]
     }
   ],
-  "snapshotAt": "2026-12-30T07:00:00+09:00",
-  "generatedAt": "2026-12-30T10:57:25+09:00"
+  "snapshotAt": "2026-12-30T21:00:00+09:00",
+  "generatedAt": "2026-12-30T21:01:38+09:00"
 }

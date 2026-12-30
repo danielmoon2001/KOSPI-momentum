@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "assetClass": "equity-indices",
   "priceBasis": "price-index",
-  "source": "Yahoo Finance / official KRX, Nikkei and Hang Seng gap repairs",
-  "snapshotAt": "2026-12-30T07:00:00+09:00",
-  "generatedAt": "2026-12-30T10:57:27+09:00",
+  "source": "Yahoo Finance",
+  "snapshotAt": "2026-12-30T21:00:00+09:00",
+  "generatedAt": "2026-12-30T21:02:12+09:00",
   "asOf": "2026-12-29",
   "indices": [
     {
@@ -16,7 +16,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-01-04",
@@ -26600,15 +26600,13 @@
         },
         {
           "date": "2026-12-29",
-          "close": 5238.44
+          "close": 5238.439941
+        },
+        {
+          "date": "2026-12-30",
+          "close": 5177.799805
         }
-      ],
-      "officialRepairs": {
-        "source": "KRX index 1001",
-        "dates": [
-          "2026-12-29"
-        ]
-      }
+      ]
     },
     {
       "code": "kosdaq",
@@ -26619,7 +26617,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-10-16",
@@ -52447,15 +52445,13 @@
         },
         {
           "date": "2026-12-29",
-          "close": 761.8
+          "close": 761.799988
+        },
+        {
+          "date": "2026-12-30",
+          "close": 779.109985
         }
-      ],
-      "officialRepairs": {
-        "source": "KRX index 2001",
-        "dates": [
-          "2026-12-29"
-        ]
-      }
+      ]
     },
     {
       "code": "sp500",
@@ -133948,7 +133944,7 @@
         },
         {
           "date": "2026-12-29",
-          "close": 24936.332031
+          "close": 24936.330078
         }
       ]
     },
@@ -161126,7 +161122,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-01-04",
@@ -187566,15 +187562,13 @@
         },
         {
           "date": "2026-12-29",
-          "close": 60755.81
+          "close": 60755.808594
+        },
+        {
+          "date": "2026-12-30",
+          "close": 61060.460938
         }
-      ],
-      "officialRepairs": {
-        "source": "Nikkei official daily CSV",
-        "dates": [
-          "2026-12-29"
-        ]
-      }
+      ]
     },
     {
       "code": "hangseng",
@@ -187585,7 +187579,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-01-03",
@@ -214189,15 +214183,13 @@
         },
         {
           "date": "2026-12-29",
-          "close": 22496.09
+          "close": 22496.089844
+        },
+        {
+          "date": "2026-12-30",
+          "close": 22723.810547
         }
-      ],
-      "officialRepairs": {
-        "source": "Hang Seng official daily history",
-        "dates": [
-          "2026-12-29"
-        ]
-      }
+      ]
     },
     {
       "code": "hscei",
@@ -214208,7 +214200,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "history": [
         {
           "date": "2000-01-03",
@@ -240812,15 +240804,13 @@
         },
         {
           "date": "2026-12-29",
-          "close": 7646.54
+          "close": 7646.540039
+        },
+        {
+          "date": "2026-12-30",
+          "close": 7732.120117
         }
-      ],
-      "officialRepairs": {
-        "source": "Hang Seng official daily history",
-        "dates": [
-          "2026-12-29"
-        ]
-      }
+      ]
     }
   ]
 }
