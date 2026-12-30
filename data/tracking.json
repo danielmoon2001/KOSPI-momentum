@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-29T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-28",
-      "snapshotAt": "2026-12-29T21:00:00+09:00"
+      "asOf": "2026-12-29",
+      "snapshotAt": "2026-12-30T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-29",
@@ -2910,7 +2910,7 @@
       "ticker": "MCHP",
       "name": "Microchip Technology Incorporated",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 5,
       "history": [
         {
@@ -2936,8 +2936,14 @@
         {
           "date": "2026-12-28",
           "close": 68.04
+        },
+        {
+          "date": "2026-12-29",
+          "close": 67.37
         }
-      ]
+      ],
+      "endedDate": "2026-12-29",
+      "completedAsOf": "2026-12-29"
     },
     {
       "id": "us:ADI:2026-12-18",
@@ -2971,7 +2977,7 @@
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-18",
       "status": "active",
-      "survivedSessions": 5,
+      "survivedSessions": 6,
       "history": [
         {
           "date": "2026-12-18",
@@ -2996,6 +3002,10 @@
         {
           "date": "2026-12-28",
           "close": 202.79
+        },
+        {
+          "date": "2026-12-29",
+          "close": 208.01
         }
       ]
     },
@@ -3637,6 +3647,6 @@
       ]
     }
   ],
-  "snapshotAt": "2026-12-29T21:00:00+09:00",
-  "generatedAt": "2026-12-30T10:51:08+09:00"
+  "snapshotAt": "2026-12-30T07:00:00+09:00",
+  "generatedAt": "2026-12-30T10:57:25+09:00"
 }
