@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "assetClass": "equity-indices",
   "priceBasis": "price-index",
-  "source": "Yahoo Finance",
-  "snapshotAt": "2026-12-26T07:00:00+09:00",
-  "generatedAt": "2026-12-26T10:23:04+09:00",
-  "asOf": "2026-12-22",
+  "source": "Yahoo Finance / official KRX, Nikkei and Hang Seng gap repairs",
+  "snapshotAt": "2026-12-29T21:00:00+09:00",
+  "generatedAt": "2026-12-30T10:52:13+09:00",
+  "asOf": "2026-12-28",
   "indices": [
     {
       "code": "kospi",
@@ -16,7 +16,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-29",
       "history": [
         {
           "date": "2000-01-04",
@@ -26585,8 +26585,30 @@
         {
           "date": "2026-12-22",
           "close": 5173.410156
+        },
+        {
+          "date": "2026-12-23",
+          "close": 5223.439941
+        },
+        {
+          "date": "2026-12-24",
+          "close": 5246.430176
+        },
+        {
+          "date": "2026-12-28",
+          "close": 5139.089844
+        },
+        {
+          "date": "2026-12-29",
+          "close": 5238.44
         }
-      ]
+      ],
+      "officialRepairs": {
+        "source": "KRX index 1001",
+        "dates": [
+          "2026-12-29"
+        ]
+      }
     },
     {
       "code": "kosdaq",
@@ -26597,7 +26619,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-29",
       "history": [
         {
           "date": "2000-10-16",
@@ -52410,8 +52432,30 @@
         {
           "date": "2026-12-22",
           "close": 744.27002
+        },
+        {
+          "date": "2026-12-23",
+          "close": 740.530029
+        },
+        {
+          "date": "2026-12-24",
+          "close": 737.22998
+        },
+        {
+          "date": "2026-12-28",
+          "close": 737.700012
+        },
+        {
+          "date": "2026-12-29",
+          "close": 761.8
         }
-      ]
+      ],
+      "officialRepairs": {
+        "source": "KRX index 2001",
+        "dates": [
+          "2026-12-29"
+        ]
+      }
     },
     {
       "code": "sp500",
@@ -52422,7 +52466,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "history": [
         {
           "date": "2000-01-03",
@@ -79567,6 +79611,10 @@
         {
           "date": "2026-12-24",
           "close": 7430.930176
+        },
+        {
+          "date": "2026-12-28",
+          "close": 7418.970215
         }
       ]
     },
@@ -79579,7 +79627,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "history": [
         {
           "date": "2000-01-03",
@@ -106723,7 +106771,11 @@
         },
         {
           "date": "2026-12-24",
-          "close": 28003.511719
+          "close": 28003.509766
+        },
+        {
+          "date": "2026-12-28",
+          "close": 27924.630859
         }
       ]
     },
@@ -106736,7 +106788,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "history": [
         {
           "date": "2000-01-03",
@@ -133881,6 +133933,10 @@
         {
           "date": "2026-12-24",
           "close": 25187.150391
+        },
+        {
+          "date": "2026-12-28",
+          "close": 25090.630859
         }
       ]
     },
@@ -133893,7 +133949,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "history": [
         {
           "date": "2000-01-03",
@@ -161038,6 +161094,10 @@
         {
           "date": "2026-12-24",
           "close": 50539.148438
+        },
+        {
+          "date": "2026-12-28",
+          "close": 50481.921875
         }
       ]
     },
@@ -161050,7 +161110,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-29",
       "history": [
         {
           "date": "2000-01-04",
@@ -187471,8 +187531,34 @@
         {
           "date": "2026-12-22",
           "close": 61013.601562
+        },
+        {
+          "date": "2026-12-23",
+          "close": 60196.628906
+        },
+        {
+          "date": "2026-12-24",
+          "close": 60615.390625
+        },
+        {
+          "date": "2026-12-25",
+          "close": 60245.039062
+        },
+        {
+          "date": "2026-12-28",
+          "close": 59947.269531
+        },
+        {
+          "date": "2026-12-29",
+          "close": 60755.81
         }
-      ]
+      ],
+      "officialRepairs": {
+        "source": "Nikkei official daily CSV",
+        "dates": [
+          "2026-12-29"
+        ]
+      }
     },
     {
       "code": "hangseng",
@@ -187483,7 +187569,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-29",
       "history": [
         {
           "date": "2000-01-03",
@@ -214072,8 +214158,30 @@
         {
           "date": "2026-12-22",
           "close": 22230.679688
+        },
+        {
+          "date": "2026-12-23",
+          "close": 22593.490234
+        },
+        {
+          "date": "2026-12-24",
+          "close": 22697.410156
+        },
+        {
+          "date": "2026-12-28",
+          "close": 22383.550781
+        },
+        {
+          "date": "2026-12-29",
+          "close": 22496.09
         }
-      ]
+      ],
+      "officialRepairs": {
+        "source": "Hang Seng official daily history",
+        "dates": [
+          "2026-12-29"
+        ]
+      }
     },
     {
       "code": "hscei",
@@ -214084,7 +214192,7 @@
       "unit": "Index points",
       "pricePrefix": "",
       "decimals": 2,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-29",
       "history": [
         {
           "date": "2000-01-03",
@@ -240673,8 +240781,30 @@
         {
           "date": "2026-12-22",
           "close": 7581.029785
+        },
+        {
+          "date": "2026-12-23",
+          "close": 7706.27002
+        },
+        {
+          "date": "2026-12-24",
+          "close": 7748.939941
+        },
+        {
+          "date": "2026-12-28",
+          "close": 7609.850098
+        },
+        {
+          "date": "2026-12-29",
+          "close": 7646.54
         }
-      ]
+      ],
+      "officialRepairs": {
+        "source": "Hang Seng official daily history",
+        "dates": [
+          "2026-12-29"
+        ]
+      }
     }
   ]
 }

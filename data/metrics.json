@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
-  "snapshotAt": "2026-12-26T07:00:00+09:00",
-  "generatedAt": "2026-12-26T10:23:05+09:00",
-  "asOf": "2026-12-23",
+  "snapshotAt": "2026-12-29T21:00:00+09:00",
+  "generatedAt": "2026-12-30T10:52:16+09:00",
+  "asOf": "2026-12-24",
   "metrics": [
     {
       "code": "vix",
@@ -37393,24 +37393,27 @@
         {
           "date": "2026-12-24",
           "close": 14.82
+        },
+        {
+          "date": "2026-12-28",
+          "close": 15.43
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:05+09:00",
+      "fetchedAt": "2026-12-30T10:52:16+09:00",
       "ticker": "^VIX",
       "quote": {
         "ticker": "^VIX",
-        "source": "Cboe / Yahoo Finance",
-        "interval": "1d",
-        "snapshotAt": "2026-12-26T07:00:00+09:00",
-        "attemptedAt": "2026-12-26T10:23:10+09:00",
-        "value": 14.82,
-        "observedAt": "2026-12-25T06:15:00+09:00",
-        "fetchedAt": "2026-12-26T10:23:10+09:00",
-        "status": "stale",
-        "date": "2026-12-24",
-        "fallback": "Daily close"
+        "source": "Yahoo Finance",
+        "interval": "1m",
+        "snapshotAt": "2026-12-29T21:00:00+09:00",
+        "attemptedAt": "2026-12-30T10:52:21+09:00",
+        "value": 16.02,
+        "observedAt": "2026-12-29T21:00:00+09:00",
+        "fetchedAt": "2026-12-30T10:52:21+09:00",
+        "status": "current",
+        "date": "2026-12-29"
       }
     },
     {
@@ -61276,11 +61279,15 @@
         {
           "date": "2026-12-24",
           "close": 82.730003
+        },
+        {
+          "date": "2026-12-28",
+          "close": 88.690002
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:05+09:00"
+      "fetchedAt": "2026-12-30T10:52:16+09:00"
     },
     {
       "code": "putcall",
@@ -61637,11 +61644,15 @@
         {
           "date": "2026-12-24",
           "close": 0.61
+        },
+        {
+          "date": "2026-12-28",
+          "close": 0.85
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:05+09:00"
+      "fetchedAt": "2026-12-30T10:52:16+09:00"
     },
     {
       "code": "hy_oas",
@@ -61651,22 +61662,6 @@
       "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "lagDays": 2,
       "history": [
-        {
-          "date": "2023-12-26",
-          "close": 3.37
-        },
-        {
-          "date": "2023-12-27",
-          "close": 3.34
-        },
-        {
-          "date": "2023-12-28",
-          "close": 3.32
-        },
-        {
-          "date": "2023-12-29",
-          "close": 3.34
-        },
         {
           "date": "2023-12-31",
           "close": 3.39
@@ -64794,11 +64789,15 @@
         {
           "date": "2026-12-23",
           "close": 3.55
+        },
+        {
+          "date": "2026-12-24",
+          "close": 3.53
         }
       ],
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:05+09:00"
+      "fetchedAt": "2026-12-30T10:52:16+09:00"
     },
     {
       "code": "feargreed",
@@ -70738,14 +70737,17 @@
         },
         {
           "date": "2026-12-24",
-          "close": 54.285714
+          "close": 52.4
+        },
+        {
+          "date": "2026-12-28",
+          "close": 50.714286
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:05+09:00"
+      "fetchedAt": "2026-12-30T10:52:16+09:00"
     }
   ],
-  "refreshVersion": 2,
-  "morningSnapshotAt": "2026-12-26T07:00:00+09:00"
+  "refreshVersion": 2
 }

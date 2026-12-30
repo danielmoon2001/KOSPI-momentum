@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "assetClass": "government-rates",
-  "snapshotAt": "2026-12-26T07:00:00+09:00",
-  "generatedAt": "2026-12-26T10:23:25+09:00",
+  "snapshotAt": "2026-12-29T21:00:00+09:00",
+  "generatedAt": "2026-12-30T10:51:58+09:00",
   "source": "BOK ECOS · Federal Reserve / FRED",
   "rates": [
     {
@@ -16,22 +16,6 @@
       "source": "BOK ECOS",
       "sourceUrl": "https://ecos.bok.or.kr/",
       "history": [
-        {
-          "date": "2026-11-14",
-          "close": 3.0
-        },
-        {
-          "date": "2026-11-15",
-          "close": 3.0
-        },
-        {
-          "date": "2026-11-16",
-          "close": 3.0
-        },
-        {
-          "date": "2026-11-17",
-          "close": 3.0
-        },
         {
           "date": "2026-11-18",
           "close": 3.0
@@ -175,11 +159,27 @@
         {
           "date": "2026-12-23",
           "close": 3.25
+        },
+        {
+          "date": "2026-12-24",
+          "close": 3.25
+        },
+        {
+          "date": "2026-12-25",
+          "close": 3.25
+        },
+        {
+          "date": "2026-12-26",
+          "close": 3.25
+        },
+        {
+          "date": "2026-12-27",
+          "close": 3.25
         }
       ],
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-27",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "kr-2y",
@@ -319,11 +319,19 @@
         {
           "date": "2026-12-24",
           "close": 3.563
+        },
+        {
+          "date": "2026-12-28",
+          "close": 3.566
+        },
+        {
+          "date": "2026-12-29",
+          "close": 3.615
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-29",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "kr-3y",
@@ -463,11 +471,19 @@
         {
           "date": "2026-12-24",
           "close": 3.456
+        },
+        {
+          "date": "2026-12-28",
+          "close": 3.47
+        },
+        {
+          "date": "2026-12-29",
+          "close": 3.511
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-29",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "kr-5y",
@@ -607,11 +623,19 @@
         {
           "date": "2026-12-24",
           "close": 3.543
+        },
+        {
+          "date": "2026-12-28",
+          "close": 3.537
+        },
+        {
+          "date": "2026-12-29",
+          "close": 3.593
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-29",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "kr-10y",
@@ -754,7 +778,7 @@
         }
       ],
       "asOf": "2026-12-24",
-      "status": "current",
+      "status": "stale",
       "fetchedAt": "2026-12-26T10:23:11+09:00"
     },
     {
@@ -895,11 +919,19 @@
         {
           "date": "2026-12-24",
           "close": 3.87
+        },
+        {
+          "date": "2026-12-28",
+          "close": 3.876
+        },
+        {
+          "date": "2026-12-29",
+          "close": 3.95
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-29",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "kr-30y",
@@ -1039,11 +1071,19 @@
         {
           "date": "2026-12-24",
           "close": 3.853
+        },
+        {
+          "date": "2026-12-28",
+          "close": 3.865
+        },
+        {
+          "date": "2026-12-29",
+          "close": 3.964
         }
       ],
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-29",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "ffr-lower",
@@ -1057,18 +1097,6 @@
       "sourceUrl": "https://fred.stlouisfed.org/series/DFEDTARL",
       "history": [
         {
-          "date": "2026-11-16",
-          "close": 3.75
-        },
-        {
-          "date": "2026-11-17",
-          "close": 3.75
-        },
-        {
-          "date": "2026-11-18",
-          "close": 3.75
-        },
-        {
           "date": "2026-11-19",
           "close": 3.75
         },
@@ -1215,11 +1243,23 @@
         {
           "date": "2026-12-25",
           "close": 4.0
+        },
+        {
+          "date": "2026-12-26",
+          "close": 4.0
+        },
+        {
+          "date": "2026-12-27",
+          "close": 4.0
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4.0
         }
       ],
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "ffr-upper",
@@ -1233,18 +1273,6 @@
       "sourceUrl": "https://fred.stlouisfed.org/series/DFEDTARU",
       "history": [
         {
-          "date": "2026-11-16",
-          "close": 4.0
-        },
-        {
-          "date": "2026-11-17",
-          "close": 4.0
-        },
-        {
-          "date": "2026-11-18",
-          "close": 4.0
-        },
-        {
           "date": "2026-11-19",
           "close": 4.0
         },
@@ -1391,11 +1419,23 @@
         {
           "date": "2026-12-25",
           "close": 4.25
+        },
+        {
+          "date": "2026-12-26",
+          "close": 4.25
+        },
+        {
+          "date": "2026-12-27",
+          "close": 4.25
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4.25
         }
       ],
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "effr",
@@ -1408,26 +1448,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DFF",
       "history": [
-        {
-          "date": "2026-11-13",
-          "close": 3.88
-        },
-        {
-          "date": "2026-11-14",
-          "close": 3.88
-        },
-        {
-          "date": "2026-11-15",
-          "close": 3.88
-        },
-        {
-          "date": "2026-11-16",
-          "close": 3.88
-        },
-        {
-          "date": "2026-11-17",
-          "close": 3.88
-        },
         {
           "date": "2026-11-18",
           "close": 3.88
@@ -1567,11 +1587,31 @@
         {
           "date": "2026-12-22",
           "close": 4.14
+        },
+        {
+          "date": "2026-12-23",
+          "close": 4.14
+        },
+        {
+          "date": "2026-12-24",
+          "close": 4.14
+        },
+        {
+          "date": "2026-12-25",
+          "close": 4.14
+        },
+        {
+          "date": "2026-12-26",
+          "close": 4.14
+        },
+        {
+          "date": "2026-12-27",
+          "close": 4.14
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-27",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-3m",
@@ -1584,18 +1624,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS3MO",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 4.22
-        },
-        {
-          "date": "2026-10-27",
-          "close": 4.22
-        },
-        {
-          "date": "2026-10-28",
-          "close": 4.18
-        },
         {
           "date": "2026-10-29",
           "close": 4.18
@@ -1743,11 +1771,23 @@
         {
           "date": "2026-12-22",
           "close": 4.45
+        },
+        {
+          "date": "2026-12-23",
+          "close": 4.46
+        },
+        {
+          "date": "2026-12-24",
+          "close": 4.46
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4.5
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-1y",
@@ -1760,18 +1800,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS1",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 4.47
-        },
-        {
-          "date": "2026-10-27",
-          "close": 4.5
-        },
-        {
-          "date": "2026-10-28",
-          "close": 4.47
-        },
         {
           "date": "2026-10-29",
           "close": 4.42
@@ -1919,11 +1947,23 @@
         {
           "date": "2026-12-22",
           "close": 4.74
+        },
+        {
+          "date": "2026-12-23",
+          "close": 4.75
+        },
+        {
+          "date": "2026-12-24",
+          "close": 4.77
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4.75
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-2y",
@@ -1936,18 +1976,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 4.68
-        },
-        {
-          "date": "2026-10-27",
-          "close": 4.7
-        },
-        {
-          "date": "2026-10-28",
-          "close": 4.67
-        },
         {
           "date": "2026-10-29",
           "close": 4.61
@@ -2095,11 +2123,23 @@
         {
           "date": "2026-12-22",
           "close": 4.85
+        },
+        {
+          "date": "2026-12-23",
+          "close": 4.86
+        },
+        {
+          "date": "2026-12-24",
+          "close": 4.85
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4.85
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-5y",
@@ -2112,18 +2152,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS5",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 4.84
-        },
-        {
-          "date": "2026-10-27",
-          "close": 4.82
-        },
-        {
-          "date": "2026-10-28",
-          "close": 4.85
-        },
         {
           "date": "2026-10-29",
           "close": 4.78
@@ -2271,11 +2299,23 @@
         {
           "date": "2026-12-22",
           "close": 4.86
+        },
+        {
+          "date": "2026-12-23",
+          "close": 4.87
+        },
+        {
+          "date": "2026-12-24",
+          "close": 4.86
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4.87
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-10y",
@@ -2288,18 +2328,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 5.0
-        },
-        {
-          "date": "2026-10-27",
-          "close": 4.99
-        },
-        {
-          "date": "2026-10-28",
-          "close": 5.05
-        },
         {
           "date": "2026-10-29",
           "close": 4.98
@@ -2447,11 +2475,23 @@
         {
           "date": "2026-12-22",
           "close": 5.02
+        },
+        {
+          "date": "2026-12-23",
+          "close": 5.03
+        },
+        {
+          "date": "2026-12-24",
+          "close": 5.04
+        },
+        {
+          "date": "2026-12-28",
+          "close": 5.04
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-20y",
@@ -2464,18 +2504,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS20",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 5.35
-        },
-        {
-          "date": "2026-10-27",
-          "close": 5.34
-        },
-        {
-          "date": "2026-10-28",
-          "close": 5.41
-        },
         {
           "date": "2026-10-29",
           "close": 5.35
@@ -2623,11 +2651,23 @@
         {
           "date": "2026-12-22",
           "close": 5.44
+        },
+        {
+          "date": "2026-12-23",
+          "close": 5.45
+        },
+        {
+          "date": "2026-12-24",
+          "close": 5.46
+        },
+        {
+          "date": "2026-12-28",
+          "close": 5.47
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     },
     {
       "code": "us-30y",
@@ -2640,18 +2680,6 @@
       "source": "Federal Reserve / FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS30",
       "history": [
-        {
-          "date": "2026-10-26",
-          "close": 5.31
-        },
-        {
-          "date": "2026-10-27",
-          "close": 5.3
-        },
-        {
-          "date": "2026-10-28",
-          "close": 5.37
-        },
         {
           "date": "2026-10-29",
           "close": 5.32
@@ -2799,12 +2827,24 @@
         {
           "date": "2026-12-22",
           "close": 5.41
+        },
+        {
+          "date": "2026-12-23",
+          "close": 5.42
+        },
+        {
+          "date": "2026-12-24",
+          "close": 5.43
+        },
+        {
+          "date": "2026-12-28",
+          "close": 5.44
         }
       ],
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-28",
       "status": "current",
-      "fetchedAt": "2026-12-26T10:23:11+09:00"
+      "fetchedAt": "2026-12-30T10:51:36+09:00"
     }
   ],
-  "asOf": "2026-12-22"
+  "asOf": "2026-12-24"
 }
