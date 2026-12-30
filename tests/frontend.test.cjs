@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const source = ['fx-analysis.js', 'history-dashboard.js', 'fx.js', 'commodities.js', 'bond-rates.js', 'crypto-bonds.js', 'indices.js', 'metrics.js', 'home.js', 'script.js'].map(file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
+const source = ['fx-analysis.js', 'history-dashboard.js', 'fx.js', 'commodities.js', 'bond-rates.js', 'crypto-bonds.js', 'indices.js', 'metrics.js', 'sectors.js', 'home.js', 'script.js'].map(file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
 const settle = () => new Promise(resolve => setImmediate(resolve));
 const sessionDate = new Intl.DateTimeFormat(undefined, {
   year: 'numeric', month: 'short', day: 'numeric'
@@ -1048,4 +1048,73 @@ test('quick ranges and the full menu share one selection per chart', async () =>
   assert.ok(buttons.every(b => b['aria-pressed'] === 'false'));
   handlers.click({target:buttons[0]});
   assert.equal(p.node('.range-more span').textContent,'');
+});
+
+function sectorFixture(p) {
+  const data = {schemaVersion:1, priceBasis:'rebased-close',generatedAt:'2026-12-29T21:01:00+09:00',markets:{}};
+  for (const [country,spec] of Object.entries(p.evaluate('sectorMarkets'))) {
+    const funds = {};
+    spec.funds.forEach(([code],i) => {
+      funds[code] = [100, i===0 ? 80 : 100, [88,94,98,92,90,87,82,81,85,90,90][i]];
+    });
+    data.markets[country] = {status:'current',dates:['2026-11-02','2026-12-01','2026-12-29'],
+      benchmark:[100,100,90], funds};
+  }
+  return data;
+}
+
+test('Sectors has 22 independent two-line charts, anchored to the selected range',async()=>{
+  const p=page('#sectors/XLC');
+  respond(p,'data/sectors.json',sectorFixture(p));await settle();
+  const html=p.node('#sectors-content').innerHTML;
+  assert.equal((html.match(/<article /g)||[]).length,22);
+  assert.equal((html.match(/<polyline /g)||[]).length,44);
+  assert.equal((html.match(/stroke-dasharray/g)||[]).length,22);
+  assert.equal(p.node('#nav-sectors')['aria-current'],'page');
+  assert.equal(p.node('#sectors-card-XLC').scrolls,1);
+  assert.match(html,/\+10.00%.*\+20.00 pp.*Outperforming/s);
+  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLC").history[0].relative'),0);
+  p.evaluate('sectorDashboard.selections.set("XLC",{range:"MAX",days:30,start:"2026-11-02",end:"2026-12-29"}); sectorDashboard.render()');
+  assert.match(p.node('#sectors-content').innerHTML,/-12.00%.*-2.00 pp.*Underperforming/s);
+  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLY").history.length'),2);
+  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLC").history.length'),3);
+  assert.doesNotMatch(html,/NaN|undefined|Infinity/);
+});
+
+test('Home keeps top three on each side of the benchmark, excludes ties and transfers the shared range',async()=>{
+  const p=page('#home'),data=sectorFixture(p);
+  data.markets.KR.status='stale';
+  respond(p,'data/sectors.json',data);await settle();
+  const cards=()=>p.node('#sector-leaders').innerHTML;
+  const codes=()=>[...cards().matchAll(/data-sector="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal((cards().match(/<article /g)||[]).length,4);
+  assert.deepEqual(codes().slice(0,6),['XLC','XLP','XLY','XLB','XLI','XLRE']);
+  assert.match(cards(),/KR winners.*Delayed/s);
+  assert.match(cards(),/XLP.*\+8.00 pp.*ETF -2.00%/s);
+  assert.ok(!codes().includes('XLF'));
+  p.evaluate('sectorDashboard.selections.set("summary",{range:"MAX",days:30});sectorDashboard.renderSummary()');
+  assert.deepEqual(codes().slice(0,3),['XLP','XLY','XLE']);
+  p.node('#sector-leaders').handlers.click({target:{closest:()=>({dataset:{sector:'XLY'}})}});
+  p.go('#sectors/XLY');
+  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLY").history.length'),3);
+  p.evaluate('sectorDashboard.selections.set("summary",{range:"dates",start:"2026-12-25",end:"2026-12-29"})');
+  p.go('#home');
+  assert.match(cards(),/Select at least two sessions/);
+  assert.equal(codes().length,0);
+});
+
+test('Insufficient or invalid sector data never becomes a winner',async()=>{
+  const p=page('#home'),data=sectorFixture(p);
+  for(const series of Object.values(data.markets.US.funds)) series[2]=90;
+  data.markets.US.funds.XLC=[100,100,91];
+  respond(p,'data/sectors.json',data);await settle();
+  const html=p.node('#sector-leaders').innerHTML.split('KR winners')[0];
+  assert.equal((html.match(/data-sector=/g)||[]).length,1);
+  assert.match(html,/None this period/);
+  const q=page('#home'),bad=sectorFixture(q);
+  bad.markets.KR.funds['139260'].pop();
+  respond(q,'data/sectors.json',bad);await settle();
+  assert.match(q.node('#sector-leaders').textContent,/unavailable/);
+  const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  assert.match(source,/class="equity-tabs".*id="nav-equities".*id="nav-downside".*id="nav-indices".*id="nav-sectors".*id="nav-fx"/s);
 });

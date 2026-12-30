@@ -21,7 +21,7 @@ function revealDestination() {
   const [route, code, extra] = pendingDestination.split('/');
   const section = route.slice(1);
   if (extra || !/^[A-Za-z0-9_-]+$/.test(code || '')
-      || !['indices','fx','commodities','crypto','bonds','metrics'].includes(section)) {
+      || !['indices','sectors','fx','commodities','crypto','bonds','metrics'].includes(section)) {
     pendingDestination = null;
     return;
   }
@@ -278,7 +278,8 @@ function syncView(scroll = false) {
   const bonds = route === "#bonds";
   const indices = route === "#indices";
   const metrics = route === "#metrics";
-  const home = !down && !metrics && !equities && !fx && !commodities && !crypto && !bonds && !indices;
+  const sectors = route === "#sectors";
+  const home = !sectors && !down && !metrics && !equities && !fx && !commodities && !crypto && !bonds && !indices;
   const current = tracking ? "tracking" : key || "overview";
   for (const page of ["overview", ...Object.keys(markets), "tracking"]) {
     $(`#nav-${page}`).setAttribute("aria-current", page === current ? "page" : "false");
@@ -293,6 +294,8 @@ function syncView(scroll = false) {
   $("#nav-commodities").setAttribute("aria-current", commodities ? "page" : "false");
   $("#nav-crypto").setAttribute("aria-current", crypto ? "page" : "false");
   $("#nav-bonds").setAttribute("aria-current", bonds ? "page" : "false");
+  $("#nav-sectors").setAttribute("aria-current", sectors ? "page" : "false");
+  $("#view-sectors").style.display = sectors ? "block" : "none";
   $("#nav-indices").setAttribute("aria-current", indices ? "page" : "false");
   $("#nav-metrics").setAttribute("aria-current", metrics ? "page" : "false");
   $("#view-metrics").style.display = metrics ? "block" : "none";
@@ -311,11 +314,12 @@ function syncView(scroll = false) {
   else if (crypto) cryptoDashboard.render();
   else if (bonds) { bondsDashboard.render(); }
   else if (indices) indicesDashboard.render();
+  else if (sectors) sectorDashboard.render();
   else if (metrics) metricsDashboard.render();
   else if (tracking) renderTracking(down);
   else if (key) renderMarket(key,down);
   else {
-    const entries = [...Object.values(down ? downState : state), ...(home ? [...Object.values(downState), fxDashboard.state, commoditiesDashboard.state, cryptoDashboard.state, bondsDashboard.state, indicesDashboard.state, metricsDashboard.state] : [])];
+    const entries = [...Object.values(down ? downState : state), ...(home ? [...Object.values(downState), fxDashboard.state, commoditiesDashboard.state, cryptoDashboard.state, bondsDashboard.state, indicesDashboard.state, sectorDashboard.state, metricsDashboard.state] : [])];
     const latest = entries.map((entry) => entry.data?.generatedAt).filter(Boolean).sort().at(-1);
     $("#asof").textContent = latest ? `Updated ${formatUpdated(latest, true)}`
       : entries.some((entry) => entry.loading) ? "Loading…" : "Update unavailable";
@@ -367,11 +371,12 @@ commoditiesDashboard.init();
 cryptoDashboard.init();
 bondsDashboard.init();
 indicesDashboard.init();
+sectorDashboard.init();
 
 metricsDashboard.init();
 // Recompute SVG coordinates when a phone rotates; per-chart selections survive.
 window.addEventListener('resize', () => {
-  const dashboard = [fxDashboard,commoditiesDashboard,cryptoDashboard,bondsDashboard,indicesDashboard,metricsDashboard]
+  const dashboard = [fxDashboard,commoditiesDashboard,cryptoDashboard,bondsDashboard,indicesDashboard,sectorDashboard,metricsDashboard]
     .find(d => `#${d.config.id}` === currentRoute());
   if (dashboard?.state.data) dashboard.render();
   if (currentRoute() === '#tracking' && trackingState.data) renderTracking();

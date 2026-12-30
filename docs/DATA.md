@@ -242,3 +242,22 @@ instrument. Home uses those values and actual timestamps, without a daily-change
 comparison. Charts/indicators remain daily; exact-date views remain historical.
 See [ASSET-QUOTES.md](ASSET-QUOTES.md) for the complete additive contract.
 Older morningQuote payloads remain readable for compatibility.
+
+## Sector performance
+
+`data/sectors.json` contains two aligned market histories. Each series starts
+at 100. Corresponding positions in `dates`, `benchmark` and each ticker's
+`funds` array refer to the same completed session. US ETFs use S&P 500
+price returns (Yahoo Finance) and Korean ETFs use KOSPI 200 (KRX, 1028).
+TIGER returns use ETF closing prices. Distributions are excluded.
+
+For the selected window, the solid line is 100 × (ETF level / first ETF level − 1).
+The dashed line subtracts the equivalent benchmark return in percentage points.
+The final difference determines the label. Ties are unmarked. Home shows up to
+three positive and three negative differences per market, largest magnitude first.
+Fewer than two observations gives no result. A 1D window uses two closes.
+Other presets use the same calendar windows as the history charts.
+
+The morning update refreshes US prices. The evening run adds Korean prices
+and can recover a delayed US session. If a source fails, the previous market
+is retained as a unit and marked delayed. The displayed dates show coverage.

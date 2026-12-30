@@ -73,6 +73,7 @@ class HistoryDashboard {
     const {scale: units, prefix, decimals, unitLabel} = view;
     const number = value => historyNumber(value, decimals);
     const series = [{label:view.valueLabel || 'Close',key:'close',color:'#245db1'}];
+    if (view.relative) series.push({label:'vs '+view.relative+' (pp)',key:'relative',color:'#a36124',dash:true});
     if (this.settings.averages) series.push({label:`SMA ${this.settings.fast}`,key:'fast',color:'#ad5135'}, {label:`SMA ${this.settings.slow}`,key:'slow',color:'#6a4da2'});
     if (this.settings.bands) series.push({label:'Support',key:'support',color:'#24765c',dash:true}, {label:'Resistance',key:'resistance',color:'#a53e70',dash:true});
     const values = series.flatMap(line => history.filter(p => p[line.key] !== null).map(p => p[line.key] * units));
@@ -88,13 +89,14 @@ class HistoryDashboard {
     const top = mobile ? 10 : 20, bottom = height - 40;
     const x = date => left + (Date.parse(date) - first) / (last - first || 1) * (right - left);
     const y = value => top + (high - value * units) / (high - low) * (bottom - top);
+    const zero = view.relative ? `<line x1="${left}" x2="${right}" y1="${y(0)}" y2="${y(0)}" stroke="#969ca4" stroke-width="1"/>` : '';
     const ticks = [0,1,2,3,4].map(i => {
       const value = low + (high - low) * i / 4, position = y(value / units);
       return `<line x1="${left}" y1="${position}" x2="${right}" y2="${position}" class="fx-gridline"/><text x="${left - 6}" y="${position + 4}" text-anchor="end">${mobile ? new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(value) : number(value)}</text>`;
     }).join('');
     const lines = series.map(line => `<polyline fill="none" stroke="${line.color}" stroke-width="${line.key === 'close' ? 2 : 1.4}" ${line.dash ? 'stroke-dasharray="4 3"' : ''} points="${history.filter(p => p[line.key] !== null).map(p => `${x(p.date)},${y(p[line.key])}`).join(' ')}"/>`).join('');
     const step = Math.max(1, Math.ceil(history.length / 150));
-    const hover = history.filter((p,i) => i % step === 0 || i === history.length - 1).map(p => `<circle cx="${x(p.date)}" cy="${y(p.close)}" r="5" class="fx-point"><title>${p.date}${p.snapshot ? ' · Snapshot '+escapeHTML(p.observedAt) : ''} · ${escapeHTML(prefix)}${number(p.close * units)}</title></circle>`).join('');
+    const hover = history.filter((p,i) => i % step === 0 || i === history.length - 1).map(p => `<circle cx="${x(p.date)}" cy="${y(p.close)}" r="5" class="fx-point"><title>${p.date}${p.snapshot ? ' · Snapshot '+escapeHTML(p.observedAt) : ''} · ${escapeHTML(prefix)}${number(p.close * units)}${view.relative ? '% · ' + number(p.relative) + ' pp' : ''}</title></circle>`).join('');
     const markers = history.map(p => {
       const px = x(p.date), py = y(p.close);
       let result = '';
@@ -111,13 +113,14 @@ class HistoryDashboard {
     const dates = [...new Set(Array.from({length:count}, (_,i) =>
       new Date(first + Math.round((last-first)/86400000 * i / (count-1 || 1))*86400000).toISOString().slice(0,10)))];
     const dateTicks = dates.map((date,i) => `<text class="chart-date-tick" x="${x(date)}" y="${height-20}" text-anchor="${i===0 ? 'start' : i===dates.length-1 ? 'end' : 'middle'}"><tspan x="${x(date)}">${date.slice(5)}</tspan><tspan x="${x(date)}" dy="14">${date.slice(0,4)}</tspan></text>`).join('');
-    return `<div class="fx-chart-scroll"><svg class="fx-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily ${view.valueLabel ? 'observations' : 'closes'} (${escapeHTML(unitLabel)}). Exact values in the daily table.">${ticks}${lines}${hover}${markers}<circle cx="${x(endpoint.date)}" cy="${y(endpoint.close)}" r="2.5" fill="#245db1"/>${dateTicks}</svg></div>
-      <div class="fx-chart-key">${series.map(line => `<span><i style="background:${line.color}"></i>${line.label}</span>`).join('')}${this.settings.filter ? '<span>▲ Long · ▼ Short · ◆ Exit</span>' : ''}${this.settings.bands ? '<span>○ Channel breakout</span>' : ''}</div>`;
+    return `<div class="fx-chart-scroll"><svg class="fx-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily ${view.valueLabel ? 'observations' : 'closes'} (${escapeHTML(unitLabel)}). Exact values in the daily table.">${ticks}${zero}${lines}${hover}${markers}<circle cx="${x(endpoint.date)}" cy="${y(endpoint.close)}" r="2.5" fill="#245db1"/>${dateTicks}</svg></div>
+      <div class="fx-chart-key">${series.map(line => `<span><i style="background:${view.relative && line.dash ? `repeating-linear-gradient(90deg,${line.color} 0 4px,transparent 4px 7px)` : line.color}"></i>${line.label}</span>`).join('')}${this.settings.filter ? '<span>▲ Long · ▼ Short · ◆ Exit</span>' : ''}${this.settings.bands ? '<span>○ Channel breakout</span>' : ''}</div>`;
   }
 
   table(history, view) {
     const amount = value => value == null ? '—' : historyNumber(value * view.scale, view.decimals);
     const columns = [{label:view.valueLabel || (view.prefix ? `Close (${view.prefix})` : 'Index level'), key:'close',format:amount}];
+    if (view.relative) columns.push({label:'vs '+view.relative+' (pp)',key:'relative',format:amount});
     if (!this.config.absoluteChanges) columns.push({label:'Change',key:'change',format:historyPercent});
     if (this.settings.averages) columns.push({label:`SMA ${this.settings.fast}`,key:'fast',format:amount},{label:`SMA ${this.settings.slow}`,key:'slow',format:amount});
     if (this.settings.bands) columns.push({label:'Support',key:'support',format:amount},{label:'Resistance',key:'resistance',format:amount},{label:'Channel',key:'breakout',format:escapeHTML});
@@ -211,7 +214,7 @@ class HistoryDashboard {
 
   init() {
     const form = this.node('controls');
-    form.addEventListener('submit',event => event.preventDefault());
+    form?.addEventListener('submit',event => event.preventDefault());
     const updateSettings = () => {
       const candidate = {...this.settings};
       for (const key of ['fast','slow','channel','x','y','lookback','hold']) candidate[key] = Number(this.node(key).value);
@@ -229,12 +232,21 @@ class HistoryDashboard {
       form.addEventListener('input',updateSettings);
     }
     const content = this.node('content');
+    this.bindRanges(content, code => this.config.items(this.state.data).find(item => item.code === code),
+      (item, controls) => {
+        controls.closest('article').querySelector('.history-body').innerHTML = this.cardBody(item);
+      });
+    this.bindTables(content);
+    this.load();
+  }
+
+  bindRanges(content, lookup, render) {
     const updateRange = ({target}) => {
       const controls = target.closest('.chart-range');
       if (!controls || !this.state.data) return;
       if (target.dataset.preset) controls.querySelector('[data-field="range"]').value = target.dataset.preset;
       else if (!target.dataset.field) return;
-      const item = this.config.items(this.state.data).find(p => p.code === controls.dataset.code);
+      const item = lookup(controls.dataset.code);
       const field = key => controls.querySelector(`[data-field="${key}"]`).value;
       const selected = {range:field('range'),days:Number(field('days')),start:field('start'),end:field('end')};
       for (const button of controls.querySelectorAll('[data-preset]')) {
@@ -248,13 +260,16 @@ class HistoryDashboard {
       controls.querySelector('.chart-error').textContent = error;
       if (error) return;
       this.selections.set(item.code,selected);
-      controls.closest('article').querySelector('.history-body').innerHTML = this.cardBody(item);
+      render(item, controls);
     };
     content.addEventListener('click',event => {
       if (event.target.dataset.preset) updateRange(event);
     });
     content.addEventListener('change',updateRange);
     content.addEventListener('input',updateRange);
+  }
+
+  bindTables(content) {
     // Long histories stay inexpensive until their exact daily table is requested.
     content.addEventListener('toggle',event => {
       const code = event.target.dataset.history;
@@ -265,6 +280,5 @@ class HistoryDashboard {
       const html = this.table(history,view);
       destination.innerHTML = html.slice(html.indexOf('<div class="table-container">'),html.lastIndexOf('</details>'));
     },true);
-    this.load();
   }
 }

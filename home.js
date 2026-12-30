@@ -64,6 +64,7 @@ function renderHomeEquities(entries, tracker, down = false) {
 }
 
 function renderHomeSummary() {
+  sectorDashboard.renderSummary();
   renderHomeEquities(state, trackingState);
   renderHomeEquities(downState, downTrackingState, true);
   const sections = [

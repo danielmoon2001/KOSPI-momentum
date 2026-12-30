@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261230-ranges">
+  <link rel="stylesheet" href="style.css?v=20261230-sectors">
   <script src="fx-analysis.js?v=20261210-quixote" defer></script>
-  <script src="history-dashboard.js?v=20261230-charts" defer></script>
+  <script src="history-dashboard.js?v=20261230-sectors" defer></script>
   <script src="fx.js?v=20261210-quixote" defer></script>
   <script src="commodities.js?v=20261210-quixote" defer></script>
   <script src="bond-rates.js?v=20261210-quixote" defer></script>
   <script src="crypto-bonds.js?v=20261210-quixote" defer></script>
   <script src="indices.js?v=20261210-quixote" defer></script>
   <script src="metrics.js?v=20261210-quixote" defer></script>
-  <script src="home.js?v=20261230-charts" defer></script>
-  <script src="script.js?v=20261230-charts" defer></script>
+  <script src="sectors.js?v=20261230-sectors" defer></script>
+  <script src="home.js?v=20261230-sectors" defer></script>
+  <script src="script.js?v=20261230-sectors" defer></script>
 </head>
 <body>
   <!-- Shared navigation and last-fetch date -->
@@ -24,9 +25,12 @@
         <div class="nav-brand"><a href="#home" class="brand-link">Moon Quixote</a></div>
         <div class="nav-links" aria-label="Dashboard sections">
           <a href="#home" id="nav-home">Dashboard</a>
-          <a href="#overview" id="nav-equities">Equities</a>
-          <a href="#downside" id="nav-downside">Equities/D</a>
+          <div class="equity-tabs">
+            <a href="#overview" id="nav-equities" aria-label="Equities"><span>Equities</span><b aria-hidden="true">Eq</b></a>
+            <a href="#downside" id="nav-downside" aria-label="Equities/D"><span>Equities/D</span><b aria-hidden="true">Eq/D</b></a>
+          </div>
           <a href="#indices" id="nav-indices">Indices</a>
+          <a href="#sectors" id="nav-sectors">Sectors</a>
           <a href="#fx" id="nav-fx">FX</a>
           <a href="#commodities" id="nav-commodities">Commodities</a>
           <a href="#crypto" id="nav-crypto">Crypto</a>
@@ -129,6 +133,13 @@
           <ul id="home-crypto-summary" class="home-quotes" aria-label="Crypto summary"><li class="home-empty">Loading…</li></ul>
         </article>
       </div>
+      <section id="home-sectors" aria-label="Sector performance">
+        <div class="sector-toolbar">
+          <h2><a href="#sectors">Sectors <span aria-hidden="true">↗</span></a></h2>
+          <div id="sector-period"></div>
+        </div>
+        <div id="sector-leaders" class="dashboard-sections" aria-live="polite"></div>
+      </section>
     </div></section>
     <footer class="tile tile-parchment footer-tile"><div class="content-bound"><p>Designed by Moon Quixote.</p><p>KST · 07:00 US &amp; global · 21:00 All markets</p></div></footer>
   </main>
@@ -140,6 +151,21 @@
       <div id="metrics-content" aria-live="polite"><p class="empty-state">Loading market metrics…</p></div>
     </div></section>
     <footer class="tile tile-parchment footer-tile"><div class="content-bound"><p id="metrics-updated"></p><p>Daily observations · Publication dates vary.</p><p><a href="docs/METRICS.md">Sources &amp; methodology</a></p></div></footer>
+  </main>
+
+  <main id="view-sectors" class="page-view" style="display:none">
+    <section class="tile tile-light fx-section"><div class="content-bound">
+      <h1 class="tile-title">Sectors.</h1>
+      <div class="sector-toolbar">
+        <p class="fx-muted">ETF price return (%) and return above or below the benchmark (pp).</p>
+        <nav aria-label="Sector markets"><a href="#sectors/US">US</a><a href="#sectors/KR">Korea</a></nav>
+      </div>
+      <div id="sectors-content"><p class="empty-state">Loading sectors…</p></div>
+    </div></section>
+    <footer class="tile tile-parchment footer-tile"><div class="content-bound">
+      <p>US · SPDR vs S&amp;P 500 · 07:00 KST</p><p>Korea · TIGER vs KOSPI 200 · 21:00 KST</p>
+      <p>Yahoo Finance · KRX · ETF closing prices, excluding distributions.</p>
+    </div></footer>
   </main>
 
   <main id="view-fx" class="page-view" style="display:none">

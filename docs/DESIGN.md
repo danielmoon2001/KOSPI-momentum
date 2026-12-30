@@ -1,7 +1,7 @@
 # Current frontend conventions
 
 The source of truth is `index.html`, `style.css`, `script.js`, `home.js`, `history-dashboard.js`, `fx.js`, `commodities.js`, `crypto-bonds.js`, `bond-rates.js`, `indices.js`, and `metrics.js`. The
-dashboard has top-level Home, Equities, Equities/D, Indices, FX, Commodities, Crypto, Bonds and Metrics sections; equity subroutes retain
+dashboard has top-level Home, Equities, Equities/D, Indices, Sectors, FX, Commodities, Crypto, Bonds and Metrics sections; equity subroutes retain
 their desktop tables and thresholds. Tracking records are grouped by market.
 
 - Monochrome palette: white, parchment `#f5f5f7`, dark surface `#272729`, and ink
@@ -11,7 +11,7 @@ their desktop tables and thresholds. Tracking records are grouped by market.
   on the active route. Equity sublinks occupy a second row only in that section.
   Phones use visible, themed link grids: four columns for sections and three for
   equity pages, with a filled active tab. Navigation never opens an OS popup.
-  The Dashboard tab is desktop-only; phones have eight section tabs in two rows
+  The Dashboard tab is desktop-only; phones have eight spaces in two rows, with separate Eq and Eq/D links sharing the first space,
   and return Home using the Moon Quixote brand link.
 - The overview uses a two-column hero above 860 px and one column below it.
   Five lightweight links show the market/tracking label, arrow, and count.
@@ -78,6 +78,9 @@ behavior. Keep provider data escaped before inserting names or symbols into HTML
 Home pairs upward equity signals/tracking with Equities/D in its first desktop row,
 then equity indices with government rates. Four compact cards follow: market pulse
 (VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Home shows observation dates and warnings on the rows and omits per-card footers.
+Four additional cards cover US winners, US losers, KR winners and KR losers.
+A single period selector sets their comparison window. Each ETF row opens its
+own chart at that selection. Sectors keeps a fixed order within each country.
 The four-column grid has the first four cards
 spanning two columns. Tablet widths use two columns, and phones stack the same DOM
 order. Downside market counts and active tracking counts use their independent

@@ -22,6 +22,7 @@ backend and Windows task live outside this repository; a clone cannot fetch upda
 | #downside/kospi, /us, /japan, /hk | Four markets' downside matches |
 | #downside/tracking | Downside discoveries through the first higher close |
 | #indices | Nine major price indices across the four markets |
+| #sectors | 11 US SPDR and 11 Korean TIGER 200 ETF charts with absolute and benchmark-relative performance |
 | #fx | Eight major currencies against KRW; JPY per 100 yen |
 | #commodities | Nine futures series in their quoted USD/US-cent units |
 | #crypto | Bitcoin and Ethereum in USD |
@@ -79,7 +80,7 @@ tracking histories available on tap. Introductory copy and footer disclaimers ar
 hidden, while units, observation dates and data availability remain explicit.
 The eight mobile tabs omit Dashboard; Moon Quixote returns Home. Home includes
 separate upward/downside counts and trackers. Desktop pairs those cards, then
-indices/rates, followed by compact VIX, FX, commodity and crypto summaries.
+indices/rates, followed by VIX, FX, commodity and crypto summaries. Four sector cards show up to three winners or losers per market for a shared period. See [sector returns](docs/DATA.md#sector-performance).
 Metrics includes concise **How to read** explanations, expanded on desktop and
 collapsed on phones. See [frontend conventions](docs/DESIGN.md).
 
@@ -99,11 +100,12 @@ or a measured trading strategy. Source details: [commodities](docs/COMMODITIES.m
 | index.html, style.css, script.js | Routes, layout and equity/tracking renderer |
 | home.js | Selected latest observations and daily changes across all sections |
 | history-dashboard.js, fx-analysis.js | Shared charts, controls and calculations |
-| fx.js, commodities.js, crypto-bonds.js, bond-rates.js, indices.js, metrics.js | Section adapters and validation |
+| fx.js, commodities.js, crypto-bonds.js, bond-rates.js, indices.js, metrics.js, sectors.js | Section adapters and validation |
 | hero_image.png, .nojekyll | Static illustration and Pages configuration |
 | data/results*.json | Eight equity result files: four markets in each direction |
 | data/tracking.json, tracking-down.json | Independent persistent episodes and histories |
 | data/fx.json, commodities.json, crypto.json, bonds.json, indices.json | Five history datasets |
+| data/sectors.json | Rebased ETF and benchmark closing levels by market |
 | data/metrics.json | Five independently dated risk/sentiment series |
 | tests/frontend.test.cjs, tools/check.cjs | Self-contained offline verification |
 | .github/workflows/checks.yml | Public regression CI |
