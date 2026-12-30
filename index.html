@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moon Quixote · Asset Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=20261230-sectors">
+  <link rel="stylesheet" href="style.css?v=20261230-top5">
   <script src="fx-analysis.js?v=20261210-quixote" defer></script>
   <script src="history-dashboard.js?v=20261230-sectors" defer></script>
   <script src="fx.js?v=20261210-quixote" defer></script>
@@ -13,7 +13,7 @@
   <script src="crypto-bonds.js?v=20261210-quixote" defer></script>
   <script src="indices.js?v=20261210-quixote" defer></script>
   <script src="metrics.js?v=20261210-quixote" defer></script>
-  <script src="sectors.js?v=20261230-sectors" defer></script>
+  <script src="sectors.js?v=20261230-top5" defer></script>
   <script src="home.js?v=20261230-sectors" defer></script>
   <script src="script.js?v=20261230-sectors" defer></script>
 </head>
@@ -155,16 +155,15 @@
 
   <main id="view-sectors" class="page-view" style="display:none">
     <section class="tile tile-light fx-section"><div class="content-bound">
-      <h1 class="tile-title">Sectors.</h1>
       <div class="sector-toolbar">
-        <p class="fx-muted">ETF price return (%) and return above or below the benchmark (pp).</p>
+        <h1 class="tile-title">Sectors.</h1>
         <nav aria-label="Sector markets"><a href="#sectors/US">US</a><a href="#sectors/KR">Korea</a></nav>
       </div>
       <div id="sectors-content"><p class="empty-state">Loading sectors…</p></div>
     </div></section>
     <footer class="tile tile-parchment footer-tile"><div class="content-bound">
-      <p>US · SPDR vs S&amp;P 500 · 07:00 KST</p><p>Korea · TIGER vs KOSPI 200 · 21:00 KST</p>
-      <p>Yahoo Finance · KRX · ETF closing prices, excluding distributions.</p>
+      <p>KST · 07:00 US · 21:00 Korea</p>
+      <p>Yahoo Finance · KRX · Price returns</p>
     </div></footer>
   </main>
 

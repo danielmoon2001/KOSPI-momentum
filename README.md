@@ -29,7 +29,7 @@ backend and Windows task live outside this repository; a clone cannot fetch upda
 | #metrics | VIX, MOVE, Cboe total put/call, high-yield OAS and CNN Fear & Greed |
 | #bonds | BOK/Fed policy rates, major Korean/US Treasury yields, only |
 
-History charts start at 1M (30 calendar days). Each chart has presets, custom day
+Sector charts start at 6M (180 calendar days). Other charts start at 1M (30 calendar days). Each chart has presets, custom day
 counts and exact dates. Indicators start off; valid settings apply immediately.
 Simple moving averages, prior-close channels and percentage filter rules use the
 full available history before chart clipping. Settings are independent by section.
@@ -80,7 +80,7 @@ tracking histories available on tap. Introductory copy and footer disclaimers ar
 hidden, while units, observation dates and data availability remain explicit.
 The eight mobile tabs omit Dashboard; Moon Quixote returns Home. Home includes
 separate upward/downside counts and trackers. Desktop pairs those cards, then
-indices/rates, followed by VIX, FX, commodity and crypto summaries. Four sector cards show up to three winners or losers per market for a shared period. See [sector returns](docs/DATA.md#sector-performance).
+indices/rates, followed by VIX, FX, commodity and crypto summaries. Four cards show the five highest and lowest relative returns in each market over a shared period. See [sector returns](docs/DATA.md#sector-performance).
 Metrics includes concise **How to read** explanations, expanded on desktop and
 collapsed on phones. See [frontend conventions](docs/DESIGN.md).
 

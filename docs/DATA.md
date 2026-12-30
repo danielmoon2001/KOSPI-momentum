@@ -157,7 +157,7 @@ requires all eight pairs, at least 1,200 observations per pair and shared dates,
 history from December 1, 2003 (up to seven days of start-date tolerance), and last observations within seven calendar days of the
 eligible end date. No partial FX batch is published.
 
-The default chart range is 1M. Each chart has independent controls. Presets extend to 20Y and MAX; custom ranges accept a
+The default chart range is 1M except for Sectors (6M). Each chart has independent controls. Presets extend to 20Y and MAX; custom ranges accept a
 calendar-day lookback or inclusive exact dates within available history. 1D
 uses the latest two observations. The fetcher retains history from December 2003. All overlays start off;
 valid settings apply immediately. A partial warm-up at the very beginning
@@ -253,8 +253,10 @@ TIGER returns use ETF closing prices. Distributions are excluded.
 
 For the selected window, the solid line is 100 × (ETF level / first ETF level − 1).
 The dashed line subtracts the equivalent benchmark return in percentage points.
-The final difference determines the label. Ties are unmarked. Home shows up to
-three positive and three negative differences per market, largest magnitude first.
+Sector charts and Home comparisons start at 6M (180 calendar days).
+Home orders all eleven funds by relative return and displays the top and bottom
+five, regardless of sign. Ties use the fixed chart order. Color reflects the sign
+of the difference, independent of rank.
 Fewer than two observations gives no result. A 1D window uses two closes.
 Other presets use the same calendar windows as the history charts.
 

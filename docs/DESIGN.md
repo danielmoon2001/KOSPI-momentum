@@ -78,7 +78,7 @@ behavior. Keep provider data escaped before inserting names or symbols into HTML
 Home pairs upward equity signals/tracking with Equities/D in its first desktop row,
 then equity indices with government rates. Four compact cards follow: market pulse
 (VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Home shows observation dates and warnings on the rows and omits per-card footers.
-Four additional cards cover US winners, US losers, KR winners and KR losers.
+Four additional cards cover US Top 5, US Bottom 5, KR Top 5 and KR Bottom 5.
 A single period selector sets their comparison window. Each ETF row opens its
 own chart at that selection. Sectors keeps a fixed order within each country.
 The four-column grid has the first four cards
@@ -103,7 +103,7 @@ The five history dashboards retain the same content
 width, white surfaces, restrained typography, and compact footer. Accent colors distinguish the closing rate, two moving averages and channel
 boundaries; filter entries/exits also use different marker shapes.
 
-Each chart starts at 1M and has direct 1M, 6M and 1Y buttons. The arrow opens
+Sector charts start at 6M. Other charts start at 1M. All have direct 1M, 6M and 1Y buttons. The arrow opens
 the full list through 20Y/MAX, custom days and exact dates. On pages with
 technical controls, the disclosure follows all charts. Indicators start off
 and valid changes apply immediately.
@@ -122,7 +122,7 @@ keyboard and touch access do not depend on hovering. Chart paths retain every
 observation; only invisible hover targets are sampled for longer ranges.
 There is no external chart library, browser API key or automatic order execution.
 
-Equity indices use the shared history cards, grouped by country. Every history
+Equity indices use the shared history cards, grouped by country. Each index
 chart starts at 1M (30 calendar days), independently adjustable.
 
 Metrics shares the chart cards and range controls, with no trading-indicator form.
