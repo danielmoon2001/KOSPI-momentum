@@ -7,8 +7,8 @@
       "snapshotAt": "2026-12-31T21:00:00+09:00"
     },
     "us": {
-      "asOf": "2026-12-30",
-      "snapshotAt": "2026-12-31T07:00:00+09:00"
+      "asOf": "2026-12-31",
+      "snapshotAt": "2027-01-01T07:00:00+09:00"
     },
     "japan": {
       "asOf": "2026-12-30",
@@ -2976,7 +2976,7 @@
       "ticker": "FTNT",
       "name": "Fortinet, Inc.",
       "foundDate": "2026-12-18",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 7,
       "history": [
         {
@@ -3010,8 +3010,14 @@
         {
           "date": "2026-12-30",
           "close": 214.82
+        },
+        {
+          "date": "2026-12-31",
+          "close": 213.67
         }
-      ]
+      ],
+      "endedDate": "2026-12-31",
+      "completedAsOf": "2026-12-31"
     },
     {
       "id": "us:CDW:2026-12-18",
@@ -3729,14 +3735,20 @@
       "ticker": "OKTA",
       "name": "Okta, Inc.",
       "foundDate": "2026-12-30",
-      "status": "active",
+      "status": "ended",
       "survivedSessions": 0,
       "history": [
         {
           "date": "2026-12-30",
           "close": 254.05
+        },
+        {
+          "date": "2026-12-31",
+          "close": 248.97
         }
-      ]
+      ],
+      "endedDate": "2026-12-31",
+      "completedAsOf": "2026-12-31"
     },
     {
       "id": "hk:3993.HK:2026-12-31",
@@ -3754,6 +3766,6 @@
       ]
     }
   ],
-  "snapshotAt": "2026-12-31T21:00:00+09:00",
-  "generatedAt": "2026-12-31T21:10:42+09:00"
+  "snapshotAt": "2027-01-01T07:00:00+09:00",
+  "generatedAt": "2027-01-01T07:01:11+09:00"
 }

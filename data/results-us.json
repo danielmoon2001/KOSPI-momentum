@@ -2,42 +2,22 @@
   "market": "US",
   "currency": "USD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-31T07:01:11+09:00",
-  "asOf": "2026-12-30",
-  "snapshotAt": "2026-12-31T07:00:00+09:00",
+  "generatedAt": "2027-01-01T07:01:10+09:00",
+  "asOf": "2026-12-31",
+  "snapshotAt": "2027-01-01T07:00:00+09:00",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
   "windowDays": 5,
   "baseCalendarDays": 5,
   "evalTradingDays": 3,
   "dates": [
-    "2026-12-23",
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
   ],
-  "stocks": [
-    {
-      "ticker": "OKTA",
-      "name": "Okta, Inc.",
-      "indices": [
-        "S&P 500"
-      ],
-      "marketCap": 44449792000,
-      "marketCapAsOf": "2026-12-30",
-      "marketCapMethod": "reported",
-      "volumeRatio": 2.22,
-      "priceRatio": 1.1,
-      "closes": [
-        231.07,
-        230.47,
-        230.97,
-        242.5,
-        254.05
-      ]
-    }
-  ],
+  "stocks": [],
   "universe": {
     "name": "Nasdaq-100 ∪ S&P 500",
     "count": 518,
@@ -47,7 +27,7 @@
       "https://en.wikipedia.org/w/index.php?oldid=1392937500",
       "https://en.wikipedia.org/w/index.php?oldid=1393369558"
     ],
-    "retrievedAt": "2026-12-31T07:01:11+09:00"
+    "retrievedAt": "2027-01-01T07:01:10+09:00"
   },
-  "morningSession": "2026-12-30"
+  "morningSession": "2026-12-31"
 }
