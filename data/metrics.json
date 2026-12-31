@@ -3,7 +3,7 @@
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
   "snapshotAt": "2026-12-31T07:00:00+09:00",
-  "generatedAt": "2026-12-31T07:01:16+09:00",
+  "generatedAt": "2026-12-31T14:09:48+09:00",
   "asOf": "2026-12-29",
   "metrics": [
     {
@@ -37409,17 +37409,17 @@
       ],
       "asOf": "2026-12-30",
       "status": "current",
-      "fetchedAt": "2026-12-31T07:01:16+09:00",
+      "fetchedAt": "2026-12-31T14:09:48+09:00",
       "ticker": "^VIX",
       "quote": {
         "ticker": "^VIX",
         "source": "Yahoo Finance",
         "interval": "1m",
         "snapshotAt": "2026-12-31T07:00:00+09:00",
-        "attemptedAt": "2026-12-31T07:01:19+09:00",
+        "attemptedAt": "2026-12-31T14:09:50+09:00",
         "value": 16.82,
         "observedAt": "2026-12-31T06:16:00+09:00",
-        "fetchedAt": "2026-12-31T07:01:19+09:00",
+        "fetchedAt": "2026-12-31T14:09:50+09:00",
         "status": "current",
         "date": "2026-12-30"
       }
@@ -61298,12 +61298,12 @@
         },
         {
           "date": "2026-12-30",
-          "close": 88.641899
+          "close": 88.639999
         }
       ],
       "asOf": "2026-12-30",
       "status": "current",
-      "fetchedAt": "2026-12-31T07:01:16+09:00"
+      "fetchedAt": "2026-12-31T14:09:48+09:00"
     },
     {
       "code": "putcall",
@@ -61668,11 +61668,15 @@
         {
           "date": "2026-12-29",
           "close": 0.83
+        },
+        {
+          "date": "2026-12-30",
+          "close": 0.98
         }
       ],
-      "asOf": "2026-12-29",
-      "status": "stale",
-      "fetchedAt": "2026-12-30T21:02:15+09:00"
+      "asOf": "2026-12-30",
+      "status": "current",
+      "fetchedAt": "2026-12-31T14:09:48+09:00"
     },
     {
       "code": "hy_oas",
@@ -64825,7 +64829,7 @@
       ],
       "asOf": "2026-12-29",
       "status": "current",
-      "fetchedAt": "2026-12-31T07:01:16+09:00"
+      "fetchedAt": "2026-12-31T14:09:48+09:00"
     },
     {
       "code": "feargreed",
@@ -70777,12 +70781,12 @@
         },
         {
           "date": "2026-12-30",
-          "close": 44.4
+          "close": 44.428571
         }
       ],
       "asOf": "2026-12-30",
       "status": "current",
-      "fetchedAt": "2026-12-31T07:01:16+09:00"
+      "fetchedAt": "2026-12-31T14:09:48+09:00"
     }
   ],
   "refreshVersion": 2,
