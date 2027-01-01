@@ -3,8 +3,8 @@
   "assetClass": "crypto",
   "priceBasis": "unadjusted-close",
   "source": "Yahoo Finance",
-  "snapshotAt": "2027-01-01T21:00:00+09:00",
-  "generatedAt": "2027-01-01T21:02:06+09:00",
+  "snapshotAt": "2027-01-02T07:00:00+09:00",
+  "generatedAt": "2027-01-02T07:00:34+09:00",
   "asOf": "2026-12-31",
   "assets": [
     {
@@ -17978,12 +17978,12 @@
         "ticker": "BTC-USD",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T21:00:00+09:00",
-        "attemptedAt": "2027-01-01T21:02:06+09:00",
+        "snapshotAt": "2027-01-02T07:00:00+09:00",
+        "attemptedAt": "2027-01-02T07:00:34+09:00",
         "status": "current",
-        "value": 49403.160156,
-        "observedAt": "2027-01-01T21:00:00+09:00",
-        "fetchedAt": "2027-01-01T21:02:06+09:00",
+        "value": 47780.558594,
+        "observedAt": "2027-01-02T07:00:00+09:00",
+        "fetchedAt": "2027-01-02T07:00:34+09:00",
         "date": "2027-01-01"
       }
     },
@@ -31362,12 +31362,12 @@
         "ticker": "ETH-USD",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T21:00:00+09:00",
-        "attemptedAt": "2027-01-01T21:02:06+09:00",
+        "snapshotAt": "2027-01-02T07:00:00+09:00",
+        "attemptedAt": "2027-01-02T07:00:34+09:00",
         "status": "current",
-        "value": 1612.060059,
-        "observedAt": "2027-01-01T21:00:00+09:00",
-        "fetchedAt": "2027-01-01T21:02:06+09:00",
+        "value": 1570.349976,
+        "observedAt": "2027-01-02T07:00:00+09:00",
+        "fetchedAt": "2027-01-02T07:00:34+09:00",
         "date": "2027-01-01"
       }
     }
