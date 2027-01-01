@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "quoteCurrency": "KRW",
   "source": "Yahoo Finance",
-  "snapshotAt": "2027-01-01T07:00:00+09:00",
-  "generatedAt": "2027-01-01T07:01:32+09:00",
-  "asOf": "2026-12-30",
+  "snapshotAt": "2027-01-01T21:00:00+09:00",
+  "generatedAt": "2027-01-01T21:01:54+09:00",
+  "asOf": "2026-12-31",
   "pairs": [
     {
       "code": "USD",
@@ -15,7 +15,7 @@
       "sourceSymbols": [
         "KRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -23960,19 +23960,23 @@
         {
           "date": "2026-12-30",
           "close": 1330.550049
+        },
+        {
+          "date": "2026-12-31",
+          "close": 1333.609985
         }
       ],
       "quote": {
         "ticker": "KRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 1330.77002,
-        "observedAt": "2027-01-01T07:00:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 1326.800049,
+        "observedAt": "2027-01-01T19:31:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -23984,7 +23988,7 @@
       "sourceSymbols": [
         "EURKRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -47993,19 +47997,23 @@
         {
           "date": "2026-12-30",
           "close": 1413.630005
+        },
+        {
+          "date": "2026-12-31",
+          "close": 1412.189941
         }
       ],
       "quote": {
         "ticker": "EURKRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 1402.599976,
-        "observedAt": "2027-01-01T06:56:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 1398.0,
+        "observedAt": "2027-01-01T13:31:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -48017,7 +48025,7 @@
       "sourceSymbols": [
         "JPYKRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -71962,19 +71970,23 @@
         {
           "date": "2026-12-30",
           "close": 8.176062
+        },
+        {
+          "date": "2026-12-31",
+          "close": 8.210483
         }
       ],
       "quote": {
         "ticker": "JPYKRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 8.146,
-        "observedAt": "2027-01-01T06:56:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 8.131,
+        "observedAt": "2027-01-01T19:56:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -71986,7 +71998,7 @@
       "sourceSymbols": [
         "GBPKRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -95943,19 +95955,23 @@
         {
           "date": "2026-12-30",
           "close": 1693.794189
+        },
+        {
+          "date": "2026-12-31",
+          "close": 1693.745361
         }
       ],
       "quote": {
         "ticker": "GBPKRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 1684.410034,
-        "observedAt": "2027-01-01T06:56:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 1680.23999,
+        "observedAt": "2027-01-01T18:01:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -95968,7 +95984,7 @@
         "KRW=X",
         "CNY=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -119861,19 +119877,23 @@
         {
           "date": "2026-12-30",
           "close": 198.43555
+        },
+        {
+          "date": "2026-12-31",
+          "close": 198.891903
         }
       ],
       "quote": {
         "ticker": "CNY=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 199.983463,
-        "observedAt": "2027-01-01T06:33:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 199.069776,
+        "observedAt": "2027-01-01T19:31:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -119885,7 +119905,7 @@
       "sourceSymbols": [
         "CHFKRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -143842,19 +143862,23 @@
         {
           "date": "2026-12-30",
           "close": 1533.000366
+        },
+        {
+          "date": "2026-12-31",
+          "close": 1534.558105
         }
       ],
       "quote": {
         "ticker": "CHFKRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 1522.530029,
-        "observedAt": "2027-01-01T06:56:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 1517.660034,
+        "observedAt": "2027-01-01T13:11:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -143866,7 +143890,7 @@
       "sourceSymbols": [
         "AUDKRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -167827,19 +167851,23 @@
         {
           "date": "2026-12-30",
           "close": 864.190796
+        },
+        {
+          "date": "2026-12-31",
+          "close": 863.003967
         }
       ],
       "quote": {
         "ticker": "AUDKRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 861.47998,
-        "observedAt": "2027-01-01T06:56:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 859.340027,
+        "observedAt": "2027-01-01T19:56:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     },
     {
@@ -167851,7 +167879,7 @@
       "sourceSymbols": [
         "CADKRW=X"
       ],
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "history": [
         {
           "date": "2003-12-01",
@@ -191808,19 +191836,23 @@
         {
           "date": "2026-12-30",
           "close": 923.262695
+        },
+        {
+          "date": "2026-12-31",
+          "close": 924.371521
         }
       ],
       "quote": {
         "ticker": "CADKRW=X",
         "source": "Yahoo Finance",
         "interval": "1m",
-        "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T07:01:32+09:00",
-        "status": "current",
-        "value": 920.340027,
-        "observedAt": "2027-01-01T06:56:00+09:00",
-        "fetchedAt": "2027-01-01T07:01:32+09:00",
-        "date": "2026-12-31"
+        "snapshotAt": "2027-01-01T21:00:00+09:00",
+        "attemptedAt": "2027-01-01T21:01:55+09:00",
+        "status": "stale",
+        "value": 917.450012,
+        "observedAt": "2027-01-01T18:01:00+09:00",
+        "fetchedAt": "2027-01-01T21:01:55+09:00",
+        "date": "2027-01-01"
       }
     }
   ],

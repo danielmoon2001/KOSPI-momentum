@@ -2,8 +2,8 @@
   "market": "Hong Kong",
   "currency": "HKD",
   "source": "Yahoo Finance",
-  "generatedAt": "2026-12-31T21:10:41+09:00",
-  "snapshotAt": "2026-12-31T21:00:00+09:00",
+  "generatedAt": "2027-01-01T21:01:49+09:00",
+  "snapshotAt": "2027-01-01T21:00:00+09:00",
   "asOf": "2026-12-31",
   "volumeMultiplier": 1.5,
   "priceMultiplier": 1.1,
@@ -27,14 +27,14 @@
       "marketCap": 270638022656,
       "marketCapAsOf": "2026-12-31",
       "marketCapMethod": "reported",
-      "volumeRatio": 7.71,
+      "volumeRatio": 1.87,
       "priceRatio": 1.13,
       "closes": [
         11.32,
         11.0,
         11.12,
         11.16,
-        12.65
+        12.61
       ]
     }
   ],

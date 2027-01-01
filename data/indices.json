@@ -3,8 +3,8 @@
   "assetClass": "equity-indices",
   "priceBasis": "price-index",
   "source": "Yahoo Finance",
-  "snapshotAt": "2027-01-01T07:00:00+09:00",
-  "generatedAt": "2027-01-01T21:00:01+09:00",
+  "snapshotAt": "2027-01-01T21:00:00+09:00",
+  "generatedAt": "2027-01-01T21:02:28+09:00",
   "asOf": "2026-12-30",
   "indices": [
     {
@@ -106795,7 +106795,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 27264.361328
+          "close": 27264.359375
         }
       ]
     },
@@ -133968,7 +133968,7 @@
         },
         {
           "date": "2026-12-31",
-          "close": 24493.167969
+          "close": 24493.169922
         }
       ]
     },
