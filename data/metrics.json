@@ -3,7 +3,7 @@
   "assetClass": "metrics",
   "source": "Cboe · Yahoo Finance · FRED · CNN",
   "snapshotAt": "2027-01-01T07:00:00+09:00",
-  "generatedAt": "2027-01-01T10:15:32+09:00",
+  "generatedAt": "2027-01-01T12:00:41+09:00",
   "asOf": "2026-12-30",
   "metrics": [
     {
@@ -37408,22 +37408,22 @@
         },
         {
           "date": "2026-12-31",
-          "close": 17.690001
+          "close": 17.69
         }
       ],
       "asOf": "2026-12-31",
       "status": "current",
-      "fetchedAt": "2027-01-01T10:15:32+09:00",
+      "fetchedAt": "2027-01-01T12:00:41+09:00",
       "ticker": "^VIX",
       "quote": {
         "ticker": "^VIX",
         "source": "Yahoo Finance",
         "interval": "1m",
         "snapshotAt": "2027-01-01T07:00:00+09:00",
-        "attemptedAt": "2027-01-01T10:15:36+09:00",
+        "attemptedAt": "2027-01-01T12:00:46+09:00",
         "value": 17.690001,
         "observedAt": "2027-01-01T06:16:00+09:00",
-        "fetchedAt": "2027-01-01T10:15:36+09:00",
+        "fetchedAt": "2027-01-01T12:00:46+09:00",
         "status": "current",
         "date": "2026-12-31"
       }
@@ -61311,7 +61311,7 @@
       ],
       "asOf": "2026-12-31",
       "status": "current",
-      "fetchedAt": "2027-01-01T10:15:32+09:00"
+      "fetchedAt": "2027-01-01T12:00:41+09:00"
     },
     {
       "code": "putcall",
@@ -61680,11 +61680,15 @@
         {
           "date": "2026-12-30",
           "close": 0.98
+        },
+        {
+          "date": "2026-12-31",
+          "close": 0.95
         }
       ],
-      "asOf": "2026-12-30",
-      "status": "stale",
-      "fetchedAt": "2026-12-31T21:11:51+09:00"
+      "asOf": "2026-12-31",
+      "status": "current",
+      "fetchedAt": "2027-01-01T12:00:41+09:00"
     },
     {
       "code": "hy_oas",
@@ -64837,7 +64841,7 @@
       ],
       "asOf": "2026-12-30",
       "status": "current",
-      "fetchedAt": "2027-01-01T10:15:32+09:00"
+      "fetchedAt": "2027-01-01T12:00:41+09:00"
     },
     {
       "code": "feargreed",
@@ -70798,7 +70802,7 @@
       ],
       "asOf": "2026-12-31",
       "status": "current",
-      "fetchedAt": "2027-01-01T10:15:32+09:00"
+      "fetchedAt": "2027-01-01T12:00:41+09:00"
     }
   ],
   "refreshVersion": 2,
