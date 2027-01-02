@@ -772,6 +772,7 @@ tr:last-child td {
 /* Sectors */
 .equity-tabs { display: contents; }
 #view-sectors .fx-chart-key i { width: 20px; }
+#view-sectors .sector-zero { stroke: #969ca4; }
 .equity-tabs b { display: none; }
 .sector-toolbar, .sector-heading, .sector-result, .sector-card li a, .sector-toolbar nav {
   display: flex;
@@ -785,11 +786,13 @@ tr:last-child td {
 .sector-toolbar h2 a { text-decoration: none; }
 .sector-toolbar h2 a:hover { text-decoration: underline; }
 .sector-toolbar h2 span { color: var(--ink-muted); font-size: 16px; }
-.sector-group { scroll-margin-top: 100px; }
+.sector-group { scroll-margin-top: 100px; margin-top: 40px; }
+.sector-group .history-group-title { margin-top: 0; }
+.sector-group .chart-range { margin: 0; }
 .sector-group:focus { outline: none; }
 .sector-heading h3 { font-size: 21px; font-weight: 600; }
 .sector-heading span, .sector-card small { color: var(--ink-muted); font-size: 13px; }
-.sector-result { flex-wrap: wrap; gap: 6px 12px; font-variant-numeric: tabular-nums; }
+.sector-result { margin-top: 12px; flex-wrap: wrap; gap: 6px 12px; font-variant-numeric: tabular-nums; }
 .sector-result strong { font-size: 23px; font-weight: 600; }
 .sector-result > span:first-of-type { font-size: 17px; }
 .sector-up { color: #197054; }
@@ -797,9 +800,14 @@ tr:last-child td {
 #view-sectors .sector-toolbar { margin-top: 0; }
 #view-sectors .sector-toolbar h1 { margin-bottom: 0; }
 #home-sectors { margin-top: 34px; }
-#view-home #sector-leaders { margin-top: 14px; }
+#view-home #sector-leaders { margin-top: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.sector-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 20px; }
+.sector-benchmark { grid-column: 1 / -1; font-size: 15px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.sector-benchmark strong { margin-left: 4px; color: var(--ink); font-weight: 500; }
+@media (max-width: 1000px) {
+  #view-home #sector-leaders { grid-template-columns: 1fr; }
+}
 .sector-card .home-section-link { margin-bottom: 12px; }
-.sector-card .sector-asof { font-size: 12px; margin-bottom: 12px; }
 .sector-card li a {
   justify-content: space-between; gap: 6px; padding: 9px 0; border-top: 1px solid var(--hairline);
   text-decoration: none; font-size: 15px; font-variant-numeric: tabular-nums;
@@ -822,7 +830,8 @@ tr:last-child td {
   .equity-tabs a { background: #ebebee; color: var(--ink); }
   .equity-tabs a:first-child { border-radius: 6px 0 0 6px; }
   .equity-tabs a:last-child { border-radius: 0 6px 6px 0; }
-  .sector-group { scroll-margin-top: 170px; }
+  .sector-group { scroll-margin-top: 170px; margin-top: 26px; }
+  .sector-summary { grid-template-columns: 1fr; }
   .sector-toolbar { gap: 4px 8px; }
   .sector-toolbar h2 { font-size: 21px; }
   .sector-heading h3 { font-size: 19px; }
@@ -830,7 +839,6 @@ tr:last-child td {
   .sector-result strong { font-size: 20px; }
   .sector-result > span:first-of-type { font-size: 15px; }
   #view-sectors .sector-toolbar nav { margin-top: 8px; }
-  #view-sectors .history-group-title { margin-top: 26px; }
   #home-sectors { margin-top: 22px; }
   #sector-period { max-width: 100%; }
   #view-home #sector-leaders { margin-top: 8px; }

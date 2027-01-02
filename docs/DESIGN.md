@@ -80,7 +80,10 @@ then equity indices with government rates. Four compact cards follow: market pul
 (VIX only), FX (USD/EUR), commodities (gold/WTI), and crypto (BTC/ETH). Home shows observation dates and warnings on the rows and omits per-card footers.
 Four additional cards cover US Top 5, US Bottom 5, KR Top 5 and KR Bottom 5.
 A single period selector sets their comparison window. Each ETF row opens its
-own chart at that selection. Sectors keeps a fixed order within each country.
+own chart and applies the selection to its whole market. Each pair of cards
+shares one benchmark return. The colored ETF return sits above the gray
+percentage-point difference. Sectors keeps a fixed order within each country
+and shares one range control and one vertical scale across that country's charts.
 The four-column grid has the first four cards
 spanning two columns. Tablet widths use two columns, and phones stack the same DOM
 order. Downside market counts and active tracking counts use their independent

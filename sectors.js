@@ -33,8 +33,31 @@ function prepareSectors(data) {
 
 function sectorReturn(point, base) {
   const close = 100 * (point.close / base.close - 1);
-  const relative = close - 100 * (point.benchmark / base.benchmark - 1);
-  return {date:point.date, close, relative:Math.abs(relative) < 1e-9 ? 0 : relative};
+  const benchmark = 100 * (point.benchmark / base.benchmark - 1);
+  const relative = close - benchmark;
+  return {date:point.date, close, benchmark, relative:Math.abs(relative) < 1e-9 ? 0 : relative};
+}
+
+// Include every session and the benchmark, even if it sits outside the ETF range.
+function sectorAxis(histories) {
+  let min = 0, max = 0;
+  for (const history of histories) {
+    for (const {close,benchmark} of history) {
+      min = Math.min(min,close,benchmark);
+      max = Math.max(max,close,benchmark);
+    }
+  }
+  if (min === max) return {low:-1,high:1,ticks:[-1,-0.5,0,0.5,1]};
+  const span = max - min;
+  const target = span / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(target));
+  const step = [1,2,2.5,5,10].map(n => n * magnitude).find(n => n >= target);
+  const low = min - span * 0.06, high = max + span * 0.06;
+  const ticks = [];
+  for (let i = Math.ceil(low/step); i <= Math.floor(high/step); i++) {
+    ticks.push(Number((i*step).toPrecision(8)));
+  }
+  return {low,high,ticks};
 }
 
 const sectorDelta = n => (n > 0 ? '+' : '') + n.toFixed(2) + ' pp';
@@ -55,13 +78,39 @@ class SectorDashboard extends HistoryDashboard {
     return rows.length < 2 ? [] : rows;
   }
 
-  cardBody(item) {
-    const rows = this.period(item, this.selection(item));
-    if (!rows.length) return '<p class="fx-muted">Need two sessions.</p>';
-    const history = rows.map(p => sectorReturn(p,rows[0]));
+  market(country) {
+    const items = this.state.data.items.filter(item => item.country === country);
+    // Validation guarantees one calendar across the entire market.
+    return {code:country,history:items[0].history,items};
+  }
+
+  marketCharts(market) {
+    const selection = this.selection(market);
+    const histories = market.items.map(item => {
+      const rows = this.period(item,selection);
+      return rows.map(point => sectorReturn(point,rows[0]));
+    });
+    if (!histories[0].length) {
+      for (const item of market.items) this.rendered.delete(item.code);
+      return '<p class="fx-muted">Need two sessions.</p>';
+    }
+    const view = {benchmark:sectorMarkets[market.code].benchmark, valueLabel:'ETF (%)',
+      unitLabel:'Return since '+histories[0][0].date, axis:sectorAxis(histories), prefix:'', scale:1, decimals:2};
+    return market.items.map((item,i) => `
+      <article class="fx-panel fx-pair" id="sectors-card-${item.code}" tabindex="-1">
+        <div class="sector-heading"><h3>${item.name}</h3><span>${item.code}</span></div>
+        ${this.cardBody(item,histories[i],view)}
+      </article>`).join('');
+  }
+
+  bindChartRanges(content) {
+    this.bindRanges(content, country => this.market(country), (market,controls) => {
+      controls.closest('.sector-group').querySelector('.fx-pairs').innerHTML = this.marketCharts(market);
+    });
+  }
+
+  cardBody(item, history, view) {
     const {close,relative,date} = history.at(-1);
-    const view = {relative:sectorMarkets[item.country].benchmark, valueLabel:'ETF (%)', unitLabel:'Return since '+history[0].date,
-      prefix:'', scale:1, decimals:2};
     this.rendered.set(item.code,{history,view});
     return `<div class="sector-result" aria-live="polite">
         <strong>${historyPercent(close)}</strong>
@@ -84,16 +133,14 @@ class SectorDashboard extends HistoryDashboard {
     }
     $('#asof').textContent = `Updated ${formatUpdated(data.generatedAt,true)}`;
     content.innerHTML = Object.entries(sectorMarkets).map(([country,spec]) => {
-      const market = data.markets[country];
+      const market = this.market(country);
       return `<section class="sector-group" tabindex="-1" id="sectors-card-${country}">
-        <h2 class="history-group-title">${spec.name}</h2>
-        <p class="fx-muted">${spec.family} · ${market.dates.at(-1)}${market.status === 'stale' ? ' · Delayed' : ''}</p>
-        <div class="fx-pairs">${data.items.filter(p => p.country === country).map(item => `
-          <article class="fx-panel fx-pair" id="sectors-card-${item.code}" tabindex="-1">
-            <div class="sector-heading"><h3>${item.name}</h3><span>${item.code}</span></div>
-            ${this.rangeControls(item)}
-            <div class="history-body">${this.cardBody(item)}</div>
-          </article>`).join('')}</div>
+        <div class="sector-toolbar">
+          <h2 class="history-group-title">${spec.name}</h2>
+          ${this.rangeControls(market)}
+        </div>
+        <p class="fx-muted">${spec.family} · ${market.history.at(-1).date}${data.markets[country].status === 'stale' ? ' · Delayed' : ''}</p>
+        <div class="fx-pairs">${this.marketCharts(market)}</div>
         </section>`;
     }).join('');
   }
@@ -113,18 +160,21 @@ class SectorDashboard extends HistoryDashboard {
     // Both ends of one stable ordering keep the groups disjoint even with ties.
     scores.sort((a,b) => b.relative - a.relative);
     const groups = [['Top',scores.slice(0,5)], ['Bottom',scores.slice(-5).reverse()]];
-    return groups.map(([label,entries]) => `<article class="dashboard-card sector-card">
-      <a class="home-section-link" href="#sectors/${country}" title="vs ${spec.benchmark}${asOf ? ' · '+asOf : ''}">
+    const cards = groups.map(([label,entries]) => `<article class="dashboard-card sector-card">
+      <a class="home-section-link" data-market="${country}" href="#sectors/${country}" title="vs ${spec.benchmark}${asOf ? ' · '+asOf : ''}">
         <h2>${country} ${label} 5</h2><span aria-hidden="true">↗</span>
       </a>
-      ${delayed ? `<p class="sector-asof">Delayed · ${data.markets[country].dates.at(-1)}</p>` : ''}
       <ul class="home-quotes">${entries.map(({item,relative,close}) => `<li>
-        <a data-sector="${item.code}" href="#sectors/${item.code}" title="${item.name} · vs ${spec.benchmark}">
+        <a data-market="${country}" data-sector="${item.code}" href="#sectors/${item.code}" title="${item.name} · vs ${spec.benchmark}">
           <span>${shortSectorNames[item.code] || item.name}<small>${item.code}</small></span>
-          <span><strong class="${sectorTone(relative)}">${sectorDelta(relative)}</strong>
-          <small>${historyPercent(close)}</small></span>
+          <span><strong class="${sectorTone(close)}">${historyPercent(close)}</strong>
+          <small>${sectorDelta(relative)}</small></span>
         </a></li>`).join('') || '<li class="home-empty">Need two sessions.</li>'}</ul>
     </article>`).join('');
+    return `<section class="sector-summary" aria-label="${spec.name}">
+      <p class="sector-benchmark">${spec.benchmark} <strong>${historyPercent(scores[0]?.benchmark)}</strong>${delayed ? ' · Delayed · '+data.markets[country].dates.at(-1) : ''}</p>
+      ${cards}
+    </section>`;
   }
 
   renderSummary() {
@@ -145,12 +195,12 @@ class SectorDashboard extends HistoryDashboard {
   init() {
     this.bindRanges($('#sector-period'),() => this.summary, () => this.renderSummary());
     $('#sector-leaders').addEventListener('click', event => {
-      const link = event.target.closest('[data-sector]');
+      const link = event.target.closest('[data-market]');
       if (!link) return;
-      const item = this.state.data.items.find(p => p.code === link.dataset.sector);
+      const market = this.market(link.dataset.market);
       const selection = this.selection(this.summary);
-      const rows = this.period(item,selection);
-      this.selections.set(item.code,{...selection,start:rows[0].date,end:rows.at(-1).date});
+      const rows = this.period(market,selection);
+      if (rows.length) this.selections.set(market.code,{...selection,start:rows[0].date,end:rows.at(-1).date});
     });
     super.init();
   }

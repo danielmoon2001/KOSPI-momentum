@@ -29,7 +29,8 @@ backend and Windows task live outside this repository; a clone cannot fetch upda
 | #metrics | VIX, MOVE, Cboe total put/call, high-yield OAS and CNN Fear & Greed |
 | #bonds | BOK/Fed policy rates, major Korean/US Treasury yields, only |
 
-Sector charts start at 6M (180 calendar days). Other charts start at 1M (30 calendar days). Each chart has presets, custom day
+Sector charts start at 6M (180 calendar days) and share one range and vertical scale per market.
+Both ETF and benchmark price returns start at 0%. Other charts start at 1M (30 calendar days). Charts support presets, custom day
 counts and exact dates. Indicators start off; valid settings apply immediately.
 Simple moving averages, prior-close channels and percentage filter rules use the
 full available history before chart clipping. Settings are independent by section.

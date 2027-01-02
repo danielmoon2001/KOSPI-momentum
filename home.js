@@ -6,7 +6,7 @@ function homeRow(label, value, change = '—', detail = '', href = '', id = '') 
     <strong>${escapeHTML(value)}</strong><span class="home-change">${escapeHTML(change)}</span></li>`;
 }
 
-function homeQuoteTime(quote, unit = '') {
+function homeQuoteTime(quote) {
   if (quote.status === 'unavailable') return 'Unavailable';
   const {observedAt, snapshotAt} = quote;
   const time = new Date(observedAt).toLocaleString('en-US', {
@@ -14,7 +14,7 @@ function homeQuoteTime(quote, unit = '') {
     year:observedAt.slice(0,4) === snapshotAt.slice(0,4) ? undefined : 'numeric'
   });
   const warning = quote.error ? 'Retained' : quote.status === 'stale' && !quote.fallback ? 'Delayed' : '';
-  return [unit, quote.fallback, `${time} KST`, warning].filter(Boolean).join(' · ');
+  return [quote.fallback, `${time} KST`, warning].filter(Boolean).join(' · ');
 }
 
 function homeHistoryRows(dashboard, selections) {
@@ -27,7 +27,7 @@ function homeHistoryRows(dashboard, selections) {
     if (item?.quote) {
       const view = dashboard.config.describe(item), quote = item.quote;
       return homeRow(label,quote.value == null ? '—' : `${view.prefix}${historyNumber(quote.value * view.scale,view.decimals)}${view.suffix || ''}`,
-        '',homeQuoteTime(quote,dashboard.config.id === 'commodities' ? unit : ''),href);
+        '',homeQuoteTime(quote),href);
     }
     if (dashboard.config.id === 'fx' && code === 'USD' && data.morningQuote) {
       const quote = data.morningQuote;
@@ -70,7 +70,7 @@ function renderHomeSummary() {
   const sections = [
     [indicesDashboard,[['kospi','KOSPI'],['sp500','S&P 500'],['nasdaq100','Nasdaq-100'],['nikkei','Nikkei 225'],['hangseng','Hang Seng']]],
     [fxDashboard,[['USD','USD / KRW','₩ per USD'],['EUR','EUR / KRW','₩ per EUR']]],
-    [commoditiesDashboard,[['gold','Gold','USD / troy oz'],['wti','WTI','USD / barrel']]],
+    [commoditiesDashboard,[['gold','Gold'],['wti','WTI']]],
     [cryptoDashboard,[['bitcoin','Bitcoin','USD'],['ethereum','Ethereum','USD']]],
     [metricsDashboard,[['vix','VIX','Points']]]
   ];

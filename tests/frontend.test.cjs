@@ -43,6 +43,7 @@ test('both-cycle quotes drive asset cards and Home while daily histories and exa
   await settle();
   assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/JPY/);
   for(const name of ['commodities','crypto']) assert.match(p.node(`#home-${name}-summary`).innerHTML,/123\.45/);
+  assert.doesNotMatch(p.node('#home-commodities-summary').innerHTML,/troy|barrel/);
   assert.match(p.node('#home-fx-summary').innerHTML,/Nov 18, 21:00 KST/);
   assert.doesNotMatch(p.node('#home-fx-summary').innerHTML,/Quote/);
   p.go('#fx');assert.match(p.node('#fx-content').innerHTML,/Latest point: snapshot/);
@@ -749,6 +750,7 @@ test('commodities route has nine charts with explicit units and independent late
   assert.equal(p.node('#nav-commodities')['aria-current'],'page');
   p.go('#home');
   assert.match(p.node('#home-commodities-summary').innerHTML,/Gold.*WTI/s);
+  assert.doesNotMatch(p.node('#home-commodities-summary').innerHTML,/troy|barrel/);
   p.go('#fx');
   assert.match(p.node('#fx-content').innerHTML,/JPY \/ KRW/);
   assert.equal(p.node('#view-commodities').style.display,'none');
@@ -1063,23 +1065,39 @@ function sectorFixture(p) {
   return data;
 }
 
-test('Sectors has 22 independent two-line charts, anchored to the selected range',async()=>{
-  const p=page('#sectors/XLC');
-  respond(p,'data/sectors.json',sectorFixture(p));await settle();
+test('Sector charts share the calendar, benchmark path and full vertical scale within each market',async()=>{
+  const p=page('#sectors/XLC'), data=sectorFixture(p);
+  data.markets.KR.benchmark=[100,100,135];
+  respond(p,'data/sectors.json',data);await settle();
   const html=p.node('#sectors-content').innerHTML;
   assert.equal((html.match(/<article /g)||[]).length,22);
   assert.equal((html.match(/<polyline /g)||[]).length,44);
   assert.equal((html.match(/stroke-dasharray/g)||[]).length,22);
   assert.equal(p.node('#nav-sectors')['aria-current'],'page');
   assert.equal(p.node('#sectors-card-XLC').scrolls,1);
-  assert.equal((html.match(/data-preset="6M" aria-pressed="true"/g)||[]).length,22);
+  assert.equal((html.match(/data-preset="6M" aria-pressed="true"/g)||[]).length,2);
   assert.equal(p.evaluate('[indicesDashboard,fxDashboard,commoditiesDashboard,cryptoDashboard,metricsDashboard].every(d=>d.range==="1M")'),true);
   assert.match(html,/\+10.00%.*sector-up">\+20.00 pp/s);
-  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLC").history[0].relative'),0);
-  p.evaluate('sectorDashboard.selections.set("XLC",{range:"MAX",days:30,start:"2026-04-02",end:"2026-12-29"}); sectorDashboard.render()');
+  const paths = [...html.matchAll(/<polyline [^>]*stroke-dasharray[^>]*points="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(paths.slice(0,11)).size,1);
+  assert.equal(new Set(paths.slice(11)).size,1);
+  assert.notEqual(paths[0],paths[11]);
+  assert.match(html,/0%<\/text>/);
+  const chart = code => p.evaluate(`sectorDashboard.rendered.get("${code}")`);
+  const {history,view} = chart('XLC');
+  assert.equal(history[0].close,0);
+  assert.equal(history[0].benchmark,0);
+  assert.equal(history.at(-1).benchmark.toFixed(2),'-10.00');
+  assert.equal(history.at(-1).relative.toFixed(2),'20.00');
+  assert.ok(view.axis.low < -19 && view.axis.high > 10);
+  assert.ok(chart('315270').view.axis.high > 35);
+  assert.match(p.evaluate('sectorDashboard.table(...Object.values(sectorDashboard.rendered.get("XLC")))'),/S&amp;P 500 \(%\).*Difference \(pp\).*10.00.*-10.00.*20.00/s);
+  p.evaluate('sectorDashboard.selections.set("US",{range:"MAX",days:30,start:"2026-04-02",end:"2026-12-29"}); sectorDashboard.render()');
   assert.match(p.node('#sectors-content').innerHTML,/-12.00%.*sector-down">-2.00 pp/s);
-  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLY").history.length'),2);
-  assert.equal(p.evaluate('sectorDashboard.rendered.get("XLC").history.length'),3);
+  assert.equal(chart('XLY').history.length,3);
+  assert.equal(chart('XLC').history.length,3);
+  assert.ok(chart('XLY').view.axis.low < -20);
+  assert.equal(chart('315270').history.length,2);
   assert.doesNotMatch(html,/NaN|undefined|Infinity/);
 });
 
@@ -1093,11 +1111,14 @@ test('Home ranks the full market, keeps ties and transfers the shared range',asy
   assert.match(p.node('#sector-period').innerHTML,/data-preset="6M" aria-pressed="true"/);
   assert.equal(codes().length,20);
   assert.deepEqual(codes().slice(0,10),['XLC','XLP','XLY','XLE','XLF','XLB','XLI','XLRE','XLV','XLU']);
-  assert.match(cards(),/KR Top 5.*Delayed/s);
-  assert.match(cards(),/XLP.*\+8.00 pp.*-2.00%/s);
+  assert.match(cards(),/Delayed.*KR Top 5/s);
+  assert.equal((cards().match(/class="sector-benchmark"/g)||[]).length,2);
+  assert.match(cards(),/S&P 500 <strong>-10.00%<\/strong>/);
+  assert.match(cards(),/XLP<\/small>.*sector-down">-2.00%<\/strong>\s*<small>\+8.00 pp/s);
+  assert.match(cards(),/sector-up">\+10.00%<\/strong>\s*<small>\+20.00 pp/);
   p.evaluate('sectorDashboard.selections.set("summary",{range:"MAX",days:30});sectorDashboard.renderSummary()');
   assert.deepEqual(codes().slice(0,3),['XLP','XLY','XLE']);
-  p.node('#sector-leaders').handlers.click({target:{closest:()=>({dataset:{sector:'XLY'}})}});
+  p.node('#sector-leaders').handlers.click({target:{closest:()=>({dataset:{sector:'XLY',market:'US'}})}});
   p.go('#sectors/XLY');
   assert.equal(p.evaluate('sectorDashboard.rendered.get("XLY").history.length'),3);
   p.evaluate('sectorDashboard.selections.set("summary",{range:"dates",start:"2026-12-25",end:"2026-12-29"})');
@@ -1119,10 +1140,10 @@ test('Top and bottom five remain full and disjoint even with one laggard or all 
   respond(p,'data/sectors.json',data);await settle();
   const cards=p.node('#sector-leaders').innerHTML.split('<article').slice(1);
   assert.deepEqual(cards.map(c=>(c.match(/data-sector=/g)||[]).length),[5,5,5,5]);
-  assert.match(cards[1],/US Bottom 5.*sector-down">-1.00 pp.*sector-up">\+1.00 pp/s);
-  assert.equal((cards[1].match(/class="sector-up"/g)||[]).length,4);
+  assert.match(cards[1],/US Bottom 5.*sector-down">-11.00%.*-1.00 pp.*sector-down">-9.00%.*\+1.00 pp/s);
+  assert.equal((cards[1].match(/class="sector-down"/g)||[]).length,5);
   assert.equal(new Set([...cards.join('').matchAll(/data-sector="([^"]+)"/g)].map(m=>m[1])).size,20);
-  assert.doesNotMatch(cards[2]+cards[3],/sector-up|sector-down/);
+  assert.equal(((cards[2]+cards[3]).match(/sector-down">-10.00%<\/strong>\s*<small>0.00 pp/g)||[]).length,10);
 });
 
 test('Invalid sector data is unavailable',async()=>{
