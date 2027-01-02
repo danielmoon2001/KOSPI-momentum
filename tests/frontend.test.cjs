@@ -1101,6 +1101,27 @@ test('Sector charts share the calendar, benchmark path and full vertical scale w
   assert.doesNotMatch(html,/NaN|undefined|Infinity/);
 });
 
+test('Sector plots grow together only when the market range compresses typical moves',async()=>{
+  const p=page('#sectors'),data=sectorFixture(p);
+  for (const market of Object.values(data.markets)) {
+    for (const series of Object.values(market.funds)) series.splice(0,3,100,100,110);
+  }
+  // The same ETF moves span half the Korean range but only a third of the US range.
+  data.markets.US.funds.XLE[2]=120;
+  respond(p,'data/sectors.json',data);await settle();
+  for (const [width,base] of [[1200,255],[390,197]]) {
+    p.evaluate(`window.innerWidth=${width};sectorDashboard.render()`);
+    const heights=[...p.node('#sectors-content').innerHTML.matchAll(/viewBox="0 0 \d+ (\d+)"/g)].map(m=>Number(m[1]));
+    assert.equal(heights.length,22);
+    assert.equal(new Set(heights.slice(0,11)).size,1);
+    assert.ok(heights[0]>base && heights[0]<base*1.6);
+    assert.ok(heights.slice(11).every(h=>h===base));
+  }
+  assert.equal(p.evaluate('sectorAxis([[{close:0,benchmark:0}]]).heightScale'),1);
+  assert.equal(p.evaluate('sectorAxis([[{close:1,benchmark:100}]]).heightScale'),1.6);
+  assert.equal(p.evaluate('sectorAxis([[{close:10,benchmark:-10}]]).heightScale'),1);
+});
+
 test('Home ranks the full market, keeps ties and transfers the shared range',async()=>{
   const p=page('#home'),data=sectorFixture(p);
   data.markets.KR.status='stale';

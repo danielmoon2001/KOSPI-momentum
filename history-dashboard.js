@@ -88,9 +88,11 @@ class HistoryDashboard {
     // Phones need a landscape plot, not the desktop height squeezed into a narrow SVG.
     const mobile = (window.innerWidth || 1024) <= 760;
     const width = mobile ? Math.max(240, Math.min(600, window.innerWidth - 72)) : 480;
-    const height = mobile ? Math.round(width * 0.62) : 255;
+    const baseHeight = mobile ? Math.round(width * 0.62) : 255;
     const left = mobile ? 42 : 70, right = width - (mobile ? 8 : 30);
-    const top = mobile ? 10 : 20, bottom = height - 40;
+    const top = mobile ? 10 : 20;
+    const bottom = top + Math.round((baseHeight - top - 40) * (axis.heightScale ?? 1));
+    const height = bottom + 40;
     const x = date => left + (Date.parse(date) - first) / (last - first || 1) * (right - left);
     const y = value => top + (high - value * units) / (high - low) * (bottom - top);
     const ticks = (axis.ticks || [0,1,2,3,4].map(i => low + (high-low)*i/4)).map(value => {

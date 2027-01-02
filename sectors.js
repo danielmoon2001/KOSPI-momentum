@@ -41,15 +41,27 @@ function sectorReturn(point, base) {
 // Include every session and the benchmark, even if it sits outside the ETF range.
 function sectorAxis(histories) {
   let min = 0, max = 0;
+  const swings = [];
   for (const history of histories) {
+    let fundLow = 0, fundHigh = 0;
     for (const {close,benchmark} of history) {
-      min = Math.min(min,close,benchmark);
-      max = Math.max(max,close,benchmark);
+      fundLow = Math.min(fundLow,close);
+      fundHigh = Math.max(fundHigh,close);
+      min = Math.min(min,benchmark);
+      max = Math.max(max,benchmark);
     }
+    min = Math.min(min,fundLow);
+    max = Math.max(max,fundHigh);
+    swings.push(fundHigh - fundLow);
   }
-  if (min === max) return {low:-1,high:1,ticks:[-1,-0.5,0,0.5,1]};
+  if (min === max) return {low:-1,high:1,ticks:[-1,-0.5,0,0.5,1],heightScale:1};
   const span = max - min;
-  const target = span / 4;
+  // Match the typical movement in the original Korean 6M plots. Grow the
+  // whole market together when an extreme series flattens the other lines.
+  swings.sort((a,b) => a-b);
+  const median = swings[Math.floor(swings.length / 2)];
+  const heightScale = median ? Math.min(1.6, Math.max(1, 0.46 * span / median)) : 1;
+  const target = span / (4 * heightScale);
   const magnitude = 10 ** Math.floor(Math.log10(target));
   const step = [1,2,2.5,5,10].map(n => n * magnitude).find(n => n >= target);
   const low = min - span * 0.06, high = max + span * 0.06;
@@ -57,7 +69,7 @@ function sectorAxis(histories) {
   for (let i = Math.ceil(low/step); i <= Math.floor(high/step); i++) {
     ticks.push(Number((i*step).toPrecision(8)));
   }
-  return {low,high,ticks};
+  return {low,high,ticks,heightScale};
 }
 
 const sectorDelta = n => (n > 0 ? '+' : '') + n.toFixed(2) + ' pp';

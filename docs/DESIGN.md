@@ -119,8 +119,12 @@ margin and 8-unit right margin, and compact axis values. History x-axes show up 
 four calendar-spaced labels on phones and five on desktop, including endpoints.
 Each label has month/day above the four-digit year; one/two-observation ranges
 use fewer labels. Axis dates can fall between trading observations. Panel
-horizontal padding is 12 px. Desktop chart geometry remains 480 × 255;
-full dates and exact values remain in daily tables. Tables retain horizontal scrolling. Native details expose exact daily rates, indicator values and signals;
+horizontal padding is 12 px. Default desktop chart geometry is 480 × 255.
+Sector plots grow by up to 60% in height when the median ETF's high-to-low
+move covers less than 46% of the market range including the benchmark.
+Each market uses one height for all 11 plots, retaining the full vertical range
+and the usual label sizes on desktop and mobile.
+Full dates and exact values remain in daily tables. Tables retain horizontal scrolling. Native details expose exact daily rates, indicator values and signals;
 keyboard and touch access do not depend on hovering. Chart paths retain every
 observation; only invisible hover targets are sampled for longer ranges.
 There is no external chart library, browser API key or automatic order execution.
